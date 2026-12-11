@@ -1,6 +1,6 @@
 {
- "name": "تقرير هزة أرضية - IMOS",
- "short_name": "تقرير الهزات",
+ "name": "Quake Report",
+ "short_name": "Quake Report",
  "id": "./",
  "lang": "ar",
  "dir": "rtl",
