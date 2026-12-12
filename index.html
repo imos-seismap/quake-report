@@ -161,6 +161,16 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 .tabs button{background:rgba(19,44,80,.75);border-color:rgba(76,116,170,.6)}
 .copy{text-align:center;color:#8fa3bf;font-size:12.5px;font-weight:500;line-height:1.7;padding:6px 14px 18px;border-top:1px solid #1d3558;margin:6px max(4vw,12px) 0}
 .copy b{color:#c9d6e8;font-weight:700}
+dialog.newd{border:2px solid #e3121b;background:linear-gradient(160deg,#16305e,#0b1830);border-radius:22px;padding:22px 18px 18px;max-width:min(90vw,380px)}
+dialog.newd::backdrop{background:rgba(3,8,20,.72)}.newd .nh{text-align:center;margin-bottom:12px}.newd .nh i{display:block;font-style:normal;font-size:44px;line-height:1.2}
+.newd .nh b{display:block;font-size:20px;font-weight:900}.newd .nh small{color:#a9b7d0;font-size:13px}
+.newd ul{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:9px}.newd li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid #2b4677;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6}
+.newd li span{flex:none;font-size:20px}.newd button:focus{outline:none}.newd button{width:100%;background:linear-gradient(#e3121b,#9c0b12);border:1px solid #ff5a61;color:#fff;font-weight:900;font-size:17px;padding:12px;border-radius:14px}
+#upd{position:fixed;left:50%;top:50%;width:min(88vw,360px);z-index:9999;display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:24px 20px 20px;border-radius:22px;text-align:center;
+background:linear-gradient(160deg,#16305e,#0b1830);border:2px solid #e3121b;box-shadow:0 0 0 100vmax rgba(3,8,20,.72),0 16px 40px rgba(0,0,0,.6);
+opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1),visibility .3s}
+#upd.on{opacity:1;visibility:visible;transform:translate(-50%,-50%)}#upd .ut{font-weight:900;font-size:19px;line-height:1.6;color:#fff}#upd .ut i{display:block;font-style:normal;font-size:46px;line-height:1.2;margin-bottom:6px}#upd .ut small{display:block;color:#a9b7d0;font-weight:500;font-size:14px;margin-top:4px}
+#upd button{background:linear-gradient(#e3121b,#9c0b12);border:1px solid #ff5a61;color:#fff;font-weight:900;font-size:18px;padding:13px 16px;border-radius:14px}
 </style>
 </head>
 <body>
@@ -472,6 +482,17 @@ function values(d){if(LAYER.noval)return;
 
 /* ---------- form state ---------- */
 const F=["mag","mt","dep","dt","tm","ap","lat","lon","dis","loc","feel","place","news"];
+/* ---------- what's new: edit APPV + NEWS with every update ---------- */
+const APPV="9.6";
+const NEWS=[
+ ["💾","الصورة والـ PDF والفيديو تنحفظ وتنفتح مباشرة من تضغط، وتكدر تشاركها من نفس المكان."],
+ ["📅","اختيار الفترة بالسجل صار مثل التقويم: تختار السنة والشهر، أو كل السنة، أو كل السجل."],
+ ["⚡","الفيديو المتحرك صار يتجهز أسرع."],
+ ["🔄","من هسه، كل ما ينزل تحديث جديد تطلعلك رسالة حتى تحدّث بضغطة وحدة."]];
+function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
+  const old=seen||localStorage.getItem(KEY)||localStorage.getItem("imos-log");if(seen===APPV||!old||!NEWS.length)return;
+  $("newVer").textContent="النسخة "+APPV;$("newList").innerHTML=NEWS.map(([i,t])=>`<li><span>${i}</span><div>${t}</div></li>`).join("");
+  $("newOk").onclick=()=>$("dNew").close();if(!$("dName").open)$("dNew").showModal()}catch(e){}}
 const KEY="imos-quake-v3";let dirty={dis:false,loc:false},rid=null;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function clean(v){return String(v||"").trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/٫/g,".").replace(/[٬،]/g,",")}
@@ -1162,14 +1183,20 @@ $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+
   ready=true;render();
   if(!uname())setTimeout(askName,400);
   flush();
+  showNews();
   try{if("serviceWorker" in navigator&&window.isSecureContext&&window.top===window&&!/claude\./.test(location.host)){
     const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;save();location.reload()}});
     const reg=await navigator.serviceWorker.register("sw.js",{updateViaCache:"none"});
+    const showUpd=w=>{if(!w||!navigator.serviceWorker.controller)return;$("updGo").onclick=()=>{$("updGo").textContent="جاري التحديث…";save();w.postMessage("skip");setTimeout(()=>location.reload(),3000)};$("upd").classList.add("on")};
+    if(reg.waiting)showUpd(reg.waiting);
+    reg.addEventListener("updatefound",()=>{const w=reg.installing;if(w)w.addEventListener("statechange",()=>{if(w.state==="installed")showUpd(w)})});
     const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3)}}catch(e){}
   try{if(window.top!==window)DL=await window.claude?.use?.("downloads")||null}catch(e){DL=null}
 })();
 }
 </script>
+<dialog id="dNew" class="newd"><div class="nh"><i>🎉</i><b>شنو الجديد بهذا التحديث؟</b><small id="newVer"></small></div><ul id="newList"></ul><button type="button" id="newOk">تمام</button></dialog>
+<div id="upd" role="alert"><div class="ut"><i>🔄</i>اكو تحديث جديد من مسؤول التطبيق<small>اضغط للتحديث، وشغلك ما يضيع</small></div><button type="button" id="updGo">اضغط للتحديث</button></div>
 </body>
 </html>
