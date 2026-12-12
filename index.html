@@ -31,7 +31,8 @@ header{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area
 header img{width:42px;height:42px;border-radius:11px;box-shadow:0 2px 8px #0008}
 header .t{flex:1}
 header h1{font-size:19px;line-height:1.15;margin:0;font-weight:900}
-header small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+header small{display:block;color:var(--mute);font-size:13px;font-weight:500;line-height:1.35}
+header .uname{display:block;font-size:12px;color:#ffb3b7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs{display:flex;gap:6px}
 .tabs button{min-height:40px;padding:4px 12px;font-size:15px}
 .tabs button[aria-pressed=true]{background:#d5121c;border-color:#ff5a61}
@@ -70,8 +71,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .pv canvas{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 10px 30px #0008;cursor:zoom-in;background:#0b1a2e}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #news{min-height:260px;font-weight:500;font-size:16px}
-.bar{position:fixed;inset:auto 0 0 0;z-index:6;background:#081428f5;border-top:1px solid #24406a;padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-.bar button{min-height:58px;font-size:16px;font-weight:900;white-space:nowrap;padding:8px 6px}
+.bar{position:fixed;inset:auto 0 0 0;z-index:6;background:#081428f5;border-top:1px solid #24406a;padding:10px max(3vw,10px) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
+.bar button{min-height:58px;font-size:15px;font-weight:900;white-space:normal;line-height:1.25;padding:6px 4px}
+.bar .vid{background:linear-gradient(#5b2a86,#3a1660);border-color:#a46bd9}
 .bar .p{background:linear-gradient(#e3121b,#9c0b12);border-color:#ff5a61}
 .bar .pdf{background:#1f3f70;border-color:#4c74aa}
 .bar .wa{background:#128c4a;border-color:#25d366}
@@ -154,6 +156,14 @@ dialog .two{margin-top:14px}
 .chk-list li{background:#0b1d36;border:1px solid #3a5a86;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
 #dCheck{border-color:#ffcf6e}#dCheck h3{color:#ffcf6e}
 .bad{border-color:#ff5a61!important;box-shadow:0 0 0 2px rgba(255,90,97,.45)}
+.badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff2b35;color:#fff;font-size:13px;font-weight:900;margin-inline-start:6px;vertical-align:middle}
+.tabs button{position:relative}.tabs .dot{position:absolute;top:-6px;left:-6px;margin:0}
+.adm h3{margin:4px 0 0;font-size:16px}
+.adm .new{border-color:#ff5a61;background:#2a1020}
+.adm .item .m{font-size:15px;min-width:auto;padding:6px 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kpis div{background:#0b1d36;border:1px solid #3a5a86;border-radius:12px;padding:8px;text-align:center}
+.kpis b{display:block;font-size:24px;color:#ff6b72}.kpis span{font-size:12px;color:var(--mute);font-weight:700}
 </style>
 </head>
 <body>
@@ -220,9 +230,18 @@ dialog .two{margin-top:14px}
 <section class="card">
 <div class="logtop"><label>الشهر<select id="month"></select></label><button type="button" id="bSync">تحديث السجل</button></div>
 <button type="button" id="bMonth" style="background:linear-gradient(#e3121b,#9c0b12);border-color:#ff5a61;font-weight:900">الخارطة الشهرية للشهر المختار</button>
+<button type="button" id="bAdmin">🔒 المتابعة<span class="badge" id="admBadge" hidden></span></button>
 <p class="stat" id="logStat"></p>
 <div class="list" id="list"></div>
 </section>
+</div>
+<div id="vAdmin" hidden class="adm" style="display:grid;gap:12px">
+<div class="two"><button type="button" id="aBack">→ رجوع للسجل</button><button type="button" id="aRef">تحديث</button></div>
+<div class="kpis"><div><b id="kU">0</b><span>مستخدم</span></div><div><b id="kR">0</b><span>تقرير هذا الشهر</span></div><div><b id="kN">0</b><span>جديد</span></div></div>
+<section class="card"><h3>الجديد من آخر زيارة</h3><div class="list" id="aNew"></div></section>
+<section class="card"><h3>المستخدمين</h3><p class="hint">دوس على أي اسم حتى تشوف تقاريره.</p><div class="list" id="aUsers"></div></section>
+<section class="card" id="aUserBox" hidden><h3 id="aUserT"></h3><div class="list" id="aUserReps"></div></section>
+<button type="button" id="aLock">قفل صفحة المتابعة بهذا الجهاز</button>
 </div>
 <div id="vMonth" hidden style="display:grid;gap:12px">
 <div class="two"><button type="button" id="mBack">→ رجوع للسجل</button><label style="display:block"><select id="mSel" aria-label="الشهر" style="font-size:16px;padding:6px 8px"></select></label></div>
@@ -231,10 +250,11 @@ dialog .two{margin-top:14px}
 <div class="two"><button type="button" id="mSave" style="background:linear-gradient(#e3121b,#9c0b12);border-color:#ff5a61;font-weight:900">حفظ الصورة</button><button type="button" id="mWa" style="background:#128c4a;border-color:#25d366;font-weight:900">واتساب</button></div>
 </div>
 </main>
-<div class="bar"><button class="p" id="bSave" type="button">حفظ الصورة</button><button class="pdf" id="bPdf" type="button">حفظ PDF</button><button class="wa" id="bWa" type="button">واتساب</button></div>
+<div class="bar"><button class="p" id="bSave" type="button">حفظ الصورة</button><button class="pdf" id="bPdf" type="button">حفظ PDF</button><button class="vid" id="bVid" type="button">فيديو متحرك</button><button class="wa" id="bWa" type="button">واتساب</button></div>
 <div class="msg" id="msg" role="status"></div>
 <dialog id="dCheck"><h3>⚠ انتبه قبل الإرسال</h3><p class="hint">لكيت هذني الملاحظات بالتقرير:</p><ul class="chk-list" id="chkList"></ul><div class="two"><button type="button" id="ckBack">رجوع للتعديل</button><button type="button" class="danger" id="ckGo">كمل الحفظ</button></div></dialog>
 <dialog id="dReal"><h3>هل هذا تقرير هزة حقيقية حدثت؟</h3><p class="hint" style="font-size:15px">التقرير الحقيقي ينحفظ بالسجل ويدخل بالخارطة الشهرية. تقرير التجربة ينحفظ أو ينرسل عادي، بس ما يروح للسجل.</p><div style="display:grid;gap:10px;margin-top:14px"><button type="button" class="danger" id="rYes">نعم، تقرير حقيقي · يروح للسجل</button><button type="button" id="rNo">لا، تقرير تجربة · لا تسجله</button></div></dialog>
+<dialog id="dPin"><h3>🔒 صفحة المتابعة</h3><p class="hint">اكتب الرمز السري. الصفحة هاي للمسؤول بس.</p><input id="pinIn" type="password" inputmode="numeric" dir="ltr" autocomplete="off"><p class="warn" id="pinErr"></p><div class="two"><button type="button" class="danger" id="pinOk">دخول</button><button type="button" id="pinNo">إلغاء</button></div></dialog>
 <dialog id="dConfirm"><h3>تفريغ الحقول؟</h3><p class="hint">راح تنمسح كل بيانات التقرير الحالي من الشاشة. التقارير المحفوظة بالسجل تبقى.</p><div class="two"><button type="button" id="cYes" class="danger">إي، فرّغ</button><button type="button" id="cNo">لا</button></div></dialog>
 <dialog id="dName"><h3>أهلاً بيك</h3><p class="hint">اكتب اسمك حتى ينكتب ويه التقارير اللي تحفظها. ينحفظ على هذا التلفون بس.</p><input id="uName" autocomplete="name"><div class="two"><button type="button" id="nOk" class="danger">حفظ الاسم</button><button type="button" id="nLater">بعدين</button></div></dialog>
 <div id="ov" role="dialog" aria-label="الصورة"><img id="ovi" alt="تقرير الهزة"><p>اضغط مطولاً على الصورة حتى تحفظها أو تشاركها</p><button type="button" id="ovc">إغلاق</button></div>
@@ -412,14 +432,16 @@ function map(d){
 /* ---------- report typography ---------- */
 const TF={cairo:{n:"Cairo",f:"Cairo",w:[500,700,900]},tajawal:{n:"تجوال",f:"QTajawal",w:[400,700,900]},almarai:{n:"المراعي",f:"QAlmarai",w:[400,700,800]},
   kufi:{n:"كوفي",f:"QKufi",w:[400,700,900]},changa:{n:"تشانغا",f:"QChanga",w:[400,600,800]},amiri:{n:"أميري",f:"QAmiri",w:[400,700,700]}};
-const TD={val:{f:"cairo",s:100,w:2},dis:{f:"cairo",s:100,w:1},note:{f:"cairo",s:100,w:1},box:{f:"cairo",s:100,w:1}};
+const TD={val:{f:"cairo",s:100,w:2},dis:{f:"cairo",s:100,w:2},note:{f:"cairo",s:100,w:1},box:{f:"cairo",s:100,w:1}};
 const TKEY="imos-type-v1";let TY;try{TY=Object.assign(JSON.parse(JSON.stringify(TD)),JSON.parse(localStorage.getItem(TKEY)||"{}"))}catch(_){TY=JSON.parse(JSON.stringify(TD))}
 function st(k,boost=0){const t=TY[k]||TD[k],F=TF[t.f]||TF.cairo;return{fam:F.f,wt:F.w[Math.min(2,t.w+boost)],k:t.s/100}}
 function values(d){
   const NAVY="#0a1a3a";
-  if(d.dis){x.direction="rtl";const S=st("dis"),MW=370,CX=1058,CY=360;let z=27*S.k;x.font=`${S.wt} ${z}px ${S.fam}`;
-    while(x.measureText(d.dis).width>MW&&z>13){z-=0.5;x.font=`${S.wt} ${z}px ${S.fam}`}
-    txt(d.dis,CX,CY+1,z,S.wt,"#08162f","center",MW,"rtl",S.fam,13)}
+  if(d.dis){x.direction="rtl";const S=st("dis"),MW=384,CX=1055,CY=360;let z=24*S.k,sx=1;x.font=`${S.wt} ${z}px ${S.fam}`;
+    // like the old template: keep the letters big and condense them a little to stay on one line
+    let wd=x.measureText(d.dis).width;sx=Math.min(1,MW/wd);
+    while(sx<.74&&z>13){z-=0.5;x.font=`${S.wt} ${z}px ${S.fam}`;wd=x.measureText(d.dis).width;sx=Math.min(1,MW/wd)}
+    x.save();x.translate(CX,CY+1);x.scale(sx,1);txt(d.dis,0,0,z,S.wt,"#0b1733","center",0,"rtl",S.fam);x.restore()}
   // card values: in the silver part, after the icon (icons end at x 942 / 1270), shrink if long
   const RED="#c00d17",CL=1336,CR=1007;
   const C=[[CL,485,d.mag,"rtl"],[CR,485,d.dep,"rtl"],[CL,598,d.date,"rtl"],[CR,598,d.time,"rtl"],[CL,713,d.latS,"ltr"],[CR,713,d.lonS,"ltr"]];
@@ -465,7 +487,8 @@ let fxC=null,fxW=null,fxL=null;
 function fxLines(){fxL=WAVES.map(([wx,wy,ww,wh])=>{const c=document.createElement("canvas");c.width=ww;c.height=wh;const g=c.getContext("2d");g.drawImage(IM.base,wx,wy,ww,wh,0,0,ww,wh);
   const im=g.getImageData(0,0,ww,wh),q=im.data;for(let i=0;i<q.length;i+=4){const r=q[i],gg=q[i+1],bb=q[i+2],k=Math.max(0,Math.min(1,(r-Math.max(gg,bb)-50)/90));q[i]=255;q[i+1]=200;q[i+2]=190;q[i+3]=k*255}
   g.putImageData(im,0,0);return c})}
-function fxLoop(ts){requestAnimationFrame(fxLoop);if(document.hidden||!ready)return;
+function fxLoop(ts){requestAnimationFrame(fxLoop);if(document.hidden)return;fxDraw(ts)}
+function fxDraw(ts){if(!ready)return;
   const MON=!document.getElementById("vMonth").hidden;
   const c=MON?document.getElementById("mfx"):(fxC||(fxC=document.getElementById("fx"))),g=c.getContext("2d");g.clearRect(0,0,1536,1024);const t=ts/1000;
   if(!fxW){fxW=document.createElement("canvas");fxW.width=420;fxW.height=150}if(!fxL)fxLines();
@@ -585,22 +608,38 @@ $("bWa").onclick=async()=>{if(!$("news").value.trim())$("news").value=makeNews()
   if(DL){try{await DL.save({filename:fname("png"),data:b});logReport("واتساب");say("انتسخ الخبر. دز الصورة بواتساب والصق الخبر وياها.",null,9000);return}catch(e){}}
   overlay(b);say("اضغط مطولاً على الصورة واختار مشاركة ثم واتساب. الخبر انتسخ.")};
 $("bNews").onclick=()=>{$("news").value=makeNews();save()};
+/* ---------- animated video of the report (waves + pulse) ---------- */
+function vidType(){if(!window.MediaRecorder)return null;for(const t of["video/mp4;codecs=avc1","video/mp4","video/webm;codecs=vp9","video/webm"])if(MediaRecorder.isTypeSupported(t))return t;return null}
+let recBusy=false;
+$("bVid").onclick=async()=>{if(recBusy)return;const type=vidType();if(!type){say("هذا المتصفح ما يدعم حفظ الفيديو. حدّث النظام أو جرب من متصفح ثاني.");return}
+  recBusy=true;$("bVid").textContent="جاري التسجيل…";
+  try{const W2=1280,H2=853,c=document.createElement("canvas");c.width=W2;c.height=H2;const g=c.getContext("2d");const fx=$("fx");
+    const draw=()=>{fxDraw(performance.now());g.drawImage(cv,0,0,W2,H2);g.drawImage(fx,0,0,W2,H2)};draw();
+    const stream=c.captureStream(30),rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:6e6}),parts=[];
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+    const done=new Promise(r=>rec.onstop=r);let run=true;const loop=()=>{if(!run)return;draw();requestAnimationFrame(loop)};
+    rec.start(250);loop();await new Promise(r=>setTimeout(r,6000));run=false;rec.stop();await done;stream.getTracks().forEach(t=>t.stop());
+    const ext=type.includes("mp4")?"mp4":"webm",b=new Blob(parts,{type:type.split(";")[0]});
+    const r=await deliver(b,fname(ext),b.type);
+    if(r==="none")say("المتصفح هنا ما يسمح بحفظ الملفات. افتح التطبيق من رابطه.");else if(r!=="abort"){say(isIOS?"اختار \"حفظ الفيديو\" من القائمة.":"انحفظ الفيديو.");logReport("فيديو")}}
+  catch(e){say("ما گدرت أسجل الفيديو بهذا الجهاز.")}finally{recBusy=false;$("bVid").textContent="فيديو متحرك"}};
+$("bVid").onclick=guard($("bVid").onclick);
 $("bSave").onclick=guard($("bSave").onclick);$("bPdf").onclick=guard($("bPdf").onclick);$("bWa").onclick=guard($("bWa").onclick);
 $("bCopy").onclick=async()=>{const t=$("news").value||makeNews();$("news").value=t;try{await navigator.clipboard.writeText(t);say("انتسخ الخبر.")}catch(e){$("news").select();say("ما گدرت أنسخ تلقائياً، النص محدد، انسخه يدوياً.")}};
 
 /* ---------- user + shared log ---------- */
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const uname=()=>LS.get("imos-user","");
-function showWho(){$("who").textContent="قسم الرصد الزلزالي";$("who").title=uname()?`المستخدم: ${uname()}`:""}
+function showWho(){const w=$("who");w.textContent="قسم الرصد الزلزالي";if(uname()){const u=document.createElement("span");u.className="uname";u.textContent="المستخدم: "+uname();w.append(u)}}
 function askName(){$("uName").value=uname();try{$("dName").showModal()}catch(e){}}
-$("nOk").onclick=()=>{const v=$("uName").value.trim();if(v){LS.set("imos-user",v);showWho()}$("dName").close()};
+$("nOk").onclick=()=>{const v=$("uName").value.trim();if(v){LS.set("imos-user",v);showWho();regUser(true)}$("dName").close()};
 $("nLater").onclick=()=>$("dName").close();
 $("who").onclick=askName;
 function evKey(d){return[$("dt").value,(d.time||""),clean($("lat").value),clean($("lon").value)].join("|")}
 function logReport(action){if(!REAL)return;const d=last||data();if(!d.date&&!d.magN&&!d.ok)return;
   const now=new Date().toISOString();const logs=LS.get("imos-log",[]);const key=evKey(d);
   let r=logs.find(l=>l.id===rid)||logs.find(l=>l.key===key);
-  const rec={id:r?r.id:rid,key,user:uname(),created:r?r.created:now,updated:now,action,count:(r?r.count||1:0)+1,
+  const rec={id:r?r.id:rid,key,user:uname(),uid:UID(),created:r?r.created:now,updated:now,action,count:(r?r.count||1:0)+1,
     date:$("dt").value,time:timeStr().h12||"",ap:timeStr().txt?timeStr().ap:"",mag:clean($("mag").value),mt:$("mt").value,dep:clean($("dep").value),lat:clean($("lat").value),lon:clean($("lon").value),
     loc:$("loc").value.trim(),dis:$("dis").value.trim(),feel:$("feel").value,place:$("place").value.trim(),note:d.note,news:$("news").value||makeNews(),zoom:$("zoom").checked?"نعم":"لا"};
   rid=rec.id;const i=logs.indexOf(r);if(i>=0)logs[i]=rec;else logs.unshift(rec);LS.set("imos-log",logs.slice(0,1000));
@@ -634,7 +673,41 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
 function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom)});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
 $("month").onchange=renderLog;
 $("bSync").onclick=async()=>{say("جاري التحديث…");await flush();const ok=await pull();renderLog();say(ok?"تحدث السجل.":(CFG.sheetUrl?"ماكو نت، عرضت النسخة المحفوظة على التلفون.":"السجل المشترك مو مفعّل بعد."))};
-function view(v){$("vReport").hidden=v!=="R";$("vLog").hidden=v!=="L";$("vMonth").hidden=v!=="M";$("tR").setAttribute("aria-pressed",v==="R");$("tL").setAttribute("aria-pressed",v==="L"||v==="M");document.querySelector(".bar").hidden=v!=="R";if(v==="L"){renderLog();pull().then(ok=>{if(ok)renderLog()})}}
+function view(v){$("vReport").hidden=v!=="R";$("vLog").hidden=v!=="L";$("vMonth").hidden=v!=="M";$("vAdmin").hidden=v!=="A";$("tR").setAttribute("aria-pressed",v==="R");$("tL").setAttribute("aria-pressed",v==="L"||v==="M"||v==="A");document.querySelector(".bar").hidden=v!=="R";if(v==="L"){renderLog();pull().then(ok=>{if(ok)renderLog()})}}
+/* ---------- users and the admin page ---------- */
+function UID(){let u=LS.get("imos-uid","");if(!u){u="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);LS.set("imos-uid",u)}return u}
+function devName(){const a=navigator.userAgent;return /iPad/.test(a)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"آيباد":/iPhone/.test(a)?"آيفون":/Android/.test(a)?"أندرويد":/Windows/.test(a)?"حاسبة ويندوز":/Mac/.test(a)?"ماك":"جهاز آخر"}
+async function regUser(force){if(!CFG.sheetUrl||!uname()||!navigator.onLine)return;const last=LS.get("imos-ureg",0);if(!force&&Date.now()-last<12*3600e3)return;
+  try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"user",user:{uid:UID(),name:uname(),device:devName()}})});LS.set("imos-ureg",Date.now())}catch(e){}}
+let ADM=null;
+async function admFetch(pin){if(!CFG.sheetUrl)return{ok:false,error:"nosheet"};try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=admin&pin="+encodeURIComponent(pin)+"&t="+Date.now());return await r.json()}catch(e){return{ok:false,error:"net"}}}
+const tsOf=v=>{const t=Date.parse(v);return isNaN(t)?0:t};
+function admNew(d){const seen=LS.get("imos-seen",0);return{users:d.users.filter(u=>tsOf(u.first)>seen),reps:d.reports.filter(r=>tsOf(r.created)>seen)}}
+function setBadges(n){const b=$("admBadge");b.hidden=!n;b.textContent=n;let t=$("tL").querySelector(".dot");if(n){if(!t){t=document.createElement("span");t.className="badge dot";$("tL").append(t)}t.textContent=n}else if(t)t.remove()}
+async function admCheck(){const pin=LS.get("imos-pin","");if(!pin)return;const d=await admFetch(pin);if(!d.ok){if(d.error==="pin")LS.set("imos-pin","");return}ADM=d;const nw=admNew(d);setBadges(nw.users.length+nw.reps.length)}
+const when=v=>{const t=tsOf(v);if(!t)return v||"";const d=new Date(t),p=n=>String(n).padStart(2,"0");let h=d.getHours(),ap=h<12?"ص":"م";h=h%12||12;return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(h)}:${p(d.getMinutes())} ${ap}`};
+function itm(tag,a,b,isNew,on){const e=document.createElement(on?"button":"div");if(on){e.type="button";e.onclick=on}e.className="item"+(isNew?" new":"");const m=document.createElement("span");m.className="m";m.textContent=tag;const x1=document.createElement("span");x1.className="a";x1.textContent=a;const x2=document.createElement("span");x2.className="b";x2.textContent=b;e.append(m,x1,x2);return e}
+function renderAdmin(){const d=ADM;if(!d)return;const nw=admNew(d);const now=new Date(),mk=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+  $("kU").textContent=d.users.length;$("kR").textContent=d.reports.filter(r=>(r.date||"").slice(0,7)===mk).length;$("kN").textContent=nw.users.length+nw.reps.length;
+  const N=[...nw.users.map(u=>({t:tsOf(u.first),e:itm("جديد",`${u.name} نصب التطبيق`,`${u.device} · ${when(u.first)}`,true)})),
+    ...nw.reps.map(r=>({t:tsOf(r.created),e:itm(r.mag||"—",`${r.user||"مستخدم"} سوى تقرير`,`${r.loc||""} · ${when(r.created)}`,true)}))].sort((a,b)=>b.t-a.t);
+  $("aNew").replaceChildren(...(N.length?N.map(n=>n.e):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو شي جديد."})]));
+  const cnt={};d.reports.forEach(r=>{const k=r.user||"بدون اسم";cnt[k]=(cnt[k]||0)+1});
+  const us=d.users.slice().sort((a,b)=>tsOf(b.last)-tsOf(a.last));
+  $("aUsers").replaceChildren(...(us.length?us.map(u=>itm(String(cnt[u.name]||0),u.name||"بدون اسم",`${u.device} · آخر نشاط ${when(u.last)}`,tsOf(u.first)>LS.get("imos-seen",0),()=>showUser(u.name))):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو مستخدمين مسجلين بعد."})]))}
+function showUser(name){const R=ADM.reports.filter(r=>(r.user||"")===name).sort((a,b)=>tsOf(b.created)-tsOf(a.created));$("aUserBox").hidden=false;$("aUserT").textContent=`تقارير ${name} · ${R.length}`;
+  $("aUserReps").replaceChildren(...(R.length?R.map(r=>itm(r.mag||"—",[r.date?r.date.split("-").reverse().join("/"):"",r.time?`${r.time} ${r.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ",`${r.loc||""} · انحفظ ${when(r.created)}`,false)):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو تقارير."})]));
+  $("aUserBox").scrollIntoView({behavior:"smooth",block:"start"})}
+async function openAdmin(){const pin=LS.get("imos-pin","");if(!pin){$("pinIn").value="";$("pinErr").textContent="";$("dPin").showModal();return}
+  say("جاري التحميل…");const d=await admFetch(pin);if(!d.ok){if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
+  ADM=d;$("aUserBox").hidden=true;view("A");renderAdmin();say("");LS.set("imos-seen",Date.now());setBadges(0);window.scrollTo(0,0)}
+$("bAdmin").onclick=openAdmin;$("aBack").onclick=()=>view("L");$("aRef").onclick=openAdmin;
+$("aLock").onclick=()=>{LS.set("imos-pin","");setBadges(0);view("L");say("انقفلت صفحة المتابعة بهذا الجهاز.")};
+$("pinNo").onclick=()=>$("dPin").close();
+$("pinOk").onclick=async()=>{const pin=$("pinIn").value.trim();if(!pin)return;$("pinErr").textContent="جاري التحقق…";const d=await admFetch(pin);
+  if(!d.ok){$("pinErr").textContent=d.error==="pin"?"الرمز غلط.":"ما گدرت أتصل بالسجل، تأكد من النت.";return}
+  LS.set("imos-pin",pin);$("dPin").close();ADM=d;openAdmin()};
+setTimeout(()=>{regUser(false);admCheck()},2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)admCheck()});
 /* ---------- monthly map ---------- */
 const FXM={dots:[],top:null};
 const inRing=(pt,rings)=>{let c=false;for(const r of rings)for(let i=0,j=r.length-1;i<r.length;j=i++){const[xi,yi]=r[i],[xj,yj]=r[j];if(((yi>pt[1])!==(yj>pt[1]))&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)c=!c}return c};
