@@ -91,13 +91,16 @@ dialog .two{margin-top:14px}
 /* log */
 .logtop{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
 .logtop label{flex:1;min-width:200px}
+.logtop label.ym{min-width:120px}
 .stat{font-size:14px;color:var(--mute)}
 .list{display:grid;gap:10px}
 .item{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:start;background:#0d2240;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:64px}
 .item .m{grid-row:span 2;font-size:24px;font-weight:900;color:#fff;background:#9c0b12;border-radius:10px;padding:2px 10px;min-width:62px;text-align:center}
 .item .a{font-weight:900;font-size:16px}
 .vb{grid-column:2/-1;justify-self:start;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;margin-top:4px}
-.vb.ok,.vb.kept{background:rgba(30,170,90,.18);color:#5fe39a;border:1px solid rgba(60,200,120,.5)}.vb.wait{background:rgba(240,170,40,.15);color:#ffc65a;border:1px solid rgba(240,170,40,.45)}.vb.no{background:rgba(230,40,50,.15);color:#ff7a80;border:1px solid rgba(230,40,50,.5)}
+.vb.ok,.vb.kept{background:rgba(30,170,90,.18);color:#5fe39a;border:1px solid rgba(60,200,120,.5)}.vb.wait{background:rgba(240,170,40,.15);color:#ffc65a;border:1px solid rgba(240,170,40,.45)}.vb.user{background:rgba(70,140,230,.15);color:#8cc0ff;border:1px solid rgba(70,140,230,.45)}.vb.arch{background:rgba(160,180,210,.12);color:#b9c6da;border:1px solid rgba(160,180,210,.35)}.vb.no{background:rgba(230,40,50,.15);color:#ff7a80;border:1px solid rgba(230,40,50,.5)}
+dialog.viewer{width:min(96vw,900px);max-width:96vw;padding:12px}.viewer .vhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}.viewer .vhead button{padding:8px 14px}
+#vwBody img,#vwBody video{width:100%;border-radius:10px;display:block;background:#000}#vwBody iframe{width:100%;height:60vh;border:0;border-radius:10px;background:#fff}
 .item .b{font-size:13px;color:var(--mute);font-weight:500}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
 @media(max-width:360px){.row3{grid-template-columns:1fr 1fr}.bar button{font-size:15px}}
@@ -207,7 +210,7 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 </div>
 <div id="vLog" hidden>
 <section class="card">
-<div class="logtop"><label>الشهر<select id="month"></select></label><button type="button" id="bSync">تحديث السجل</button></div>
+<div class="logtop"><label class="ym">السنة<select id="year"></select></label><label class="ym">الشهر<select id="month"></select></label><button type="button" id="bSync">تحديث السجل</button></div>
 <span id="admBadge" hidden></span>
 <p class="stat" id="logStat"></p>
 <div class="list" id="list"></div>
@@ -236,7 +239,7 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 <div id="wBody" style="display:grid;gap:12px">
 <label>الأسبوع<select id="mSel" aria-label="الأسبوع"></select></label>
 <section class="pv"><canvas id="mcv" width="1536" height="1024" aria-label="الخارطة الشهرية"></canvas><canvas id="mfx" width="1536" height="1024" aria-hidden="true"></canvas></section>
-<p class="hint">النقاط من إكسل شعبة التحليل، والهزات اللي انعملها تقرير آني فوكها نجمة. الهزات اللي برة إطار الخارطة تنرسم بموقع تقريبي على حافتها بجهتها، وحولها دائرة متقطعة. الحركة على الشاشة بس، والصورة تنحفظ ثابتة.</p>
+<p class="hint">النقاط من إكسل شعبة التحليل، والهزات اللي انعملها تقرير آني فوكها نجمة. إذا أكو هزات برة إطار الخارطة، الخارطة تتوسع وحدها وتطلع الهزات بمكانها الحقيقي. الحركة على الشاشة بس، والصورة تنحفظ ثابتة.</p>
 <section class="card"><h2>خبر الأسبوع</h2><div class="two"><button type="button" id="mNewsB">توليد الخبر</button><button type="button" id="mCopy">نسخ الخبر</button></div><textarea id="mNews" aria-label="خبر الأسبوع" style="min-height:220px;font-weight:500;font-size:16px"></textarea></section>
 <div class="row3"><button type="button" id="mSave" style="background:linear-gradient(#e3121b,#9c0b12);border-color:#ff5a61;font-weight:900">حفظ الصورة</button><button type="button" id="mVid" style="background:linear-gradient(#5b2a86,#3a1660);border-color:#a46bd9;font-weight:900">فيديو متحرك</button><button type="button" id="mWa" style="background:#128c4a;border-color:#25d366;font-weight:900">واتساب</button></div>
 </div>
@@ -246,7 +249,8 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 <div class="bar"><button class="p" id="bSave" type="button">حفظ الصورة</button><button class="pdf" id="bPdf" type="button">حفظ PDF</button><button class="vid" id="bVid" type="button">فيديو متحرك</button><button class="wa" id="bWa" type="button">واتساب</button></div>
 <div class="msg" id="msg" role="status"></div>
 <dialog id="dCheck"><h3>⚠ انتبه قبل الإرسال</h3><p class="hint">لكيت هذني الملاحظات بالتقرير:</p><ul class="chk-list" id="chkList"></ul><div class="two"><button type="button" id="ckBack">رجوع للتعديل</button><button type="button" class="danger" id="ckGo">كمل الحفظ</button></div></dialog>
-<dialog id="dVer"><h3>⚠ تنبيه: الهزة مو موجودة بمواقع الرصد</h3><p class="hint" id="verTxt"></p><ul class="chk-list"><li>• تأكد من التاريخ والوقت (ص/م).</li><li>• تأكد من خط الطول وخط العرض.</li><li>• إذا الهزة صارت قبل دقايق، ممكن المواقع بعدها ما نشرتها.</li></ul><div class="two"><button type="button" id="verBack">رجوع للتعديل</button><button type="button" class="danger" id="verGo">متأكد، احفظ</button></div></dialog>
+<dialog id="dView" class="viewer"><div class="vhead"><b id="vwTitle">انحفظ</b><button type="button" id="vwClose">إغلاق ✕</button></div><div id="vwBody"></div><div class="two"><button type="button" id="vwShare">مشاركة</button><button type="button" class="danger" id="vwOpen">فتح</button></div></dialog>
+<dialog id="dVer"><h3>⚠ هل إنت متأكد إن هاي معلومات هزة حقيقية؟</h3><p class="hint" id="verTxt"></p><div class="two"><button type="button" id="verBack">رجوع للتعديل</button><button type="button" class="danger" id="verGo">نعم متأكد، احفظ بالسجل</button></div></dialog>
 <dialog id="dDup"><h3>⛔ هذا التقرير مسجل قبل</h3><p class="hint" id="dupTxt"></p><div class="two"><button type="button" id="dupOpen">افتح التقرير المسجل</button><button type="button" class="danger" id="dupOk">تمام</button></div></dialog>
 <dialog id="dReal"><h3>هل هذا تقرير هزة حقيقية حدثت؟</h3><p class="hint" style="font-size:15px">التقرير الحقيقي ينحفظ بالسجل ويدخل بالخارطة الشهرية. تقرير التجربة ينحفظ أو ينرسل عادي، بس ما يروح للسجل.</p><div style="display:grid;gap:10px;margin-top:14px"><button type="button" class="danger" id="rYes">نعم، تقرير حقيقي · يروح للسجل</button><button type="button" id="rNo">لا، تقرير تجربة · لا تسجله</button></div></dialog>
 <dialog id="dPin"><h3>🔒 صفحة المتابعة</h3><p class="hint">اكتب الرمز السري. الصفحة هاي للمسؤول بس.</p><input id="pinIn" type="password" inputmode="numeric" dir="ltr" autocomplete="off"><p class="warn" id="pinErr"></p><div class="two"><button type="button" class="danger" id="pinOk">دخول</button><button type="button" id="pinNo">إلغاء</button></div></dialog>
@@ -555,6 +559,13 @@ function overlay(b){$("ovi").src=URL.createObjectURL(b);$("ov").classList.add("o
 $("ovc").onclick=()=>$("ov").classList.remove("on");
 cv.onclick=async()=>overlay(await toBlob(cv,"image/png"));
 let DL=null;
+let VWU=null,VWB=null,VWT="";
+function showResult(b,kind){try{if(VWU)URL.revokeObjectURL(VWU);VWB=b;VWT=kind;VWU=URL.createObjectURL(b);const B=$("vwBody");B.innerHTML="";
+  $("vwTitle").textContent=kind==="video"?"🎬 الفيديو جاهز":kind==="pdf"?"📄 ملف PDF جاهز":"🖼 الصورة جاهزة";
+  if(kind==="video"){const v=document.createElement("video");v.src=VWU;v.controls=true;v.playsInline=true;v.autoplay=true;v.muted=true;B.append(v)}
+  else if(kind==="pdf"){const f=document.createElement("iframe");f.src=VWU;f.title="PDF";B.append(f)}
+  else{const i=document.createElement("img");i.src=VWU;i.alt="التقرير";B.append(i)}
+  $("dView").showModal()}catch(e){}}
 async function deliver(b,name,type){const file=new File([b],name,{type});
   if(isIOS&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return"shared"}catch(e){if(e&&e.name==="AbortError")return"abort"}}
   if(window.top===window){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return"saved"}
@@ -571,7 +582,7 @@ function checks(){const out=[],add=(id,t)=>out.push({id,t});const v=id=>clean($(
   if(!isNaN(la)&&!isNaN(lo)&&Number.isInteger(la)&&Number.isInteger(lo))add("lat",`الإحداثيات (${la} ، ${lo}) أرقام مدورة، يمكن تجريبية؟`);
   if(t&&t.bad)add("tm","صيغة الوقت مو صحيحة");
   if($("dt").value){const d=new Date($("dt").value+"T12:00:00"),now=new Date(),days=Math.round((now-d)/864e5);
-    if(days<-1)add("dt","التاريخ بالمستقبل، تأكد منه");else if(days>3)add("dt",`التاريخ قديم (قبل ${days} يوم)، تأكد منه`)}
+    if(days<-1)add("dt","التاريخ بالمستقبل، تأكد منه")}
   if($("feel").value==="تم الشعور بها"&&!v("place"))add("place","مكتوب تم الشعور بها بس مكان الشعور فارغ");
   return out}
 let ckRun=null,ckFirst=null;
@@ -589,13 +600,18 @@ let verRun=null;
 async function realGo(){REAL=true;notePlace();VST={};
   const dup=findDup();if(dup){$("dupTxt").textContent=`نفس الهزة (${dup.mag||""} · ${dup.date.split("-").reverse().join("/")} ${dup.time||""} ${dup.ap||""}) مسجلة بالسجل${dup.user?" بواسطة "+dup.user:""}. ما راح تنسجل مرة ثانية.`;$("dupOpen").onclick=()=>{$("dDup").close();openRec(dup)};try{$("dDup").showModal()}catch(_){}return}
   say("جاري التدقيق بمواقع الرصد…",null,16000);const v=await verifyQ();say("");
+
   if(v&&v.found){VST={v:"ok",vsrc:v.src,vinfo:v.info};if(realRun)realRun(...realArgs);return}
   if(!v){VST={v:"wait"};if(realRun)realRun(...realArgs);return}
-  $("verTxt").innerHTML=`فحصنا <b>EMSC</b> و<b>USGS</b> و<b>AFAD</b> و<b>IIEES</b> و<b>IRSC</b>، وما لكينا هزة بهذا الوقت (±3 دقايق) وضمن 30 كم من هذي الإحداثيات.${v.failed&&v.failed.length?`<br><small>ما اشتغل: ${v.failed.join("، ")}</small>`:""}`;
-  verRun=()=>{VST={v:"wait"};if(realRun)realRun(...realArgs)};try{$("dVer").showModal()}catch(_){verRun()}}
+  $("verTxt").innerHTML=`فحصنا <b>EMSC</b> و<b>USGS</b> و<b>AFAD</b> و<b>IIEES</b> و<b>IRSC</b>، وما لكينا هزة بهذا الوقت (±3 دقايق) وضمن 30 كم من هذي الإحداثيات. ممكن تكون هزة حقيقية بس المواقع ما سجلتها.${v.failed&&v.failed.length?`<br><small>ما اشتغل: ${v.failed.join("، ")}</small>`:""}`;
+  verRun=()=>{VST={v:"user"};if(realRun)realRun(...realArgs)};try{$("dVer").showModal()}catch(_){verRun()}}
 $("verBack").onclick=()=>{$("dVer").close();const el=$("tm");el.scrollIntoView({block:"center",behavior:"smooth"})};
 $("verGo").onclick=()=>{$("dVer").close();if(verRun)verRun()};
 $("dupOk").onclick=()=>$("dDup").close();
+$("vwClose").onclick=()=>{$("dView").close();const v=$("vwBody").querySelector("video");if(v)v.pause()};
+$("vwOpen").onclick=()=>{if(VWU)window.open(VWU,"_blank")};
+$("vwShare").onclick=async()=>{if(!VWB)return;const ext=VWT==="video"?"mp4":VWT==="pdf"?"pdf":"png",ty=VWT==="video"?"video/mp4":VWT==="pdf"?"application/pdf":"image/png",f=new File([VWB],fname(ext),{type:ty});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement("a");a.href=VWU;a.download=f.name;a.click()}}catch(e){}};
 $("rYes").onclick=()=>{$("dReal").close();realGo()};
 $("rNo").onclick=()=>{$("dReal").close();REAL=false;if(realRun)realRun(...realArgs)};
 function guard(fn){return(...a)=>{document.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad"));const c=checks();
@@ -621,9 +637,9 @@ $("placeSug").addEventListener("click",e=>{const b=e.target.closest("button");if
   if(b.dataset.x!==undefined){const m=places();delete m[b.dataset.x];LS.set(PKEY,m);showSug();return}
   $("place").value=b.dataset.p;$("placeSug").hidden=true;$("place").blur();clearTimeout(tmr);render()});
 $("bSave").onclick=async()=>{const b=await toBlob(cv,"image/png");const r=await deliver(b,fname("png"),"image/png");
-  if(r==="none"){overlay(b);say("اضغط مطولاً على الصورة واختار حفظ.")}else if(r!=="abort"){say(isIOS?"اختار \"حفظ الصورة\" من القائمة.":"انحفظت الصورة.");logReport("حفظ الصورة")}};
+  if(r==="none"){overlay(b);say("اضغط مطولاً على الصورة واختار حفظ.")}else if(r!=="abort"){say(isIOS?"اختار \"حفظ الصورة\" من القائمة.":"انحفظت الصورة.");showResult(b,"img");logReport("حفظ الصورة")}};
 $("bPdf").onclick=async()=>{say("جاري تجهيز PDF…");const b=await pdfBlob();const r=await deliver(b,fname("pdf"),"application/pdf");
-  if(r==="none")say("المتصفح هنا ما يسمح بحفظ الملفات. افتح التطبيق من رابطه.");else if(r!=="abort"){say(isIOS?"اختار \"حفظ في الملفات\" من القائمة.":"انحفظ ملف PDF.");logReport("حفظ PDF")}};
+  if(r==="none")say("المتصفح هنا ما يسمح بحفظ الملفات. افتح التطبيق من رابطه.");else if(r!=="abort"){say(isIOS?"اختار \"حفظ في الملفات\" من القائمة.":"انحفظ ملف PDF.");showResult(b,"pdf");logReport("حفظ PDF")}};
 $("bWa").onclick=async()=>{if(!$("news").value.trim())$("news").value=makeNews();const text=$("news").value;const b=await toBlob(cv,"image/png");const file=new File([b],fname("png"),{type:"image/png"});
   try{await navigator.clipboard.writeText(text)}catch(e){}
   try{if(navigator.canShare&&navigator.canShare({files:[file],text})){await navigator.share({files:[file],text});logReport("واتساب");say("إذا الخبر ما طلع ويه الصورة، الصقه بالمحادثة. انتسخ تلقائياً.",null,9000);return}}catch(e){if(e&&e.name==="AbortError")return}
@@ -662,7 +678,31 @@ function reportFrame(g,L,t){const{R0,RF,B}=L;g.drawImage(R0,0,0);
   else{const p=EZ1((t-tm)/.8);if(p>0){g.save();g.globalAlpha=p;g.drawImage(RF,30,270,820,600,30,270,820,600);g.restore()}}
   [0,1,2].forEach(i=>wipe(845,758+i*31,573,31,7.2+i*.45,.45));
   FX.e=B&&t>=tm+.4?B.e:null;FX.z=t>=tz+.9?L.Z:null}
-async function recordAnim(drawAt,overlay,dur,name,onDone,music){const type=vidType();if(!type){say("هذا المتصفح ما يدعم حفظ الفيديو. حدّث النظام أو جرب من متصفح ثاني.");return}
+function loadMux(){return window.Mp4Muxer?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="vendor/mp4-muxer.min.js";sc.onload=ok;sc.onerror=no;document.head.append(sc)})}
+async function fastVideo(drawAt,overlay,dur,music,prog){if(!window.VideoEncoder||!window.VideoFrame)return null;
+  const W2=1280,H2=854,FPS=30,vcfg={codec:"avc1.4D0028",width:W2,height:H2,bitrate:6e6,framerate:FPS};
+  try{if(!(await VideoEncoder.isConfigSupported(vcfg)).supported){vcfg.codec="avc1.42E028";if(!(await VideoEncoder.isConfigSupported(vcfg)).supported)return null}}catch(e){return null}
+  let aac=null,acfg=null;
+  if(music){try{const d=new Uint8Array(await (await fetch(music)).arrayBuffer()),fr=[];let i=0;while(i+7<d.length&&d[i]===0xFF&&(d[i+1]&0xF0)===0xF0){const L=((d[i+3]&3)<<11)|(d[i+4]<<3)|(d[i+5]>>5),H=(d[i+1]&1)?7:9;fr.push(d.slice(i+H,i+L));i+=L}
+      const sfi=(d[2]>>2)&15,ch=((d[2]&1)<<2)|(d[3]>>6),rates=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000],sr=rates[sfi];
+      if(fr.length&&ch===1){acfg={sampleRate:sr,description:new Uint8Array([(2<<3)|(sfi>>1),((sfi&1)<<7)|(ch<<3)])};aac={fr,sr}}}catch(e){aac=null}}
+  await loadMux();const M=window.Mp4Muxer,target=new M.ArrayBufferTarget();
+  const mux=new M.Muxer({target,video:{codec:"avc",width:W2,height:H2},audio:aac?{codec:"aac",numberOfChannels:1,sampleRate:aac.sr}:undefined,fastStart:"in-memory",firstTimestampBehavior:"offset"});
+  let err=null;const ve=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>err=e});ve.configure(vcfg);
+  const c=document.createElement("canvas");c.width=W2;c.height=H2;const g=c.getContext("2d"),off=document.createElement("canvas");off.width=1536;off.height=1024;const og=off.getContext("2d");
+  const N=Math.ceil(dur*FPS);for(let i=0;i<=N;i++){if(err)throw err;const t=i/FPS;og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,1536,1024);drawAt(og,t);fxDraw(t*1000);og.drawImage(overlay,0,0);g.drawImage(off,0,0,W2,H2);
+    const f=new VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});ve.encode(f,{keyFrame:i%60===0});f.close();
+    while(ve.encodeQueueSize>4)await new Promise(r=>setTimeout(r,1));if(i%10===0){prog(Math.round(i/N*100));await new Promise(r=>setTimeout(r,0))}}
+  await ve.flush();ve.close();
+  if(aac){// fade by lowering each frame's global gain (1 step = 1.5 dB), music loops if the video is longer
+    const fd=1024/aac.sr,n=Math.ceil(dur/fd);for(let j=0;j<n;j++){const src=aac.fr[j%aac.fr.length],f=src.slice(),t=j*fd,lin=Math.min(1,t/1.2,Math.max(0,(dur-t)/2.5))*.8;
+      const red=lin<=0.001?255:Math.round(-Math.log2(lin)*4);if(red>0&&f.length>2&&(f[0]>>5)===0){const v=(((f[0]&1)<<7)|(f[1]>>1)),gg=Math.max(0,v-red);f[0]=(f[0]&0xFE)|(gg>>7);f[1]=(f[1]&1)|((gg&127)<<1)}
+      mux.addAudioChunkRaw(f,"key",Math.round(t*1e6),Math.round(fd*1e6),j===0?{decoderConfig:{codec:"mp4a.40.2",sampleRate:aac.sr,numberOfChannels:1,description:acfg.description}}:undefined)}}
+  if(err)throw err;mux.finalize();return new Blob([target.buffer],{type:"video/mp4"})}
+async function recordAnim(drawAt,overlay,dur,name,onDone,music,btn){
+  const lbl=btn&&btn.textContent;try{const fb=await fastVideo(drawAt,overlay,dur,music,p=>{if(btn)btn.textContent=`جاري التجهيز ${p}%`});
+    if(fb){if(btn)btn.textContent=lbl;const r=await deliver(fb,`${name}.mp4`,"video/mp4");if(r==="none")say("المتصفح هنا ما يسمح بحفظ الملفات.");else if(r!=="abort"){showResult(fb,"video");if(onDone)onDone()}return}}catch(e){console.warn(e)}
+  const type=vidType();if(!type){say("هذا المتصفح ما يدعم حفظ الفيديو. حدّث النظام أو جرب من متصفح ثاني.");return}
   const W2=1280,H2=853,c=document.createElement("canvas");c.width=W2;c.height=H2;const g=c.getContext("2d"),off=document.createElement("canvas");off.width=1536;off.height=1024;const og=off.getContext("2d");
   const stream=c.captureStream(30);let actx=null,asrc=null,again=null;
   if(music){try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();const buf=await actx.decodeAudioData(await (await fetch(music)).arrayBuffer());const dst=actx.createMediaStreamDestination();
@@ -672,10 +712,10 @@ async function recordAnim(drawAt,overlay,dur,name,onDone,music){const type=vidTy
   const loop=now=>{if(!run)return;if(!t0)t0=now;const t=(now-t0)/1000;og.clearRect(0,0,1536,1024);drawAt(og,t);fxDraw(now);og.drawImage(overlay,0,0);g.drawImage(off,0,0,W2,H2);if(t>=dur){run=false;rec.stop();return}requestAnimationFrame(loop)};
   drawAt(og,0);g.drawImage(off,0,0,W2,H2);rec.start(250);if(actx){try{await actx.resume();const n=actx.currentTime;again.gain.setValueAtTime(0,n);again.gain.linearRampToValueAtTime(.8,n+1.2);again.gain.setValueAtTime(.8,n+Math.max(1.3,dur-2.5));again.gain.linearRampToValueAtTime(0,n+dur);asrc.start()}catch(e){}}requestAnimationFrame(loop);await done;stream.getTracks().forEach(t=>t.stop());if(actx)try{asrc.stop();actx.close()}catch(e){}
   const ext=type.includes("mp4")?"mp4":"webm",b=new Blob(parts,{type:type.split(";")[0]});const r=await deliver(b,`${name}.${ext}`,b.type);
-  if(r==="none")say("المتصفح هنا ما يسمح بحفظ الملفات. افتح التطبيق من رابطه.");else if(r!=="abort"){say(isIOS?"اختار \"حفظ الفيديو\" من القائمة.":"انحفظ الفيديو.");if(onDone)onDone()}}
+  if(r==="none")say("المتصفح هنا ما يسمح بحفظ الملفات. افتح التطبيق من رابطه.");else if(r!=="abort"){say(isIOS?"اختار \"حفظ الفيديو\" من القائمة.":"انحفظ الفيديو.");showResult(b,"video");if(onDone)onDone()}}
 $("bVid").onclick=async()=>{if(recBusy)return;recBusy=true;$("bVid").textContent="جاري التسجيل…";
   try{await reliefReady();render();LAYER.noval=LAYER.nomark=LAYER.nobox=1;const H=await hiRes();LAYER.noval=LAYER.nomark=LAYER.nobox=0;render();const L=reportLayers();FX.e=null;FX.z=null;
-    const IN=4.6;await recordAnim((g,t)=>t<IN?introFrame(g,L,H,t):reportFrame(g,L,t-IN),$("fx"),12+IN,fname("x").replace(/\.x$/,""),()=>logReport("فيديو"))}
+    const IN=4.6;await recordAnim((g,t)=>t<IN?introFrame(g,L,H,t):reportFrame(g,L,t-IN),$("fx"),12+IN,fname("x").replace(/\.x$/,""),()=>logReport("فيديو"),null,$("bVid"))}
   catch(e){say("ما گدرت أسجل الفيديو بهذا الجهاز.")}finally{recBusy=false;$("bVid").textContent="فيديو متحرك";render()}};
 $("bVid").onclick=guard($("bVid").onclick);
 $("bSave").onclick=guard($("bSave").onclick);$("bPdf").onclick=guard($("bPdf").onclick);$("bWa").onclick=guard($("bWa").onclick);
@@ -715,10 +755,13 @@ async function pull(){if(!CFG.sheetUrl||!navigator.onLine)return false;
     LS.set("imos-log",[...map.values()].slice(0,3000));return true}catch(e){return false}}
 const sortKey=l=>`${l.date||""} ${l.ap==="م"?"1":"0"}${(l.time||"").replace(/^12/,"00")} ${l.updated||""}`;
 function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKey(b).localeCompare(sortKey(a)));
-  const counts={};for(const l of logs){const k=(l.date||"").slice(0,7)||"—";counts[k]=(counts[k]||0)+1}
-  const sel=$("month"),cur=sel.value;const opts=[["all",`كل الأشهر (${logs.length})`],...Object.keys(counts).sort().reverse().map(k=>{const[y,m]=k.split("-");return[k,k==="—"?`بدون تاريخ (${counts[k]})`:`${MONTHS[+m-1]} ${y} (${counts[k]})`]})];
-  sel.replaceChildren(...opts.map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));sel.value=opts.some(o=>o[0]===cur)?cur:"all";
-  const show=logs.filter(l=>sel.value==="all"||(l.date||"").slice(0,7)===sel.value||(sel.value==="—"&&!l.date));
+  const yc={},mc={};for(const l of logs){const y=(l.date||"").slice(0,4)||"—";yc[y]=(yc[y]||0)+1}
+  const ys=$("year"),cy=ys.value||"all";const yo=[["all",`كل السنين (${logs.length})`],...Object.keys(yc).sort().reverse().map(y=>[y,y==="—"?`بدون تاريخ (${yc[y]})`:`${y} (${yc[y]})`])];
+  ys.replaceChildren(...yo.map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));ys.value=yo.some(o=>o[0]===cy)?cy:"all";const Y=ys.value;
+  const inY=logs.filter(l=>Y==="all"||((l.date||"").slice(0,4)||"—")===Y);for(const l of inY){const k=(l.date||"").slice(5,7);if(k)mc[k]=(mc[k]||0)+1}
+  const sel=$("month"),cur=sel.value;const mo=[["all",`كل الأشهر (${inY.length})`],...Object.keys(mc).sort().reverse().map(k=>[k,`${MONTHS[+k-1]} (${mc[k]})`])];
+  sel.replaceChildren(...mo.map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));sel.value=mo.some(o=>o[0]===cur)?cur:"all";sel.disabled=Y==="all"&&false;
+  const show=inY.filter(l=>sel.value==="all"||(l.date||"").slice(5,7)===sel.value);
   const pend=LS.get("imos-outbox",[]).length;
   $("logStat").textContent=(CFG.sheetUrl?(pend?`${pend} تقرير بانتظار الرفع للسجل المشترك.`:"السجل متزامن ويه الجدول المشترك."):"السجل المشترك مو مفعّل بعد، التقارير محفوظة على هذا التلفون بس.");
   const list=$("list");if(!show.length){list.innerHTML='<p class="empty">ماكو تقارير بعد.</p>';return}
@@ -726,12 +769,12 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
     const m=document.createElement("span");m.className="m";m.textContent=l.mag||"—";
     const a=document.createElement("span");a.className="a";a.textContent=[l.date?l.date.split("-").reverse().join("/"):"",l.time?`${l.time} ${l.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ";
     const c=document.createElement("span");c.className="b";c.textContent=[l.loc,l.user?`بواسطة ${l.user}`:""].filter(Boolean).join(" · ");
-    const vb=document.createElement("span");vb.className="vb "+(l.v==="ok"?"ok":l.v==="no"?"no":l.v==="kept"?"kept":"wait");vb.textContent=l.v==="ok"?"✓ مؤكد · "+(l.vsrc||""):l.v==="no"?"⚠ غير مؤكد":l.v==="kept"?"✓ هزة محلية":"⏳ بانتظار التأكيد";
+    const vb=document.createElement("span");vb.className="vb "+(l.v==="ok"?"ok":l.v==="no"?"no":l.v==="kept"?"kept":l.v==="arch"?"arch":l.v==="user"?"user":"wait");vb.textContent=l.v==="ok"?"✓ مؤكد · "+(l.vsrc||""):l.v==="no"?"⚠ غير مؤكد":l.v==="kept"?"✓ هزة محلية":l.v==="arch"?"🗂 أرشيف":l.v==="user"?"✓ أكده المستخدم":"⏳ بانتظار التأكيد";
     b.append(m,a,c,vb);b.onclick=()=>openRec(l);return b}))}
 function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom)});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
-$("month").onchange=renderLog;
+$("month").onchange=renderLog;$("year").onchange=()=>{$("month").value="all";renderLog()};
 $("bSync").onclick=async()=>{say("جاري التحديث…");await flush();const ok=await pull();renderLog();say(ok?"تحدث السجل.":(CFG.sheetUrl?"ماكو نت، عرضت النسخة المحفوظة على التلفون.":"السجل المشترك مو مفعّل بعد."))};
-function view(v){$("vReport").hidden=v!=="R";$("vLog").hidden=v!=="L";$("vMonth").hidden=v!=="M";$("vAdmin").hidden=v!=="A";$("tR").setAttribute("aria-pressed",v==="R");$("tM").setAttribute("aria-pressed",v==="M");$("tL").setAttribute("aria-pressed",v==="L");$("tA").setAttribute("aria-pressed",v==="A");document.querySelector(".bar").hidden=v!=="R";if(v==="L"){renderLog();pull().then(ok=>{if(ok)renderLog()})}}
+function view(v){$("vReport").hidden=v!=="R";$("vLog").hidden=v!=="L";$("vMonth").hidden=v!=="M";$("vAdmin").hidden=v!=="A";$("tR").setAttribute("aria-pressed",v==="R");$("tM").setAttribute("aria-pressed",v==="M");$("tL").setAttribute("aria-pressed",v==="L");$("tA").setAttribute("aria-pressed",v==="A");document.querySelector(".bar").hidden=v!=="R";if(v==="L"){requestAnimationFrame(()=>setTimeout(()=>{renderLog();const b=localStorage.getItem("imos-log");pull().then(ok=>{if(ok&&localStorage.getItem("imos-log")!==b)renderLog()})},0))}}
 /* ---------- users and the admin page ---------- */
 function UID(){let u=LS.get("imos-uid","");if(!u){u="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);LS.set("imos-uid",u)}return u}
 function devName(){const a=navigator.userAgent;return /iPad/.test(a)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"آيباد":/iPhone/.test(a)?"آيفون":/Android/.test(a)?"أندرويد":/Windows/.test(a)?"حاسبة ويندوز":/Mac/.test(a)?"ماك":"جهاز آخر"}
@@ -785,7 +828,7 @@ function showUser(name){const R=ADM.reports.filter(r=>(r.user||"")===name).sort(
   $("aUserReps").replaceChildren(...(R.length?R.map(r=>itm(r.mag||"—",[r.date?r.date.split("-").reverse().join("/"):"",r.time?`${r.time} ${r.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ",`${r.loc||""} · انحفظ ${when(r.created)}`,false)):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو تقارير."})]));
   $("aUserBox").scrollIntoView({behavior:"smooth",block:"start"})}
 async function openAdmin(){const pin=LS.get("imos-pin","");if(!pin){$("pinIn").value="";$("pinErr").textContent="";$("dPin").showModal();return}
-  say("جاري التحميل…");const d=await admFetch(pin);if(!d.ok){if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
+  if(ADM){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0);requestAnimationFrame(()=>setTimeout(renderAdmin,0))}else say("جاري التحميل…");const d=await admFetch(pin);if(!d.ok){if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
   ADM=d;$("aUserBox").hidden=true;view("A");renderAdmin();say("");LS.set("imos-seen",Date.now());setBadges(0);window.scrollTo(0,0)}
 $("tA").onclick=openAdmin;$("aRef").onclick=openAdmin;
 $("aLock").onclick=()=>{LS.set("imos-pin","");setBadges(0);view("R");say("انقفلت صفحة المتابعة بهذا الجهاز.")};
@@ -879,7 +922,7 @@ function drawMonth(cvs,k,A){const keep=x;x=cvs.getContext("2d");const D=monthDat
    if(out.length){let a0=38.6,a1=48.8,b0=28.2,b1=37.6;for(const q of out){a0=Math.min(a0,q.lo-.6);a1=Math.max(a1,q.lo+.6);b0=Math.min(b0,q.la-.6);b1=Math.max(b1,q.la+.7)}
      const cs=Math.cos((b0+b1)/2*Math.PI/180),mw=MAP.x1-MAP.x0,mh=MAP.y1-MAP.y0;let k=Math.min(mw/((a1-a0)*cs),mh/(b1-b0));
      WIDE={k,cs,cx:(a0+a1)/2,cy:(b0+b1)/2,mw,mh}}}
- let WFADE=1;if(WIDE&&A){const t=A.t;if(t<2.6){if(t<.9)WIDE=null;else{WFADE=Math.min(1,(t-.9)/.5);const e=EZ(Math.max(0,(t-1.3)/1.3)),z=2.05-1.05*e;WIDE.cx=43.7+(WIDE.cx-43.7)*e;WIDE.cy=33.4+(WIDE.cy-33.4)*e;WIDE.k*=z}A={t:0}}else A={t:t-2.6}}
+ let WFADE=1,INTRO=false;if(WIDE&&A){const t=A.t;if(t<2.6){INTRO=true;if(t<.9)WIDE=null;else{WFADE=Math.min(1,(t-.9)/.5);const e=EZ(Math.max(0,(t-1.3)/1.3)),z=2.05-1.05*e;WIDE.cx=43.7+(WIDE.cx-43.7)*e;WIDE.cy=33.4+(WIDE.cy-33.4)*e;WIDE.k*=z}A={t:0}}else A={t:t-2.6}}
  const TP=(lo,la)=>{if(WIDE)return[MAP.x0+WIDE.mw/2+(lo-WIDE.cx)*WIDE.cs*WIDE.k,MAP.y0+WIDE.mh/2-(la-WIDE.cy)*WIDE.k];const e=tps(lo,la);return VT?[VT.ox+e[0]*VT.s,VT.oy+e[1]*VT.s]:e};window._TP=TP;window._WIDEON=!!WIDE;
  {const pts=D.Q.map((q,i)=>{q._e=null;q._sp=null;const e=TP(q.lo,q.la);return{q,x:e[0],y:e[1],r:Math.max(4,5+(q.m-2)*5.5),i}}).filter(o=>WIDE||(o.x>MAP.x0+6&&o.x<MAP.x1-6&&o.y>MAP.y0+6&&o.y<MAP.y1-6));
    for(let it=0;it<60;it++)for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);const mn=(a.r+b.r)*.72+3;if(d<mn){if(d<.01){const an=(j*2.4);dx=Math.cos(an);dy=Math.sin(an);d=1}const f=(mn-d)/2/d;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f}}
@@ -910,7 +953,9 @@ function drawMonth(cvs,k,A){const keep=x;x=cvs.getContext("2d");const D=monthDat
  x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=6;x.shadowOffsetY=2;txt("التقرير الأسبوعي للهزات",763,217,40,900,"#fff");x.restore();
  rr(830,262,684,598,18);x.fillStyle="#081a36";x.fill();x.strokeStyle="rgba(200,215,240,.75)";x.lineWidth=2.5;x.stroke();
  if(A){const c=document.createElement("canvas");c.width=W2;c.height=H2;c.getContext("2d").drawImage(cvs,0,0,W2,H2);MBG={k:k+(VT?"z":""),c}}}
- if(WIDE)drawWideMap(WIDE,TP,D,WFADE);
+ if(WIDE){if(INTRO)drawWideMap(WIDE,TP,D,WFADE);else{const key=[k,WIDE.k.toFixed(4),WIDE.cx.toFixed(4),WIDE.cy.toFixed(4),window._HL||"",cvs.width,D.n,reliefOK()?1:0].join("|");
+   if(!window.WMC||WMC.key!==key){const c=document.createElement("canvas");c.width=cvs.width;c.height=cvs.height;const keepX=x;x=c.getContext("2d");x.setTransform(cvs.width/1536,0,0,cvs.width/1536,0,0);try{drawWideMap(WIDE,TP,D,1)}finally{x=keepX}window.WMC={key,c}}
+   x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(WMC.c,0,0);x.restore()}}
  const card=(cx,cy,w,lab,en,val,big)=>{const h=big?122:112;rr(cx-w/2,cy-52,w,h,14);x.fillStyle=lg(0,cy-52,0,cy+60,[[0,big?"#3a0c12":"#1c3766"],[1,big?"#1a0a14":"#0f2448"]]);x.fill();x.strokeStyle=big?"#ff4650":"rgba(200,215,240,.55)";x.lineWidth=big?2.6:1.5;x.stroke();
    txt(lab,cx,cy-26,big?25:21,700,"#fff","center",w-20);txt(en,cx,cy-2,14,500,"#9fb0c8","center",0,"ltr");
    rr(cx-w/2+12,cy+14,w-24,big?46:38,9);x.fillStyle=lg(0,cy+14,0,cy+52,[[0,"#f3f5f8"],[1,"#c8ced8"]]);x.fill();txt(val,cx,cy+(big?37:33),big?34:27,900,"#c00d17","center",w-40)};
@@ -971,12 +1016,12 @@ function drawMonth(cvs,k,A){const keep=x;x=cvs.getContext("2d");const D=monthDat
  [["أقل من 3","142,68,255",7],["3 – 4","255,107,61",9],["4 فأكثر","227,18,27",11]].forEach(([l,c,r],i)=>{const cx=790-i*124;x.beginPath();x.arc(cx,818,r,0,7);x.fillStyle=`rgba(${c},.85)`;x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();txt(l,cx-r-7,818,16,700,"#fff","right")});x.beginPath();x.arc(404,818,13,0,7);x.fillStyle="rgba(200,16,26,.9)";x.fill();star(404,818,9,"#fff","#fff");txt("تقرير آني",386,818,16,700,"#fff","right");x.restore();if(anyFar){x.beginPath();x.arc(258,818,7,0,7);x.fillStyle="rgba(142,68,255,.85)";x.fill();x.beginPath();x.arc(258,818,12,0,7);x.lineWidth=2;x.setLineDash([3,3]);x.strokeStyle="#fff";x.stroke();x.setLineDash([]);txt("موقع تقريبي (برة الخارطة)",240,818,15,700,"#fff","right")}
  }finally{x=keep}}
 let MK="";
-function fillWeeks(){const B=batches();$("wEmpty").hidden=!!B.length;$("wBody").hidden=!B.length;if(!B.length)return false;MK=B.some(b=>b.id===MK)?MK:B[0].id;MBG=null;
+let MSIG="";function fillWeeks(force){const sig=(localStorage.getItem(EVK)||"").length+"|"+(localStorage.getItem("imos-log")||"").length+"|"+MK;if(!force&&sig===MSIG&&MK)return true;const B=batches();$("wEmpty").hidden=!!B.length;$("wBody").hidden=!B.length;if(!B.length)return false;MK=B.some(b=>b.id===MK)?MK:B[0].id;MBG=null;
   $("mSel").replaceChildren(...B.map(b=>{const o=document.createElement("option");o.value=b.id;o.textContent=`${weekRange(b)} · ${b.n} هزة`;return o}));$("mSel").value=MK;
-  drawMonth($("mcv"),MK);$("mNews").value=monthNews(MK);return true}
-async function openMonth(){view("M");fillWeeks();window.scrollTo(0,0);if(await pullEvents())fillWeeks()}
+  drawMonth($("mcv"),MK);$("mNews").value=monthNews(MK);MSIG=(localStorage.getItem(EVK)||"").length+"|"+(localStorage.getItem("imos-log")||"").length+"|"+MK;return true}
+function openMonth(){view("M");window.scrollTo(0,0);requestAnimationFrame(()=>setTimeout(()=>{fillWeeks();const b=localStorage.getItem(EVK);pullEvents().then(ok=>{if(ok&&localStorage.getItem(EVK)!==b)fillWeeks(true)})},0))}
 $("tM").onclick=openMonth;
-$("mSel").onchange=e=>{MK=e.target.value;MBG=null;drawMonth($("mcv"),MK);$("mNews").value=monthNews(MK)};
+$("mSel").onchange=e=>{MK=e.target.value;MBG=null;fillWeeks(true)};
 async function monthBlob(){const c=document.createElement("canvas");c.width=3072;c.height=2048;drawMonth(c,MK);drawMonth($("mcv"),MK);return toBlob(c,"image/png")}
 async function weeklyPlan(k){await reliefReady();const tmp=document.createElement("canvas");tmp.width=1536;tmp.height=1024;drawMonth(tmp,k);const wide=!!window._WIDEON,T0=wide?14.6:12;
   const D=monthData(k),G={};for(const q of D.Q){const w=whereQ(q);if(!w.inIq)continue;const gv=w.name.split(" / ")[0],e=q._sp||window._TP(q.lo,q.la);(G[gv]=G[gv]||[]).push([e,q.m])}
@@ -1003,7 +1048,7 @@ function endCard(g,P,a){const cx=768,cy=560;g.save();g.globalAlpha=a;rrg(g,cx-38
   rrg(g,cx-360,cy-195,720,70,18);g.fillStyle="#c8101a";g.fill();gtxt(g,"ملخص الأسبوع",cx,cy-160,38,"#fff");gtxt(g,P.D.label||"",cx,cy-95,30,"#bed0e8");
   const n=P.D.n;gtxt(g,`${n} ${n>2&&n<11?"هزات مسجلة":"هزة مسجلة"}`,cx,cy-20,58,"#fff");if(P.top)gtxt(g,`أقوى هزة ${P.top.m} درجة · ${whereQ(P.top).name}`,cx,cy+60,36,"#ff5a62");gtxt(g,"نتمنى لكم السلامة",cx,cy+148,38,"#fff");g.restore()}
 $("mVid").onclick=async()=>{if(recBusy)return;recBusy=true;$("mVid").textContent="جاري التحضير…";
-  try{const P=await weeklyPlan(MK);$("mVid").textContent="جاري التسجيل…";await recordAnim((g,t)=>weeklyFrame(g,P,t),$("mfx"),P.dur,`weekly-report-${MK}`,null,"music/weekly.m4a")}catch(e){say("ما گدرت أسجل الفيديو بهذا الجهاز.")}finally{TOUR=false;recBusy=false;$("mVid").textContent="فيديو متحرك";MBG=null;drawMonth($("mcv"),MK)}};
+  try{const P=await weeklyPlan(MK);$("mVid").textContent="جاري التسجيل…";await recordAnim((g,t)=>weeklyFrame(g,P,t),$("mfx"),P.dur,`weekly-report-${MK}`,null,"music/weekly.aac",$("mVid"))}catch(e){say("ما گدرت أسجل الفيديو بهذا الجهاز.")}finally{TOUR=false;recBusy=false;$("mVid").textContent="فيديو متحرك";MBG=null;drawMonth($("mcv"),MK)}};
 function monthNews(k){const D=monthData(k),n=D.n;if(!n)return"";
   const IN={},OUT={};let nin=0,nout=0;for(const q of D.Q){const w=whereQ(q);if(w.inIq){IN[w.name]=(IN[w.name]||0)+1;nin++}else{OUT[w.name]=(OUT[w.name]||0)+1;nout++}}
   const hz=c=>c===1?"هزة واحدة":c===2?"هزتين":c<11?`${c} هزات`:`${c} هزة`,fd=d=>d.split("-").reverse().join("/");
@@ -1048,7 +1093,7 @@ async function pullEvents(){if(!CFG.sheetUrl||!navigator.onLine)return false;try
   if(j.events.length||!evAll().length){LS.set(EVK,j.events)}return true}catch(e){return false}}
 $("mNewsB").onclick=()=>{$("mNews").value=monthNews(MK)};
 $("mCopy").onclick=async()=>{if(!$("mNews").value.trim())$("mNews").value=monthNews(MK);try{await navigator.clipboard.writeText($("mNews").value);say("انتسخ الخبر.")}catch(e){$("mNews").select();say("النص محدد، انسخه.")}};
-$("mSave").onclick=async()=>{const b=await monthBlob();const r=await deliver(b,`weekly-report-${MK}.png`,"image/png");if(r==="none"){overlay(b);say("اضغط مطولاً على الصورة واختار حفظ.")}else if(r!=="abort")say(isIOS?"اختار \"حفظ الصورة\" من القائمة.":"انحفظت الصورة.")};
+$("mSave").onclick=async()=>{const b=await monthBlob();const r=await deliver(b,`weekly-report-${MK}.png`,"image/png");if(r!=="none"&&r!=="abort")showResult(b,"img");if(r==="none"){overlay(b);say("اضغط مطولاً على الصورة واختار حفظ.")}else if(r!=="abort")say(isIOS?"اختار \"حفظ الصورة\" من القائمة.":"انحفظت الصورة.")};
 $("mWa").onclick=async()=>{const b=await monthBlob();if(!$("mNews").value.trim())$("mNews").value=monthNews(MK);const text=$("mNews").value;
   const file=new File([b],`weekly-report-${MK}.png`,{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[file],text})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
   const r=await deliver(b,file.name,"image/png");if(r==="none")overlay(b);say("انحفظت الصورة. افتح واتساب ودزها.",["https://wa.me/?text="+encodeURIComponent(text),"فتح واتساب"],12000)};
