@@ -91,7 +91,12 @@ dialog .two{margin-top:14px}
 /* log */
 .logtop{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
 .logtop label{flex:1;min-width:200px}
-.logtop label.ym{min-width:120px}
+.ymw{position:relative;flex:1;min-width:200px;display:grid;gap:6px}.ymlab{font-size:14px;color:var(--mut,#9fb0c8);font-weight:700}
+#ymBtn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;font-weight:800}
+.ympop{position:absolute;top:100%;inset-inline:0;z-index:30;margin-top:6px;background:#0d1a33;border:1px solid rgba(200,215,240,.35);border-radius:16px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.ymhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ymhead b{font-size:22px}.ymhead button{min-width:84px;font-size:16px;padding:8px 10px}
+.ymgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.ymgrid button{padding:10px 4px;font-size:15px;line-height:1.3;display:grid;gap:2px}
+.ymgrid button small{font-size:12px;opacity:.85}.ymgrid button.has{border-color:rgba(255,80,90,.6)}.ymgrid button.none{opacity:.45}.ymgrid button.on{background:#c8101a;color:#fff;border-color:#ff4650}
 .stat{font-size:14px;color:var(--mute)}
 .list{display:grid;gap:10px}
 .item{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;text-align:start;background:#0d2240;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:64px}
@@ -210,7 +215,10 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 </div>
 <div id="vLog" hidden>
 <section class="card">
-<div class="logtop"><label class="ym">السنة<select id="year"></select></label><label class="ym">الشهر<select id="month"></select></label><button type="button" id="bSync">تحديث السجل</button></div>
+<div class="logtop"><div class="ymw"><span class="ymlab">الفترة</span><button type="button" id="ymBtn" aria-haspopup="true" aria-expanded="false"><span id="ymTxt">كل السجل</span><span aria-hidden="true">📅</span></button>
+<div id="ymPop" class="ympop" hidden><div class="ymhead"><button type="button" id="ymPrev" aria-label="السنة السابقة">›</button><b id="ymYear">2026</b><button type="button" id="ymNext" aria-label="السنة الجاية">‹</button></div>
+<div class="ymgrid" id="ymGrid"></div><div class="two"><button type="button" id="ymYearAll">كل السنة</button><button type="button" id="ymAll">كل السجل</button></div></div></div>
+<button type="button" id="bSync">تحديث السجل</button></div>
 <span id="admBadge" hidden></span>
 <p class="stat" id="logStat"></p>
 <div class="list" id="list"></div>
@@ -755,13 +763,8 @@ async function pull(){if(!CFG.sheetUrl||!navigator.onLine)return false;
     LS.set("imos-log",[...map.values()].slice(0,3000));return true}catch(e){return false}}
 const sortKey=l=>`${l.date||""} ${l.ap==="م"?"1":"0"}${(l.time||"").replace(/^12/,"00")} ${l.updated||""}`;
 function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKey(b).localeCompare(sortKey(a)));
-  const yc={},mc={};for(const l of logs){const y=(l.date||"").slice(0,4)||"—";yc[y]=(yc[y]||0)+1}
-  const ys=$("year"),cy=ys.value||"all";const yo=[["all",`كل السنين (${logs.length})`],...Object.keys(yc).sort().reverse().map(y=>[y,y==="—"?`بدون تاريخ (${yc[y]})`:`${y} (${yc[y]})`])];
-  ys.replaceChildren(...yo.map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));ys.value=yo.some(o=>o[0]===cy)?cy:"all";const Y=ys.value;
-  const inY=logs.filter(l=>Y==="all"||((l.date||"").slice(0,4)||"—")===Y);for(const l of inY){const k=(l.date||"").slice(5,7);if(k)mc[k]=(mc[k]||0)+1}
-  const sel=$("month"),cur=sel.value;const mo=[["all",`كل الأشهر (${inY.length})`],...Object.keys(mc).sort().reverse().map(k=>[k,`${MONTHS[+k-1]} (${mc[k]})`])];
-  sel.replaceChildren(...mo.map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));sel.value=mo.some(o=>o[0]===cur)?cur:"all";sel.disabled=Y==="all"&&false;
-  const show=inY.filter(l=>sel.value==="all"||(l.date||"").slice(5,7)===sel.value);
+  const show=logs.filter(l=>{const d=l.date||"";if(YM.y==="all")return true;if(d.slice(0,4)!==YM.y)return false;return YM.m==="all"||d.slice(5,7)===YM.m});
+  $("ymTxt").textContent=YM.y==="all"?`كل السجل (${logs.length})`:YM.m==="all"?`كل سنة ${YM.y} (${show.length})`:`${MONTHS[+YM.m-1]} ${YM.y} (${show.length})`;
   const pend=LS.get("imos-outbox",[]).length;
   $("logStat").textContent=(CFG.sheetUrl?(pend?`${pend} تقرير بانتظار الرفع للسجل المشترك.`:"السجل متزامن ويه الجدول المشترك."):"السجل المشترك مو مفعّل بعد، التقارير محفوظة على هذا التلفون بس.");
   const list=$("list");if(!show.length){list.innerHTML='<p class="empty">ماكو تقارير بعد.</p>';return}
@@ -772,7 +775,16 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
     const vb=document.createElement("span");vb.className="vb "+(l.v==="ok"?"ok":l.v==="no"?"no":l.v==="kept"?"kept":l.v==="arch"?"arch":l.v==="user"?"user":"wait");vb.textContent=l.v==="ok"?"✓ مؤكد · "+(l.vsrc||""):l.v==="no"?"⚠ غير مؤكد":l.v==="kept"?"✓ هزة محلية":l.v==="arch"?"🗂 أرشيف":l.v==="user"?"✓ أكده المستخدم":"⏳ بانتظار التأكيد";
     b.append(m,a,c,vb);b.onclick=()=>openRec(l);return b}))}
 function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom)});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
-$("month").onchange=renderLog;$("year").onchange=()=>{$("month").value="all";renderLog()};
+let YM={y:"all",m:"all"},YMV=new Date().getFullYear();
+function ymDraw(){const logs=LS.get("imos-log",[]),c={};for(const l of logs){const d=l.date||"";if(d.slice(0,4)===String(YMV)){const m=d.slice(5,7);c[m]=(c[m]||0)+1}}
+  $("ymYear").textContent=YMV;$("ymPrev").textContent="→ "+(YMV-1);$("ymNext").textContent=(YMV+1)+" ←";$("ymGrid").replaceChildren(...MONTHS.map((n,i)=>{const m=String(i+1).padStart(2,"0"),b=document.createElement("button");b.type="button";
+    b.className=(c[m]?"has":"none")+(YM.y===String(YMV)&&YM.m===m?" on":"");b.innerHTML=`<span>${n}</span><small>${c[m]?c[m]+" تقرير":"—"}</small>`;b.onclick=()=>{YM={y:String(YMV),m};ymClose();renderLog()};return b}))}
+function ymOpen(){YMV=YM.y==="all"?new Date().getFullYear():+YM.y;ymDraw();$("ymPop").hidden=false;$("ymBtn").setAttribute("aria-expanded","true")}
+function ymClose(){$("ymPop").hidden=true;$("ymBtn").setAttribute("aria-expanded","false")}
+$("ymBtn").onclick=e=>{e.stopPropagation();$("ymPop").hidden?ymOpen():ymClose()};
+$("ymPrev").onclick=()=>{YMV--;ymDraw()};$("ymNext").onclick=()=>{YMV++;ymDraw()};
+$("ymYearAll").onclick=()=>{YM={y:String(YMV),m:"all"};ymClose();renderLog()};$("ymAll").onclick=()=>{YM={y:"all",m:"all"};ymClose();renderLog()};
+document.addEventListener("click",e=>{if(!$("ymPop").hidden&&!e.target.closest(".ymw"))ymClose()});
 $("bSync").onclick=async()=>{say("جاري التحديث…");await flush();const ok=await pull();renderLog();say(ok?"تحدث السجل.":(CFG.sheetUrl?"ماكو نت، عرضت النسخة المحفوظة على التلفون.":"السجل المشترك مو مفعّل بعد."))};
 function view(v){$("vReport").hidden=v!=="R";$("vLog").hidden=v!=="L";$("vMonth").hidden=v!=="M";$("vAdmin").hidden=v!=="A";$("tR").setAttribute("aria-pressed",v==="R");$("tM").setAttribute("aria-pressed",v==="M");$("tL").setAttribute("aria-pressed",v==="L");$("tA").setAttribute("aria-pressed",v==="A");document.querySelector(".bar").hidden=v!=="R";if(v==="L"){requestAnimationFrame(()=>setTimeout(()=>{renderLog();const b=localStorage.getItem("imos-log");pull().then(ok=>{if(ok&&localStorage.getItem("imos-log")!==b)renderLog()})},0))}}
 /* ---------- users and the admin page ---------- */
