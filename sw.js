@@ -1,8 +1,8 @@
 // غيّر رقم النسخة كل ما ترفع تعديل، حتى يوصل التحديث لكل التلفونات
-const VERSION = "imos-v7.5.0";
+const VERSION = "imos-v9.0.0";
 // الملفات الأساسية تنحفظ بالتلفون أول مرة، فالتطبيق يفتح فوراً وبدون نت
-const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'img/base.webp', 'img/imos.webp', 'img/iso.webp', 'img/org.webp', 'img/zf.webp', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2', 'fonts/mapsans-700-1.woff2'];
-// الخطوط الإضافية (تنسيق الخط) تنحفظ بالخلفية بعدين
+const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'img/base.webp', 'img/imos.webp', 'img/iso.webp', 'img/org.webp', 'img/zf.webp', 'data/geo.js', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2', 'fonts/mapsans-700-1.woff2'];
+// الملفات الثقيلة (التضاريس، الموسيقى، قارئ الإكسل) ما تنزل إلا وقت الحاجة، وبعدها تنحفظ بالتلفون
 const EXTRA = [];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(f => fetch(f, {cache: "reload"}).then(r => r.ok && c.put(f, r)).catch(() => {})))).then(() => self.skipWaiting()));
