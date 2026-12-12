@@ -25,7 +25,7 @@
 @font-face{font-family:MapSans;font-weight:700;src:url(fonts/mapsans-700-1.woff2) format("woff2")}
 :root{color-scheme:dark;--bg:#0a1628;--card:#10233f;--line:#24406a;--ink:#eef3fa;--mute:#a5b6cc;--warn:#ffcf6e}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background:#0a1628}
 body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16335c 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(4vw,12px) 8px;border-bottom:2px solid #d5121c;position:sticky;top:0;background:#0a1628f2;z-index:5}
 header img{width:42px;height:42px;border-radius:11px;box-shadow:0 2px 8px #0008}
@@ -33,8 +33,9 @@ header .t{flex:1}
 header h1{font-size:19px;line-height:1.15;margin:0;font-weight:900}
 header small{display:block;color:var(--mute);font-size:13px;font-weight:500;line-height:1.35}
 header .uname{display:block;font-size:12px;color:#ffb3b7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tabs{display:flex;gap:6px}
-.tabs button{min-height:40px;padding:4px 12px;font-size:15px}
+header{flex-direction:column;align-items:stretch}.hrow{display:flex;align-items:center;gap:10px}.hrow h1{text-align:right}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs button{min-height:42px;padding:4px 2px;font-size:14px;white-space:nowrap}
 .tabs button[aria-pressed=true]{background:#d5121c;border-color:#ff5a61}
 main{display:grid;gap:14px;padding:12px max(4vw,12px) 24px;max-width:1500px;margin:auto}
 @media(min-width:980px){#vReport{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}.pv{position:sticky;top:76px}}
@@ -141,11 +142,20 @@ dialog .two{margin-top:14px}
 .chkrow .m{font-size:17px;font-weight:900;background:#9c0b12;border-radius:8px;padding:2px 8px;min-width:48px;text-align:center}
 .chkrow .t{display:grid;font-size:14px;font-weight:700}.chkrow .t small{font-size:12px;color:var(--mute);font-weight:500}
 .chkrow.on{border-color:#ff5a61;background:#2a1020}
+header{background:radial-gradient(420px 160px at 88% 0,rgba(213,18,28,.35),transparent 70%),linear-gradient(160deg,#170b18 0%,#0a1628 55%,#0c2246 100%)!important;border-bottom:0!important;box-shadow:0 2px 0 #d5121c,0 6px 18px rgba(213,18,28,.25)}
+header img{width:50px!important;height:50px!important;border-radius:13px!important;box-shadow:0 0 0 2px rgba(255,90,97,.55),0 6px 18px rgba(213,18,28,.55)!important}
+header h1{font-size:24px!important;letter-spacing:.3px;background:linear-gradient(90deg,#fff 0%,#fff 55%,#ff6b72 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header small{color:#d7e2f2!important;font-weight:700!important}
+.ublk{margin-inline-start:auto;display:flex;flex-direction:column;align-items:center;gap:3px;max-width:42%}.ulab{font-size:11px;font-weight:700;color:#9fb0c8}
+header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 10px;border-radius:999px;background:rgba(213,18,28,.18);border:1px solid rgba(255,90,97,.45);color:#ffd2d5!important;font-size:12px;font-weight:700}
+.tabs button{background:rgba(19,44,80,.75);border-color:rgba(76,116,170,.6)}
+.copy{text-align:center;color:#8fa3bf;font-size:12.5px;font-weight:500;line-height:1.7;padding:6px 14px 18px;border-top:1px solid #1d3558;margin:6px max(4vw,12px) 0}
+.copy b{color:#c9d6e8;font-weight:700}
 </style>
 </head>
 <body>
-<header><img id="hlogo" alt="" src="icon-192.png"><div class="t"><h1 dir="ltr">Quake Report</h1><small id="who">قسم الرصد الزلزالي</small></div>
-<div class="tabs"><button type="button" id="tR" aria-pressed="true">تقرير</button><button type="button" id="tL" aria-pressed="false">السجل</button></div></header>
+<header><div class="hrow"><img id="hlogo" alt="" src="icon-192.png"><div class="t"><h1 dir="ltr">Quake Report</h1><small id="who">قسم الرصد الزلزالي</small></div><div class="ublk" id="ublk" hidden><span class="ulab">اسم المستخدم</span><span class="uname" id="uchip"></span></div></div>
+<nav class="tabs" aria-label="الأقسام"><button type="button" id="tR" aria-pressed="true">تقرير آني</button><button type="button" id="tM" aria-pressed="false">تقرير شهري</button><button type="button" id="tL" aria-pressed="false">السجل</button><button type="button" id="tA" aria-pressed="false">🔒 المتابعة</button></nav></header>
 <main>
 <div id="vReport">
 <form id="f" autocomplete="off" style="display:grid;gap:14px">
@@ -196,14 +206,13 @@ dialog .two{margin-top:14px}
 <div id="vLog" hidden>
 <section class="card">
 <div class="logtop"><label>الشهر<select id="month"></select></label><button type="button" id="bSync">تحديث السجل</button></div>
-<button type="button" id="bMonth" style="background:linear-gradient(#e3121b,#9c0b12);border-color:#ff5a61;font-weight:900">الخارطة الشهرية للشهر المختار</button>
-<button type="button" id="bAdmin">🔒 المتابعة<span class="badge" id="admBadge" hidden></span></button>
+<span id="admBadge" hidden></span>
 <p class="stat" id="logStat"></p>
 <div class="list" id="list"></div>
 </section>
 </div>
 <div id="vAdmin" hidden class="adm" style="display:grid;gap:12px">
-<div class="two"><button type="button" id="aBack">→ رجوع للسجل</button><button type="button" id="aRef">تحديث</button></div>
+<button type="button" id="aRef">تحديث</button>
 <div class="kpis"><div><b id="kU">0</b><span>مستخدم</span></div><div><b id="kR">0</b><span>تقرير هذا الشهر</span></div><div><b id="kN">0</b><span>جديد</span></div></div>
 <section class="card"><h3>الجديد من آخر زيارة</h3><div class="list" id="aNew"></div></section>
 <section class="card"><h3>المستخدمين</h3><p class="hint">دوس على أي اسم حتى تشوف تقاريره.</p><div class="list" id="aUsers"></div></section>
@@ -215,13 +224,14 @@ dialog .two{margin-top:14px}
 <button type="button" id="aLock">قفل صفحة المتابعة بهذا الجهاز</button>
 </div>
 <div id="vMonth" hidden style="display:grid;gap:12px">
-<div class="two"><button type="button" id="mBack">→ رجوع للسجل</button><label style="display:block"><select id="mSel" aria-label="الشهر" style="font-size:16px;padding:6px 8px"></select></label></div>
+<label>الشهر<select id="mSel" aria-label="الشهر"></select></label>
 <section class="pv"><canvas id="mcv" width="1536" height="1024" aria-label="الخارطة الشهرية"></canvas><canvas id="mfx" width="1536" height="1024" aria-hidden="true"></canvas></section>
 <p class="hint">التقارير الحقيقية بس تدخل بالخارطة. النقاط تنبض على الشاشة بس، والصورة تنحفظ ثابتة.</p>
 <section class="card"><h2>خبر الشهر</h2><div class="two"><button type="button" id="mNewsB">توليد الخبر</button><button type="button" id="mCopy">نسخ الخبر</button></div><textarea id="mNews" aria-label="خبر الشهر" style="min-height:220px;font-weight:500;font-size:16px"></textarea></section>
 <div class="row3"><button type="button" id="mSave" style="background:linear-gradient(#e3121b,#9c0b12);border-color:#ff5a61;font-weight:900">حفظ الصورة</button><button type="button" id="mVid" style="background:linear-gradient(#5b2a86,#3a1660);border-color:#a46bd9;font-weight:900">فيديو متحرك</button><button type="button" id="mWa" style="background:#128c4a;border-color:#25d366;font-weight:900">واتساب</button></div>
 </div>
 </main>
+<footer class="copy">© <span id="yr"></span> جميع الحقوق محفوظة<br><b>قسم الرصد الزلزالي / الهيئة العامة للأنواء الجوية والرصد الزلزالي</b></footer>
 <div class="bar"><button class="p" id="bSave" type="button">حفظ الصورة</button><button class="pdf" id="bPdf" type="button">حفظ PDF</button><button class="vid" id="bVid" type="button">فيديو متحرك</button><button class="wa" id="bWa" type="button">واتساب</button></div>
 <div class="msg" id="msg" role="status"></div>
 <dialog id="dCheck"><h3>⚠ انتبه قبل الإرسال</h3><p class="hint">لكيت هذني الملاحظات بالتقرير:</p><ul class="chk-list" id="chkList"></ul><div class="two"><button type="button" id="ckBack">رجوع للتعديل</button><button type="button" class="danger" id="ckGo">كمل الحفظ</button></div></dialog>
@@ -622,7 +632,8 @@ $("bCopy").onclick=async()=>{const t=$("news").value||makeNews();$("news").value
 /* ---------- user + shared log ---------- */
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const uname=()=>LS.get("imos-user","");
-function showWho(){const w=$("who");w.textContent="قسم الرصد الزلزالي";if(uname()){const u=document.createElement("span");u.className="uname";u.textContent="المستخدم: "+uname();w.append(u)}}
+document.getElementById("yr").textContent=new Date().getFullYear();
+function showWho(){$("who").textContent="قسم الرصد الزلزالي";$("ublk").hidden=!uname();$("uchip").textContent="👤 "+uname()}
 function askName(){$("uName").value=uname();try{$("dName").showModal()}catch(e){}}
 $("nOk").onclick=()=>{const v=$("uName").value.trim();if(v){LS.set("imos-user",v);showWho();regUser(true)}$("dName").close()};
 $("nLater").onclick=()=>$("dName").close();
@@ -666,7 +677,7 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
 function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom)});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
 $("month").onchange=renderLog;
 $("bSync").onclick=async()=>{say("جاري التحديث…");await flush();const ok=await pull();renderLog();say(ok?"تحدث السجل.":(CFG.sheetUrl?"ماكو نت، عرضت النسخة المحفوظة على التلفون.":"السجل المشترك مو مفعّل بعد."))};
-function view(v){$("vReport").hidden=v!=="R";$("vLog").hidden=v!=="L";$("vMonth").hidden=v!=="M";$("vAdmin").hidden=v!=="A";$("tR").setAttribute("aria-pressed",v==="R");$("tL").setAttribute("aria-pressed",v==="L"||v==="M"||v==="A");document.querySelector(".bar").hidden=v!=="R";if(v==="L"){renderLog();pull().then(ok=>{if(ok)renderLog()})}}
+function view(v){$("vReport").hidden=v!=="R";$("vLog").hidden=v!=="L";$("vMonth").hidden=v!=="M";$("vAdmin").hidden=v!=="A";$("tR").setAttribute("aria-pressed",v==="R");$("tM").setAttribute("aria-pressed",v==="M");$("tL").setAttribute("aria-pressed",v==="L");$("tA").setAttribute("aria-pressed",v==="A");document.querySelector(".bar").hidden=v!=="R";if(v==="L"){renderLog();pull().then(ok=>{if(ok)renderLog()})}}
 /* ---------- users and the admin page ---------- */
 function UID(){let u=LS.get("imos-uid","");if(!u){u="u"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);LS.set("imos-uid",u)}return u}
 function devName(){const a=navigator.userAgent;return /iPad/.test(a)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"آيباد":/iPhone/.test(a)?"آيفون":/Android/.test(a)?"أندرويد":/Windows/.test(a)?"حاسبة ويندوز":/Mac/.test(a)?"ماك":"جهاز آخر"}
@@ -676,7 +687,7 @@ let ADM=null;
 async function admFetch(pin){if(!CFG.sheetUrl)return{ok:false,error:"nosheet"};try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=admin&pin="+encodeURIComponent(pin)+"&t="+Date.now());return await r.json()}catch(e){return{ok:false,error:"net"}}}
 const tsOf=v=>{const t=Date.parse(v);return isNaN(t)?0:t};
 function admNew(d){const seen=LS.get("imos-seen",0);return{users:d.users.filter(u=>tsOf(u.first)>seen),reps:d.reports.filter(r=>tsOf(r.created)>seen)}}
-function setBadges(n){const b=$("admBadge");b.hidden=!n;b.textContent=n;let t=$("tL").querySelector(".dot");if(n){if(!t){t=document.createElement("span");t.className="badge dot";$("tL").append(t)}t.textContent=n}else if(t)t.remove()}
+function setBadges(n){const b=$("admBadge");b.hidden=true;b.textContent=n;let t=$("tA").querySelector(".dot");if(n){if(!t){t=document.createElement("span");t.className="badge dot";$("tA").append(t)}t.textContent=n}else if(t)t.remove()}
 async function admCheck(){const pin=LS.get("imos-pin","");if(!pin)return;const d=await admFetch(pin);if(!d.ok){if(d.error==="pin")LS.set("imos-pin","");return}ADM=d;const nw=admNew(d);setBadges(nw.users.length+nw.reps.length)}
 const when=v=>{const t=tsOf(v);if(!t)return v||"";const d=new Date(t),p=n=>String(n).padStart(2,"0");let h=d.getHours(),ap=h<12?"ص":"م";h=h%12||12;return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(h)}:${p(d.getMinutes())} ${ap}`};
 function itm(tag,a,b,isNew,on){const e=document.createElement(on?"button":"div");if(on){e.type="button";e.onclick=on}e.className="item"+(isNew?" new":"");const m=document.createElement("span");m.className="m";m.textContent=tag;const x1=document.createElement("span");x1.className="a";x1.textContent=a;const x2=document.createElement("span");x2.className="b";x2.textContent=b;e.append(m,x1,x2);return e}
@@ -715,8 +726,8 @@ function showUser(name){const R=ADM.reports.filter(r=>(r.user||"")===name).sort(
 async function openAdmin(){const pin=LS.get("imos-pin","");if(!pin){$("pinIn").value="";$("pinErr").textContent="";$("dPin").showModal();return}
   say("جاري التحميل…");const d=await admFetch(pin);if(!d.ok){if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
   ADM=d;$("aUserBox").hidden=true;view("A");renderAdmin();say("");LS.set("imos-seen",Date.now());setBadges(0);window.scrollTo(0,0)}
-$("bAdmin").onclick=openAdmin;$("aBack").onclick=()=>view("L");$("aRef").onclick=openAdmin;
-$("aLock").onclick=()=>{LS.set("imos-pin","");setBadges(0);view("L");say("انقفلت صفحة المتابعة بهذا الجهاز.")};
+$("tA").onclick=openAdmin;$("aRef").onclick=openAdmin;
+$("aLock").onclick=()=>{LS.set("imos-pin","");setBadges(0);view("R");say("انقفلت صفحة المتابعة بهذا الجهاز.")};
 $("pinNo").onclick=()=>$("dPin").close();
 $("pinOk").onclick=async()=>{const pin=$("pinIn").value.trim();if(!pin)return;$("pinErr").textContent="جاري التحقق…";const d=await admFetch(pin);
   if(!d.ok){$("pinErr").textContent=d.error==="pin"?"الرمز غلط.":"ما گدرت أتصل بالسجل، تأكد من النت.";return}
@@ -781,10 +792,10 @@ function drawMonth(cvs,k,A){const keep=x;x=cvs.getContext("2d");const D=monthDat
  [["أقل من 3","46,204,113",7],["3 – 4","255,107,61",9],["4 فأكثر","227,18,27",11]].forEach(([l,c,r],i)=>{const cx=410-i*124;x.beginPath();x.arc(cx,818,r,0,7);x.fillStyle=`rgba(${c},.85)`;x.fill();x.strokeStyle="#fff";x.lineWidth=1.5;x.stroke();txt(l,cx-r-7,818,16,700,"#fff","right")});
  }finally{x=keep}}
 let MK="";
-function openMonth(){const ks=monthKeys(),sel=$("month").value;MK=ks.includes(sel)?sel:ks[0];
+function openMonth(){const ks=monthKeys();MK=ks.includes(MK)?MK:ks[0];
   $("mSel").replaceChildren(...ks.map(k=>{const o=document.createElement("option");o.value=k;o.textContent=monthLabel(k);return o}));$("mSel").value=MK;
   view("M");drawMonth($("mcv"),MK);$("mNews").value=monthNews(MK);window.scrollTo(0,0)}
-$("bMonth").onclick=openMonth;$("mBack").onclick=()=>view("L");
+$("tM").onclick=openMonth;
 $("mSel").onchange=e=>{MK=e.target.value;drawMonth($("mcv"),MK);$("mNews").value=monthNews(MK)};
 async function monthBlob(){const c=document.createElement("canvas");c.width=3072;c.height=2048;drawMonth(c,MK);drawMonth($("mcv"),MK);return toBlob(c,"image/png")}
 $("mVid").onclick=async()=>{if(recBusy)return;recBusy=true;$("mVid").textContent="جاري التسجيل…";
