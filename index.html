@@ -161,6 +161,37 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 .tabs button{background:rgba(19,44,80,.75);border-color:rgba(76,116,170,.6)}
 .copy{text-align:center;color:#8fa3bf;font-size:12.5px;font-weight:500;line-height:1.7;padding:6px 14px 18px;border-top:1px solid #1d3558;margin:6px max(4vw,12px) 0}
 .copy b{color:#c9d6e8;font-weight:700}
+
+#splash{position:fixed;inset:0;z-index:10000;background:radial-gradient(120% 70% at 50% 42%,#173063 0%,#0b1834 55%,#060d1f 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:spOut .45s ease 2.05s forwards}
+#splash .rg{position:absolute;left:50%;top:calc(50% - 102px);width:130px;height:130px;margin:-65px 0 0 -65px;border:2px solid rgba(255,70,80,.9);border-radius:50%;opacity:0;animation:spRing 1.6s cubic-bezier(.15,.6,.3,1) .5s forwards}
+#splash .rg.b{animation-delay:.75s}#splash .rg.c{animation-delay:1s}#splash .rg.d{animation-delay:1.25s;background:radial-gradient(circle,rgba(227,18,27,.18),transparent 70%);border-color:rgba(255,70,80,.5)}
+#splash img{width:120px;height:120px;border-radius:30px;position:relative;margin-top:-90px;opacity:0;transform:scale(.3);animation:spPop .6s cubic-bezier(.2,1.6,.4,1) .3s forwards,spShake .5s linear .95s;box-shadow:0 0 40px rgba(227,18,27,.55)}
+#splash h1{direction:ltr;font-size:40px;font-weight:900;margin:22px 0 0;opacity:0;letter-spacing:8px;animation:spTxt .6s ease 1s forwards}#splash h1 span{color:#ff3b44}
+#splash p{margin:4px 0 0;color:#c9d2e3;font-weight:700;font-size:16px;opacity:0;animation:spTxt .6s ease 1.25s forwards}
+#splash small{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));color:#7f93b5;font-size:12px;opacity:0;animation:spTxt .6s ease 1.4s forwards}
+@keyframes spShake{0%,100%{transform:none}15%{transform:translate(-5px,1px) rotate(-2deg)}30%{transform:translate(5px,-1px) rotate(2deg)}45%{transform:translate(-4px,0) rotate(-1.5deg)}60%{transform:translate(3px,1px) rotate(1deg)}75%{transform:translate(-2px,0)}}@keyframes spRing{0%{opacity:0;transform:scale(.6)}15%{opacity:.9}100%{opacity:0;transform:scale(3.6)}}
+@keyframes spPop{to{opacity:1;transform:none}}@keyframes spTxt{to{opacity:1;letter-spacing:0;transform:none}}@keyframes spOut{to{opacity:0;visibility:hidden}}
+#home{position:fixed;inset:0;z-index:900;overflow:auto;background:radial-gradient(120% 60% at 50% 0%,#173063 0%,#0a1628 60%);padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+#home[hidden]{display:none}
+#home .hm{opacity:0;transform:translateY(18px);animation:hmIn .5s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes hmIn{to{opacity:1;transform:none}}
+#home .top{display:flex;align-items:center;gap:12px}#home .top img{width:52px;height:52px;border-radius:14px}
+#home .top b{display:block;direction:ltr;text-align:right;font-size:22px;font-weight:900}#home .top b span{color:#ff3b44}#home .top small{color:var(--mute);font-size:13px}
+#home .hi{font-size:26px;font-weight:900;margin-top:6px}#home .hi small{display:block;font-size:14px;color:var(--mute);font-weight:500}
+#home .last{border-radius:18px;padding:14px 16px;background:linear-gradient(135deg,#7c0d14,#3a0b17 60%,#16264a);border:1px solid #ff5a61;position:relative;overflow:hidden}
+#home .last .lt{font-size:13px;color:#ffc9cc;font-weight:700}#home .last .lm{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+#home .last .lm b{font-size:40px;font-weight:900;direction:ltr}#home .last .lm span{font-size:17px;font-weight:700}
+#home .last .ld{font-size:13px;color:#e8d5d8;margin-top:2px}#home .last .lc{position:absolute;left:14px;top:12px;font-size:12px;background:rgba(0,0,0,.3);padding:3px 10px;border-radius:20px;color:#fff}
+#home .last svg{position:absolute;left:0;bottom:0;width:100%;height:40px;opacity:.35}
+#home .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#home .tile{border:1px solid #2f4f86;background:linear-gradient(160deg,#16305e,#0f2142);border-radius:20px;padding:18px 12px 16px;text-align:center;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .15s}
+#home .tile:active,#home .tile.press{transform:scale(.95);border-color:#ff5a61}
+#home .tile i{font-style:normal;font-size:36px;width:66px;height:66px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.07)}
+#home .tile b{font-size:18px;font-weight:900}#home .tile small{font-size:12px;color:var(--mute);line-height:1.4}
+#home .tile.main{grid-column:1/-1;flex-direction:row;text-align:right;background:linear-gradient(135deg,#e3121b,#8f0a12);border-color:#ff6970;padding:18px}
+#home .tile.main i{background:rgba(255,255,255,.18)}#home .tile.main div{flex:1}#home .tile.main small{color:#ffd9db}
+#home .foot{margin-top:auto;text-align:center;font-size:12px;color:#7f93b5;padding-top:6px}
+#hlogo{cursor:pointer}
 dialog.newd{border:2px solid #e3121b;background:linear-gradient(160deg,#16305e,#0b1830);border-radius:22px;padding:22px 18px 18px;max-width:min(90vw,380px)}
 dialog.newd::backdrop{background:rgba(3,8,20,.72)}.newd .nh{text-align:center;margin-bottom:12px}.newd .nh i{display:block;font-style:normal;font-size:44px;line-height:1.2}
 .newd .nh b{display:block;font-size:20px;font-weight:900}.newd .nh small{color:#a9b7d0;font-size:13px}
@@ -483,16 +514,16 @@ function values(d){if(LAYER.noval)return;
 /* ---------- form state ---------- */
 const F=["mag","mt","dep","dt","tm","ap","lat","lon","dis","loc","feel","place","news"];
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="9.6";
+const APPV="9.7";
+const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
 const NEWS=[
- ["💾","الصورة والـ PDF والفيديو تنحفظ وتنفتح مباشرة من تضغط، وتكدر تشاركها من نفس المكان."],
- ["📅","اختيار الفترة بالسجل صار مثل التقويم: تختار السنة والشهر، أو كل السنة، أو كل السجل."],
- ["⚡","الفيديو المتحرك صار يتجهز أسرع."],
- ["🔄","من هسه، كل ما ينزل تحديث جديد تطلعلك رسالة حتى تحدّث بضغطة وحدة."]];
+ ["✨","شاشة افتتاحية جديدة للتطبيق."],
+ ["🏠","شاشة رئيسية بيها آخر هزة مسجلة وعدد هزات الشهر، وبطاقات للتنقل بين الصفحات."],
+ ["👆","تكدر ترجع للشاشة الرئيسية بأي وقت من تضغط على أيقونة التطبيق اللي بالأعلى."]];
 function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
-  const old=seen||localStorage.getItem(KEY)||localStorage.getItem("imos-log");if(seen===APPV||!old||!NEWS.length)return;
+  const old=seen||WASUSER;if(seen===APPV||!old||!NEWS.length)return;
   $("newVer").textContent="النسخة "+APPV;$("newList").innerHTML=NEWS.map(([i,t])=>`<li><span>${i}</span><div>${t}</div></li>`).join("");
-  $("newOk").onclick=()=>$("dNew").close();if(!$("dName").open)$("dNew").showModal()}catch(e){}}
+  $("newOk").onclick=()=>$("dNew").close();afterSplash(()=>{if(!$("dName").open)$("dNew").showModal()})}catch(e){}}
 const KEY="imos-quake-v3";let dirty={dis:false,loc:false},rid=null;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 function clean(v){return String(v||"").trim().replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/٫/g,".").replace(/[٬،]/g,",")}
@@ -758,7 +789,8 @@ const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 const uname=()=>LS.get("imos-user","");
 document.getElementById("yr").textContent=new Date().getFullYear();
 function showWho(){$("who").textContent="قسم الرصد الزلزالي";$("ublk").hidden=!uname();$("uchip").textContent="👤 "+uname()}
-function askName(){$("uName").value=uname();try{$("dName").showModal()}catch(e){}}
+const afterSplash=f=>{const sp=document.getElementById("splash");if(sp&&!window.__cap)setTimeout(f,2500);else f()};
+function askName(){$("uName").value=uname();afterSplash(()=>{try{$("dName").showModal()}catch(e){}})}
 $("nOk").onclick=()=>{const v=$("uName").value.trim();if(v){LS.set("imos-user",v);showWho();regUser(true)}$("dName").close()};
 $("nLater").onclick=()=>$("dName").close();
 $("who").onclick=askName;
@@ -1184,6 +1216,29 @@ $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+
   if(!uname())setTimeout(askName,400);
   flush();
   showNews();
+
+/* ---------- splash + home ---------- */
+(function(){
+ const H=$("home"),SP=$("splash");if(!H)return;
+ const AR=["كانون الثاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين الثاني","كانون الأول"];
+ const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ function fill(){try{
+  const n=String(LS.get("imos-user","")||"").trim().split(/\s+/)[0];const h=new Date().getHours();
+  $("hmHi").textContent=(h<12?"صباح الخير":"مساء الخير")+(n?" "+n:"")+" 👋";
+  const d=new Date();$("hmDate").textContent=`${DAYS[d.getDay()]} ${d.getDate()} ${AR[d.getMonth()]} ${d.getFullYear()}`;
+  const L=LS.get("imos-log",[]).filter(l=>l&&l.date);const key=l=>l.date+" "+String((typeof t24==="function"?t24(l.time,l.ap):0)??0).padStart(6,"0");
+  L.sort((a,b)=>key(b)<key(a)?-1:1);const ym=d.toISOString().slice(0,7);const cnt=L.filter(l=>String(l.date).startsWith(ym)).length;
+  const wave='<svg viewBox="0 0 300 40" preserveAspectRatio="none"><polyline fill="none" stroke="#fff" stroke-width="2" points="0,20 90,20 100,8 110,32 120,4 130,36 140,14 150,26 160,20 300,20"/></svg>';
+  const l=L[0];$("hmLast").innerHTML=l?`<span class="lc">هزات هذا الشهر: ${cnt}</span><div class="lt">آخر هزة مسجلة</div><div class="lm"><b>${l.mag||"-"}</b><span>${l.place||""}</span></div><div class="ld">${l.date.replace(/-/g,"/")} • ${l.time||""} ${l.ap==="م"||l.ap==="PM"?"م":l.ap?"ص":""}</div>${wave}`
+   :`<div class="lt">آخر هزة مسجلة</div><div class="lm"><span>ما اكو هزات مسجلة بعد</span></div>${wave}`;
+ }catch(e){}}
+ window.showHome=function(){fill();H.hidden=false};
+ H.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{H.hidden=true;const t=$(b.dataset.go);if(t)t.click()});
+ const lg=$("hlogo");if(lg)lg.onclick=()=>{fill();H.querySelectorAll(".hm").forEach(e=>{e.style.animationDelay="0s"});H.hidden=false};
+ if(window.top!==window){SP.remove();return}
+ showHome();
+ if(!window.__cap)setTimeout(()=>SP.remove(),2600);
+})();
   try{if("serviceWorker" in navigator&&window.isSecureContext&&window.top===window&&!/claude\./.test(location.host)){
     const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!reloaded){reloaded=true;save();location.reload()}});
@@ -1197,6 +1252,20 @@ $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+
 }
 </script>
 <dialog id="dNew" class="newd"><div class="nh"><i>🎉</i><b>شنو الجديد بهذا التحديث؟</b><small id="newVer"></small></div><ul id="newList"></ul><button type="button" id="newOk">تمام</button></dialog>
+<div id="home" hidden>
+ <div class="top hm" style="animation-delay:2.15s"><img src="icon-192.png" alt=""><div><b>Quake <span>Report</span></b><small>قسم الرصد الزلزالي</small></div></div>
+ <div class="hi hm" style="animation-delay:2.25s"><span id="hmHi">هلا 👋</span><small id="hmDate"></small></div>
+ <div class="last hm" style="animation-delay:2.35s" id="hmLast"></div>
+ <div class="grid">
+  <button type="button" class="tile main hm" style="animation-delay:2.45s" data-go="tR"><i>⚡</i><div><b>تقرير آني</b><br><small>اكتب بيانات الهزة وطلع التقرير بثواني</small></div></button>
+  <button type="button" class="tile hm" style="animation-delay:2.55s" data-go="tM"><i>🗺</i><b>تقرير أسبوعي</b><small>خارطة وفيديو لهزات الأسبوع</small></button>
+  <button type="button" class="tile hm" style="animation-delay:2.62s" data-go="tL"><i>📋</i><b>السجل</b><small>كل التقارير المحفوظة</small></button>
+  <button type="button" class="tile hm" style="animation-delay:2.69s;grid-column:1/-1;flex-direction:row;justify-content:center" data-go="tA"><i style="width:48px;height:48px;font-size:26px">🔒</i><b>المتابعة</b></button>
+ </div>
+ <div class="foot hm" style="animation-delay:2.8s">خاص بكادر قسم الرصد الزلزالي</div>
+</div>
+<div id="splash">
+ <div class="rg"></div><div class="rg b"></div><div class="rg c"></div><div class="rg d"></div><img src="icon-192.png" alt=""><h1>Quake <span>Report</span></h1><p>قسم الرصد الزلزالي</p><small>الهيئة العامة للأنواء الجوية والرصد الزلزالي</small></div>
 <div id="upd" role="alert"><div class="ut"><i>🔄</i>اكو تحديث جديد من مسؤول التطبيق<small>اضغط للتحديث، وشغلك ما يضيع</small></div><button type="button" id="updGo">اضغط للتحديث</button></div>
 </body>
 </html>
