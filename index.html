@@ -172,7 +172,7 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 @keyframes spShake{0%,100%{transform:none}15%{transform:translate(-5px,1px) rotate(-2deg)}30%{transform:translate(5px,-1px) rotate(2deg)}45%{transform:translate(-4px,0) rotate(-1.5deg)}60%{transform:translate(3px,1px) rotate(1deg)}75%{transform:translate(-2px,0)}}@keyframes spRing{0%{opacity:0;transform:scale(.6)}15%{opacity:.9}100%{opacity:0;transform:scale(3.6)}}
 @keyframes spPop{to{opacity:1;transform:none}}@keyframes spTxt{to{opacity:1;letter-spacing:0;transform:none}}@keyframes spOut{to{opacity:0;visibility:hidden}}
 #home{position:fixed;inset:0;z-index:900;overflow:auto;background:radial-gradient(120% 60% at 50% 0%,#173063 0%,#0a1628 60%);padding:calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
-#home[hidden]{display:none}
+#home[hidden]{display:none}#home>*{flex-shrink:0}
 #home .hm{opacity:0;transform:translateY(18px);animation:hmIn .5s cubic-bezier(.2,.9,.3,1) forwards}
 @keyframes hmIn{to{opacity:1;transform:none}}
 #home .top{display:flex;align-items:center;gap:12px}#home .top img{width:52px;height:52px;border-radius:14px}
@@ -192,6 +192,21 @@ header .uname{display:inline-flex!important;align-items:center;gap:4px;max-width
 #home .tile.main i{background:rgba(255,255,255,.18)}#home .tile.main div{flex:1}#home .tile.main small{color:#ffd9db}
 #home .foot{margin-top:auto;text-align:center;font-size:12px;color:#7f93b5;padding-top:6px}
 #hlogo{cursor:pointer}
+.optrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt{display:flex;flex-direction:column;gap:2px;border:1px solid #2f4f86;border-radius:12px;padding:9px 10px 9px 32px;background:#0f2142;position:relative;cursor:pointer;margin:0}
+.opt b{font-weight:900;font-size:14px;color:#fff}.opt input{position:absolute;left:9px;top:11px;width:18px;height:18px;margin:0;accent-color:#e3121b}.opt small{font-weight:500;font-size:11.5px;color:#a9b7d0;line-height:1.4}.opt.on{border-color:#ff5a61;background:linear-gradient(160deg,#3a0b17,#16264a)}
+#boxSel{position:absolute;border:2px dashed #ffd400;border-radius:8px;pointer-events:none;z-index:3}#boxSel .h{position:absolute;left:50%;top:-34px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#ffd400;color:#000;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 2px 8px #0009}
+#boxSel .c{position:absolute;width:12px;height:12px;background:#ffd400;border-radius:3px}#boxSel .a{left:-7px;top:-7px}#boxSel .b{right:-7px;top:-7px}#boxSel .d{left:-7px;bottom:-7px}#boxSel .e{right:-7px;bottom:-7px}
+#boxTip{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.82);color:#ffd400;font-size:12px;padding:4px 10px;border-radius:10px;z-index:3;pointer-events:none}
+.pv.editing{touch-action:none}.pv.editing canvas{cursor:move}
+.boxedit{background:none;border:1px dashed #3b5795;color:#c9d2e3;font-size:13px;padding:8px;border-radius:10px}
+.boxctl .bxrow{display:flex;align-items:center;gap:10px}.boxctl .bxrow span{font-size:14px;color:#c9d2e3}.boxctl .bxrow button{width:42px;height:40px;padding:0;font-size:22px;font-weight:900}.boxctl .bxrow input{flex:1;accent-color:#e3121b}.boxctl .bxrow b{width:46px;text-align:center}
+.vb.ok{cursor:pointer}.vb i{font-style:normal;background:#1f9d55;color:#fff;border-radius:999px;padding:0 7px;font-size:11px;margin-inline-start:6px}.vb u{text-decoration:none;opacity:.85}
+dialog.srcd{border:2px solid #1f9d55;background:linear-gradient(160deg,#16305e,#0b1830);border-radius:20px;max-width:min(92vw,420px);padding:18px}.srcd h3{text-align:center;margin:0}.srcd .hint{text-align:center;margin:4px 0 12px}
+.srow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid #2b4677;border-radius:12px;padding:8px 10px;margin-bottom:8px}.srow .n{direction:ltr;font-weight:900;font-size:16px;width:58px;text-align:left}.srow .dd{flex:1;font-size:12.5px;color:#c9d2e3;line-height:1.5}
+.srow .ic{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:#3a4660;color:#c9d2e3}.srow .ic.y{background:#1f9d55;color:#fff}.srow .ic.w{background:#7a5a10;color:#fff}.srow .ic.f{background:#6b2a10;color:#fff}
+#srcClose{width:100%;margin-top:4px}
+.pushcard{border:2px solid #ffd400;border-radius:18px;padding:14px 16px;background:linear-gradient(160deg,#2b2a10,#16264a)}.pushcard b{font-size:18px;font-weight:900;display:block}.pushcard p{font-size:14px;color:#e6e1c0;margin:6px 0 10px;line-height:1.6}
+.pushcard button{width:100%;font-family:inherit}#pushYes{background:#ffd400;color:#111;border:0;border-radius:12px;padding:11px;font-weight:900;font-size:16px}.pushcard .pl{background:none;border:0;color:#c9d2e3;font-size:13px;margin-top:6px}
 dialog.newd{border:2px solid #e3121b;background:linear-gradient(160deg,#16305e,#0b1830);border-radius:22px;padding:22px 18px 18px;max-width:min(90vw,380px)}
 dialog.newd::backdrop{background:rgba(3,8,20,.72)}.newd .nh{text-align:center;margin-bottom:12px}.newd .nh i{display:block;font-style:normal;font-size:44px;line-height:1.2}
 .newd .nh b{display:block;font-size:20px;font-weight:900}.newd .nh small{color:#a9b7d0;font-size:13px}
@@ -229,7 +244,8 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 </section>
 <section class="card">
 <h2>الموقع</h2>
-<div class="fld"><div class="lh"><label for="loc">موقع الهزة</label><label class="chk"><input type="checkbox" id="zoom">إظهار منطقة الهزة</label></div><input id="loc"></div>
+<div class="fld"><div class="lh"><label for="loc">موقع الهزة</label></div><input id="loc"></div>
+<div class="optrow"><label class="opt" id="optZoom"><input type="checkbox" id="zoom"><b>🔍 إظهار منطقة الهزة</b><small>مربع صغير بي تكبير مكان الهزة</small></label><label class="opt" id="optZmap"><input type="checkbox" id="zmap"><b>🗺 تكبير الخارطة على الهزة</b><small>الخارطة كلها تتكبر على المحافظة</small></label></div>
 <label>المسافة والاتجاه<textarea id="dis" rows="2"></textarea></label>
 <div class="calc"><p class="hint">تنحسب تلقائياً من الإحداثيات، وتكدر تعدلها أو تمسحها.</p><button type="button" id="bCalc">إعادة الحساب</button></div>
 </section>
@@ -245,7 +261,9 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 
 </form>
 <div style="display:grid;gap:14px">
-<section class="pv"><canvas id="cv" width="1536" height="1024" aria-label="معاينة التقرير"></canvas><canvas id="fx" width="1536" height="1024" aria-hidden="true"></canvas></section>
+<section class="pv" id="pvBox"><canvas id="cv" width="1536" height="1024" aria-label="معاينة التقرير"></canvas><canvas id="fx" width="1536" height="1024" aria-hidden="true"></canvas><div id="boxSel" hidden><i class="h">✥</i><i class="c a"></i><i class="c b"></i><i class="c d"></i><i class="c e"></i></div><span id="boxTip" hidden>اسحب المربع بإصبعك لأي مكان</span></section>
+<button type="button" id="boxEdit" class="boxedit" hidden>✥ تحريك مربع موقع الهزة أو تغيير حجمه</button>
+<section class="card boxctl" id="boxCtl" hidden><h2>✥ مربع موقع الهزة</h2><div class="bxrow"><span>الحجم</span><button type="button" id="bxM" aria-label="تصغير">−</button><input type="range" id="bxS" min="60" max="130" step="5" value="100" aria-label="حجم المربع"><button type="button" id="bxP" aria-label="تكبير">+</button><b id="bxV">100%</b></div><div class="two"><button type="button" id="bxR">↺ رجوع للتلقائي</button><button type="button" class="danger" id="bxOk">✓ تثبيت</button></div><p class="hint">اسحب المربع على التقرير لأي مكان، وكبّره أو صغّره من الشريط أو بإصبعين. الخط الأحمر يلحق المربع وحده.</p></section>
 <section class="card">
 <h2>الخبر</h2>
 <div class="two"><button type="button" id="bNews">توليد الخبر</button><button type="button" id="bCopy">نسخ الخبر</button></div>
@@ -268,6 +286,7 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 <div id="vAdmin" hidden class="adm" style="display:grid;gap:12px">
 <button type="button" id="aRef">تحديث</button>
 <div class="kpis"><div><b id="kU">0</b><span>مستخدم</span></div><div><b id="kR">0</b><span>تقرير هذا الشهر</span></div><div><b id="kN">0</b><span>جديد</span></div></div>
+<section class="card" id="aPush"><h3>📣 إشعار التحديث</h3><p class="hint" id="aPushTxt"></p><button type="button" class="danger" id="aPushGo">📣 إرسال إشعار التحديث</button><p class="hint" id="aPushRes"></p></section>
 <section class="card"><h3>الجديد من آخر زيارة</h3><div class="list" id="aNew"></div></section>
 <section class="card" id="aVer"><h3>⚠ تقارير غير مؤكدة</h3><p class="hint">ما لكيناها بمواقع الرصد بعد 3 محاولات. تفاصيل المطابقة تظهر إلك بس.</p><div class="list" id="aVerList"></div></section>
 <section class="card"><h3>المستخدمين</h3><p class="hint">دوس على أي اسم حتى تشوف تقاريره.</p><div class="list" id="aUsers"></div></section>
@@ -298,6 +317,7 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 <div class="bar"><button class="p" id="bSave" type="button">حفظ الصورة</button><button class="pdf" id="bPdf" type="button">حفظ PDF</button><button class="vid" id="bVid" type="button">فيديو متحرك</button><button class="wa" id="bWa" type="button">واتساب</button></div>
 <div class="msg" id="msg" role="status"></div>
 <dialog id="dCheck"><h3>⚠ انتبه قبل الإرسال</h3><p class="hint">لكيت هذني الملاحظات بالتقرير:</p><ul class="chk-list" id="chkList"></ul><div class="two"><button type="button" id="ckBack">رجوع للتعديل</button><button type="button" class="danger" id="ckGo">كمل الحفظ</button></div></dialog>
+<dialog id="dSrc" class="srcd"><h3 id="srcT">✓ مواقع الرصد اللي سجلت الهزة</h3><p class="hint" id="srcS"></p><div id="srcList"></div><button type="button" id="srcClose">إغلاق</button></dialog>
 <dialog id="dView" class="viewer"><div class="vhead"><b id="vwTitle">انحفظ</b><button type="button" id="vwClose">إغلاق ✕</button></div><div id="vwBody"></div><p id="vwHint" class="vhint"></p><div class="two"><button type="button" id="vwShare" class="vbig">📤 مشاركة</button><button type="button" id="vwOpen">📂 فتح</button></div></dialog>
 <dialog id="dVer"><h3>⚠ هل إنت متأكد إن هاي معلومات هزة حقيقية؟</h3><p class="hint" id="verTxt"></p><div class="two"><button type="button" id="verBack">رجوع للتعديل</button><button type="button" class="danger" id="verGo">نعم متأكد، احفظ بالسجل</button></div></dialog>
 <dialog id="dDup"><h3>⛔ هذا التقرير مسجل قبل</h3><p class="hint" id="dupTxt"></p><div class="two"><button type="button" id="dupOpen">افتح التقرير المسجل</button><button type="button" class="danger" id="dupOk">تمام</button></div></dialog>
@@ -309,6 +329,7 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 <div id="ov" role="dialog" aria-label="الصورة"><img id="ovi" alt="تقرير الهزة"><p>اضغط مطولاً على الصورة حتى تحفظها أو تشاركها</p><button type="button" id="ovc">إغلاق</button></div>
 <script src="data/geo.js?v=1"></script>
 <script src="config.js"></script>
+<script src="push-config.js"></script>
 <script>
 {
 
@@ -455,16 +476,32 @@ function zoomMap(px,py,pw,ph,d){
   // epicentre
   for(let i=3;i>=1;i--){x.beginPath();x.arc(cx,cy,i*7,0,7);x.fillStyle=`rgba(255,30,40,${.12+.08*(3-i)})`;x.fill();x.strokeStyle=`rgba(255,55,65,${.6+.15*(3-i)})`;x.lineWidth=1.4;x.stroke()}
   x.save();x.shadowColor="#ff0010";x.shadowBlur=8;x.beginPath();x.arc(cx,cy,5,0,7);x.fillStyle="#e3000b";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke();x.restore()}
-function marker(e){for(let i=3;i>=1;i--){x.beginPath();x.arc(e[0],e[1],i*9.5,0,7);x.fillStyle=`rgba(255,30,40,${.13+.09*(3-i)})`;x.fill();x.strokeStyle=`rgba(255,55,65,${.55+.15*(3-i)})`;x.lineWidth=1.6;x.stroke()}
-  x.save();x.shadowColor="#ff0010";x.shadowBlur=12;x.beginPath();x.arc(e[0],e[1],7,0,7);x.fillStyle="#e3000b";x.fill();x.lineWidth=2.5;x.strokeStyle="#fff";x.stroke();x.restore()}
+let MKS=1;
+function marker(e){const[X,Y]=e;x.save();x.translate(X,Y);x.scale(MKS,MKS);
+  for(const p of[0,.33,.66]){const r=46+p*70;x.beginPath();x.arc(0,0,r,0,7);x.strokeStyle=`rgba(255,45,55,${(1-p)*.85})`;x.lineWidth=3.2*(1-p)+1;x.stroke()}
+  x.shadowColor="rgba(255,0,16,.9)";x.shadowBlur=26;for(let i=3;i>=1;i--){x.beginPath();x.arc(0,0,i*15,0,7);x.fillStyle=`rgba(255,25,35,${.16+.12*(3-i)})`;x.fill();x.lineWidth=2.4;x.strokeStyle=`rgba(255,70,80,${.7+.1*(3-i)})`;x.stroke()}
+  x.shadowBlur=18;x.beginPath();x.arc(0,0,12,0,7);x.fillStyle="#ff0a16";x.fill();x.lineWidth=4;x.strokeStyle="#fff";x.stroke();x.restore()}
+/* region zoom: neighbour provinces (borders, quake province highlight, English names) */
+function npRings(v){return Array.isArray(v.r[0][0])?v.r:[v.r]}
+function regionOverlay(d,TP){x.save();rr(MAP.x0+3,MAP.y0+3,MAP.x1-MAP.x0-6,MAP.y1-MAP.y0-6,12);x.clip();
+  const path=rings=>{for(const r of rings){r.forEach((pt,i)=>{const q=TP(pt[0],pt[1]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath()}};
+  x.setLineDash([4,4]);x.strokeStyle="rgba(225,232,245,.35)";x.lineWidth=1.1;for(const v of NPR){x.beginPath();path(npRings(v));x.stroke()}x.setLineDash([]);
+  const inIq=GEO.prov.some(pr=>inAny([d.lon,d.lat],pr.r));
+  if(!inIq){const np=nProv(d.lon,d.lat);if(np){x.save();x.beginPath();path(npRings(np));x.fillStyle="rgba(235,25,35,.22)";x.fill("evenodd");x.shadowColor="rgba(255,30,40,1)";x.shadowBlur=14;x.strokeStyle="#ff2a33";x.lineWidth=3.2;x.stroke();x.restore()}}
+  const e=TP(d.lon,d.lat);
+  for(const v of NPR){const RR=npRings(v);let big=null;for(const r of RR)if(!big||r.length>big.length)big=r;let sx=0,sy=0;for(const pt of big){sx+=pt[0];sy+=pt[1]}sx/=big.length;sy/=big.length;if(!inRing([sx,sy],[big]))continue;
+    let q=TP(sx,sy);if(q[0]<MAP.x0+50||q[0]>MAP.x1-50||q[1]<MAP.y0+20||q[1]>MAP.y1-20)continue;if(Math.hypot(q[0]-e[0],q[1]-e[1])<50)q=[q[0],q[1]+50];
+    x.save();x.font="700 15px MapSans";x.letterSpacing="1px";x.direction="ltr";x.textAlign="center";x.textBaseline="middle";x.lineWidth=4;x.strokeStyle="rgba(10,18,32,.8)";const t=String(v.e||v.n).toUpperCase();x.strokeText(t,q[0],q[1]);x.fillStyle="rgba(235,240,250,.92)";x.fillText(t,q[0],q[1]);x.restore()}
+  x.restore()}
 function map(d){
   let L=labelSet();let e=null;if(SC===1){FX.e=null;FX.z=null}
-  let WI=null,TPi=null;if(d.ok){const t0=tps(d.lon,d.lat);if(t0[0]<MAP.x0+14||t0[0]>MAP.x1-14||t0[1]<MAP.y0+14||t0[1]>MAP.y1-14){
-    let a0=Math.min(38.6,d.lon-1.2),a1=Math.max(48.8,d.lon+1.2),b0=Math.min(28.2,d.lat-1),b1=Math.max(37.6,d.lat+1.1);const cs=Math.cos((b0+b1)/2*Math.PI/180),mw=MAP.x1-MAP.x0,mh=MAP.y1-MAP.y0,k=Math.min(mw/((a1-a0)*cs),mh/(b1-b0));
+  let WI=null,TPi=null;MKS=d.zmap&&d.ok?1:.72;if(d.ok){const t0=tps(d.lon,d.lat);if(d.zmap||t0[0]<MAP.x0+14||t0[0]>MAP.x1-14||t0[1]<MAP.y0+14||t0[1]>MAP.y1-14){
+    let a0=Math.min(38.6,d.lon-1.2),a1=Math.max(48.8,d.lon+1.2),b0=Math.min(28.2,d.lat-1),b1=Math.max(37.6,d.lat+1.1);if(d.zmap){a0=d.lon-2.5;a1=d.lon+2.5;b0=d.lat-1.8;b1=d.lat+1.8}const cs=Math.cos((b0+b1)/2*Math.PI/180),mw=MAP.x1-MAP.x0,mh=MAP.y1-MAP.y0,k=Math.min(mw/((a1-a0)*cs),mh/(b1-b0));
     WI={k,cs,cx:(a0+a1)/2,cy:(b0+b1)/2,mw,mh};TPi=(lo,la)=>[MAP.x0+mw/2+(lo-WI.cx)*cs*k,MAP.y0+mh/2-(la-WI.cy)*k];
-    drawWideMap(WI,TPi,{Q:[{lo:d.lon,la:d.lat,m:Math.max(3,parseFloat(d.mag)||3)}]},1);L=[]}}
+    const hl0=window._HL;if(d.zmap){const pr=GEO.prov.find(p=>inAny([d.lon,d.lat],p.r));let nm=pr?pr.ar:null;if(nm==="السليمانية"&&auto(d.lat,d.lon).prov==="حلبجة")nm="حلبجة";window._HL=nm}
+    try{drawWideMap(WI,TPi,{Q:[{lo:d.lon,la:d.lat,m:Math.max(3,parseFloat(d.mag)||3)}]},1)}finally{window._HL=hl0}if(d.zmap)regionOverlay(d,TPi);L=[]}}
   if(d.ok){e=TPi?TPi(d.lon,d.lat):tps(d.lon,d.lat);e[0]=Math.max(MAP.x0+20,Math.min(MAP.x1-20,e[0]));e[1]=Math.max(MAP.y0+20,Math.min(MAP.y1-20,e[1]))}
-  const Z=d.zoom,BW=Z?ZB.w:SB.w,BH=Z?ZB.h:SB.h;
+  const Z=d.zoom,SCB=(BOXP&&BOXP.s)||1,BW=(Z?ZB.w:SB.w)*SCB,BH=(Z?ZB.h:SB.h)*SCB;
   const rect=(c0,c1)=>({x0:c0-6,y0:c1-6,x1:c0+BW+6,y1:c1+BH+6});
   const clash=r=>L.some(l=>l.dot&&hitC(r,l.dot,5));
   let box=null;
@@ -476,6 +513,7 @@ function map(d){
     const near=c=>e?Math.hypot(c[0]+BW/2-e[0],c[1]+BH/2-e[1]):0;const order=e?[...cands].sort((p,q)=>near(p)-near(q)):cands;
     for(const[c0,c1]of order){const r=rect(c0,c1);if(e&&hitC(r,e,40))continue;if(L.some(l=>hit(r,l)||(l.dot&&hitC(r,l.dot,6))))continue;box=r;break}
     if(!box){const c=cands.find(([a,b])=>!e||!hitC(rect(a,b),e,40))||cands[0];box=rect(...c)}}
+  if(BOXP){const cx=Math.max(MAP.x0+4,Math.min(MAP.x1-BW-4,BOXP.x)),cy=Math.max(MAP.y0+4,Math.min(MAP.y1-BH-4,BOXP.y));box=rect(cx,cy)}
   const bx=box.x0+6,by=box.y0+6;
    if(!WI){const H=DST.find(d=>d.g==="حلبجة");x.save();rr(MAP.x0+3,MAP.y0+3,MAP.x1-MAP.x0-6,MAP.y1-MAP.y0-6,12);x.clip();x.beginPath();for(const r of H.r)r.forEach((pt,i)=>{const q=tps(pt[0],pt[1]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.strokeStyle="rgba(40,30,20,.85)";x.lineWidth=1.6;x.stroke();x.restore()}
 
@@ -484,7 +522,8 @@ function map(d){
   if(e){let tx,ty;if(Z&&e[0]>bx+BW&&e[1]>by+30&&e[1]<by+BH-30){tx=bx+BW;ty=e[1]}else{tx=Math.max(bx+24,Math.min(bx+BW-24,e[0]));ty=e[1]<by?by:by+BH}
     LAYER.box={bx,by,BW,BH,e,Z,tx,ty};
     if(!LAYER.nomark){x.save();x.strokeStyle="#ff2a33";x.lineWidth=2.5;x.shadowColor="#ff1a24";x.shadowBlur=9;x.beginPath();x.moveTo(tx,ty);x.lineTo(e[0],e[1]);x.stroke();x.stroke();x.restore()}}
-  if(!LAYER.nobox){if(Z)zoomBox(bx,by,d);else callout(bx,by,d);}
+  if(!LAYER.nobox){if(SCB!==1){x.save();x.translate(bx,by);x.scale(SCB,SCB);if(Z){FX.z=null;zoomBox(0,0,d);if(SC===1&&FX.z){const[a1,b1,c1,d1,w1,h1]=FX.z;FX.z=[bx+a1*SCB,by+b1*SCB,bx+c1*SCB,by+d1*SCB,w1*SCB,h1*SCB]}}else callout(0,0,d);x.restore()}else if(Z)zoomBox(bx,by,d);else callout(bx,by,d);}
+  if(SC===1)LAYER.boxAt={bx,by,BW,BH};
   if(e){if(!LAYER.nomark)marker(e);if(SC===1)FX.e=e}}
 /* ---------- report typography ---------- */
 const TF={cairo:{n:"Cairo",f:"Cairo",w:[500,700,900]},tajawal:{n:"تجوال",f:"QTajawal",w:[400,700,900]},almarai:{n:"المراعي",f:"QAlmarai",w:[400,700,800]},
@@ -513,16 +552,45 @@ function values(d){if(LAYER.noval)return;
 
 /* ---------- form state ---------- */
 const F=["mag","mt","dep","dt","tm","ap","lat","lon","dis","loc","feel","place","news"];
+/* ---------- push notifications (Firebase Cloud Messaging) ---------- */
+const PCFG=window.IMOS_PUSH||{};
+const pushOK=()=>!!(PCFG.projectId&&PCFG.vapidKey&&CFG.sheetUrl&&"Notification" in window&&"serviceWorker" in navigator&&"PushManager" in window&&window.isSecureContext&&window.top===window);
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+async function pushToken(){const FV="10.12.2";const app=await import(`https://www.gstatic.com/firebasejs/${FV}/firebase-app.js`);const msg=await import(`https://www.gstatic.com/firebasejs/${FV}/firebase-messaging.js`);
+  const fa=app.getApps().length?app.getApp():app.initializeApp({apiKey:PCFG.apiKey,authDomain:PCFG.authDomain,projectId:PCFG.projectId,messagingSenderId:PCFG.messagingSenderId,appId:PCFG.appId});
+  const reg=await navigator.serviceWorker.ready;return await msg.getToken(msg.getMessaging(fa),{vapidKey:PCFG.vapidKey,serviceWorkerRegistration:reg})}
+async function pushRegister(silent){try{const t=await pushToken();if(!t)return false;if(t!==LS.get("imos-push-token","")||Date.now()-LS.get("imos-push-at",0)>7*864e5){
+    await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"push-sub",token:t,uid:UID(),name:uname(),device:devName()})});LS.set("imos-push-token",t);LS.set("imos-push-at",Date.now())}return true}
+  catch(e){if(!silent)say("ما كدرنا نفعّل الإشعارات، جرب بعدين.");return false}}
+function pushUI(){const c=$("pushCard");if(!c)return;pushBind();if(!pushOK()||Notification.permission==="denied"){c.hidden=true;return}
+  if(Notification.permission==="granted"){c.hidden=true;if(navigator.onLine)pushRegister(true);return}
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);if(ios&&!isStandalone()){c.hidden=true;return}
+  c.hidden=Date.now()<LS.get("imos-push-later",0);if(!c.hidden)c.style.animationDelay=document.getElementById("splash")?"2.4s":"0s"}
+function pushBind(){if(pushBind.done||!$("pushYes"))return;pushBind.done=1;
+$("pushYes").onclick=async()=>{$("pushYes").textContent="جاري التفعيل…";let p="default";try{p=await Notification.requestPermission()}catch(e){}
+  if(p==="granted"){const ok=await pushRegister(false);$("pushCard").hidden=ok;if(ok)say("✓ تفعّلت الإشعارات.")}else{$("pushCard").hidden=true;say("ما تفعّلت الإشعارات. تكدر تفعّلها بعدين من إعدادات التلفون.")}$("pushYes").textContent="تفعيل الإشعارات"};
+$("pushLater").onclick=()=>{LS.set("imos-push-later",Date.now()+3*864e5);$("pushCard").hidden=true};}
+let pushArm=0;
+$("aPushGo").onclick=async()=>{const b=$("aPushGo");if(Date.now()-pushArm>5000){pushArm=Date.now();b.textContent="متأكد؟ اضغط مرة ثانية للإرسال";setTimeout(()=>{if(Date.now()-pushArm>=5000)b.textContent="📣 إرسال إشعار التحديث"},5200);return}
+  pushArm=0;b.disabled=true;b.textContent="جاري الإرسال…";$("aPushRes").textContent="";
+  try{const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({op:"push-send",pin:LS.get("imos-pin","")})});const j=await r.json();
+    $("aPushRes").textContent=j.ok?`✓ انرسل إلى ${j.sent} تلفون`+(j.failed?` · ما وصل لـ ${j.failed}`:"")+(j.removed?` · انمسح ${j.removed} تلفون ما يستخدم التطبيق بعد`:""):(j.error==="nofcm"?"الإشعارات بعدها مو مفعّلة بالجدول (Code.gs).":"ما انرسل: "+(j.err||j.error||""))}
+  catch(e){$("aPushRes").textContent="ما كدرنا نتأكد من الإرسال، شيك على النت."}b.disabled=false;b.textContent="📣 إرسال إشعار التحديث"};
+function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} تلفون مفعّل الإشعارات من ${d.users.length} مستخدم. يرسل للكل: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات بعدها مو مفعّلة بالجدول. لازم ينحط Project ID مال Firebase بملف Code.gs.";$("aPushGo").disabled=!p.fcm}
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="9.7";
+const APPV="9.8";
 const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
 const NEWS=[
- ["✨","شاشة افتتاحية جديدة للتطبيق."],
- ["🏠","شاشة رئيسية بيها آخر هزة مسجلة وعدد هزات الشهر، وبطاقات للتنقل بين الصفحات."],
- ["👆","تكدر ترجع للشاشة الرئيسية بأي وقت من تضغط على أيقونة التطبيق اللي بالأعلى."]];
+ ["🗺","خيار جديد «تكبير الخارطة على الهزة»: الخارطة تتكبر على المحافظة اللي صارت بيها الهزة وتتميز حدودها."],
+ ["✥","تكدر تحرك مربع موقع الهزة بإصبعك، وتكبره أو تصغره."],
+ ["🔴","نقطة الهزة صارت أوضح ويّا دوائر نبض."],
+ ["✓","شارة التأكيد بالسجل تبين كل مواقع الرصد اللي سجلت الهزة، اضغط عليها حتى تشوف التفاصيل."],
+ ["📰","الخبر يذكر بالتفصيل وين صارت الهزة وشكد تبعد عن الحدود وأقرب قضاء."],
+ ["🔔","إشعارات للتلفون من ينزل تحديث جديد للتطبيق."]];
+const NEWS_OLD={"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
 function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
   const old=seen||WASUSER;if(seen===APPV||!old||!NEWS.length)return;
-  $("newVer").textContent="النسخة "+APPV;$("newList").innerHTML=NEWS.map(([i,t])=>`<li><span>${i}</span><div>${t}</div></li>`).join("");
+  const sv=parseFloat(seen)||0;const items=[...NEWS];for(const k in NEWS_OLD)if(sv&&sv<parseFloat(k))items.push(...NEWS_OLD[k]);$("newVer").textContent="النسخة "+APPV;$("newList").innerHTML=items.map(([i,t])=>`<li><span>${i}</span><div>${t}</div></li>`).join("");
   $("newOk").onclick=()=>$("dNew").close();afterSplash(()=>{if(!$("dName").open)$("dNew").showModal()})}catch(e){}}
 const KEY="imos-quake-v3";let dirty={dis:false,loc:false},rid=null;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -540,7 +608,7 @@ function data(){const d={};const mag=clean($("mag").value),dep=clean($("dep").va
   const ts=timeStr();d.time=ts.txt;d.ap=ts.ap;d.date="";const dt=$("dt").value;const p=n=>String(n).padStart(2,"0");
   if(dt){const[y,m,dd]=dt.split("-").map(Number);const L=new Date(Date.UTC(y,m-1,dd));d.y=y;d.m=m;d.dd=dd;d.wd=DAYS[L.getUTCDay()];
     d.date=`${d.wd} ${y}/${p(m)}/${p(dd)}`;d.stamp=`${y}-${p(m)}-${p(dd)}`+(ts.t&&!ts.t.bad?`-${p(ts.t.h)}${p(ts.t.mi)}`:"")}
-  d.dis=$("dis").value.trim();d.loc=$("loc").value.trim();d.note=noteText();d.zoom=$("zoom").checked;return d}
+  d.dis=$("dis").value.trim();d.loc=$("loc").value.trim();d.note=noteText();d.zoom=$("zoom").checked;d.zmap=$("zmap").checked;return d}
 function recalc(force){const la=num($("lat").value),lo=num($("lon").value);const ok=!isNaN(la)&&!isNaN(lo)&&la>20&&la<45&&lo>30&&lo<60;const a=ok?auto(la,lo):{dis:"",loc:""};
   for(const k of["dis","loc"])if(force||!dirty[k])$(k).value=a[k];if(force)dirty={dis:false,loc:false}}
 function warnings(){const w=[];const mag=num($("mag").value),la=num($("lat").value),lo=num($("lon").value),t=parseTime($("tm").value);
@@ -575,22 +643,32 @@ let TOUR=false;function fxDraw(ts){if(!ready)return;if(TOUR){const c=document.ge
   if(FX.e)ring(FX.e[0],FX.e[1],10,78,4);
   if(FX.z){const[cx,cy,px,py,pw,ph]=FX.z;g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();ring(cx,cy,6,34,2.4);g.restore()}}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(fxLoop);
-function render(){if(!ready)return;const d=data();last=d;warnings();x.setTransform(SC,0,0,SC,0,0);x.drawImage(IM.base,0,0,W,H);header();map(d);values(d);save()}
-function save(){try{const o={dirty,rid,zoom:$("zoom").checked};F.forEach(k=>o[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function load(o){F.forEach(k=>{if(k==="mt")$(k).value=o.mt??"درجة";else if(k==="ap")$(k).value=o.ap||"ص";else if(k==="feel")$(k).value=o.feel||"";else $(k).value=o[k]??""});dirty=o.dirty||{dis:false,loc:false};rid=o.rid||newId();$("zoom").checked=o.zoom===undefined?!!LS.get("imos-zoom",false):isOn(o.zoom)}
+function render(){if(!ready)return;const d=data();last=d;warnings();LAYER.boxAt=null;x.setTransform(SC,0,0,SC,0,0);x.drawImage(IM.base,0,0,W,H);header();map(d);values(d);save();if(typeof boxSync==="function")boxSync()}
+function save(){try{const o={dirty,rid,zoom:$("zoom").checked,zmap:$("zmap").checked,bpos:bposStr()};F.forEach(k=>o[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(o){F.forEach(k=>{if(k==="mt")$(k).value=o.mt??"درجة";else if(k==="ap")$(k).value=o.ap||"ص";else if(k==="feel")$(k).value=o.feel||"";else $(k).value=o[k]??""});dirty=o.dirty||{dis:false,loc:false};rid=o.rid||newId();$("zoom").checked=o.zoom===undefined?!!LS.get("imos-zoom",false):isOn(o.zoom);$("zmap").checked=isOn(o.zmap)&&!$("zoom").checked;BOXP=parseBpos(o.bpos);optUI()}
+let BOXP=null;
+function parseBpos(v){const m=String(v||"").split(",").map(Number);return m.length===3&&m.every(n=>isFinite(n))?{x:m[0],y:m[1],s:m[2]}:null}
+function bposStr(){return BOXP?[Math.round(BOXP.x),Math.round(BOXP.y),BOXP.s.toFixed(2)].join(","):""}
+function optUI(){$("optZoom").classList.toggle("on",$("zoom").checked);$("optZmap").classList.toggle("on",$("zmap").checked)}
 const isOn=v=>v===true||v===1||["1","true","TRUE","نعم"].includes(String(v).trim());
 
 /* ---------- news ---------- */
 function parseDis(s){s=(s||"").trim();let m=s.match(/تبعد\s+حوالي\s+(\d+)\s*كم\s+(.+?)\s+محافظة\s+(.+?)\s*-\s*قضاء\s+(.+)$/);if(m)return{km:m[1],dir:m[2].trim(),prov:m[3].trim(),dist:m[4].trim()};
   m=s.match(/ضمن\s+مركز\s+قضاء\s+(.+?)\s*-\s*محافظة\s+(.+)$/);if(m)return{near:true,dist:m[1].trim(),prov:m[2].trim()};return null}
 function bgdToday(){const n=new Date(Date.now()+3*3600e3);return[n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate()]}
+function newsWhere(d){if(!d.ok)return null;const a=auto(d.lat,d.lon);let best=null,bd=1e9;for(const v of DIST){const k=hav(v[1],v[2],d.lat,d.lon);if(k<bd){bd=k;best=v}}
+  const r5=k=>Math.max(5,Math.round(k/5)*5);const inIq=GEO.prov.some(p=>inAny([d.lon,d.lat],p.r));
+  const near=bd<3?`ضمن مركز قضاء ${best[0]}`:`(${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]}`;
+  if(inIq)return{head:`في محافظة ${a.prov}`,body:`وأوضح قسم الرصد الزلزالي أن مركز الهزة وقع داخل الأراضي العراقية في محافظة ${a.prov}، ${bd<3?near:"على بُعد نحو "+near}.`};
+  const b=r5(distToIraq(d.lon,d.lat));const land=a.outC?`داخل أراضي ${a.outC} (${a.outP})`:(a.loc?`(${a.loc})`:"");
+  return{head:(a.outC?`داخل أراضي ${a.outC}`:"خارج الأراضي العراقية")+(b<=100?` قرب الحدود مع محافظة ${a.prov}`:""),
+    body:`وأوضح قسم الرصد الزلزالي أن مركز الهزة وقع خارج الأراضي العراقية${land?"، "+land:""}، على بُعد نحو (${b}) كم من الحدود العراقية، و${bd<3?near:near} في محافظة ${a.prov}.`}}
 function makeNews(){const d=data();let p=parseDis(d.dis);if(!p&&d.ok){const a=auto(d.lat,d.lon);p=a.near?{near:true,dist:a.dist,prov:a.prov}:{km:String(a.km),dir:a.dir,prov:a.prov,dist:a.dist}}
-  const M=d.magN||"…";const where=p?(p.near?`في محافظة ${p.prov}`:`${p.dir} محافظة ${p.prov}`):"…";
+  const W=newsWhere(d);const M=d.magN||"…";const where=W?W.head:p?(p.near?`في محافظة ${p.prov}`:`${p.dir} محافظة ${p.prov}`):"…";
   const L=[];L.push(`الأنواء الجوية: تسجيل هزة أرضية بقوة (${M}) درجة ${where}`);
   let when="";if(d.date){const t=bgdToday();const today=t[0]===d.y&&t[1]===d.m&&t[2]===d.dd;when=`${d.ap?(d.ap==="م"?"مساء ":"صباح "):""}${today?"اليوم":"يوم"} ${d.wd} الموافق ${d.dd} ${MONTHS[d.m-1]} ${d.y}`}
   L.push(`سجلت المراصد الزلزالية في الهيئة العامة للأنواء الجوية والرصد الزلزالي، إحدى تشكيلات وزارة النقل، حدوث هزة أرضية بلغت قوتها (${M}) درجة${when?"، "+when:""}.`);
-  const border=d.loc.startsWith("الحدود العراقية")?` وعلى ${d.loc}`:(p&&p.outC?`، داخل أراضي ${p.outC} (${p.outP})`:"");
-  if(p)L.push(p.near?`وأوضح قسم الرصد الزلزالي أن الهزة وقعت ضمن مركز قضاء ${p.dist} في محافظة ${p.prov}${border}.`:`وأوضح قسم الرصد الزلزالي أن الهزة وقعت على بُعد نحو (${p.km}) كم ${p.dir} محافظة ${p.prov}، بالقرب من قضاء ${p.dist}${border}.`);
+  if(W)L.push(W.body);else if(p){const border=d.loc.startsWith("الحدود العراقية")?` وعلى ${d.loc}`:"";L.push(p.near?`وأوضح قسم الرصد الزلزالي أن الهزة وقعت ضمن مركز قضاء ${p.dist} في محافظة ${p.prov}${border}.`:`وأوضح قسم الرصد الزلزالي أن الهزة وقعت على بُعد نحو (${p.km}) كم ${p.dir} محافظة ${p.prov}، بالقرب من قضاء ${p.dist}${border}.`)}
   const f=$("feel").value,pl=$("place").value.trim();
   if(f==="تم الشعور بها")L.push(`وبين القسم أن الهزة شعر بها${pl?" "+pl:""}، وسنوافيكم بأي مستجدات أخرى حال ورودها.`);
   else if(f==="لم يتم الشعور بها")L.push("وبين القسم أنه لم يتم الشعور بالهزة، وسنوافيكم بأي مستجدات أخرى حال ورودها.");
@@ -617,7 +695,31 @@ async function pdfBlob(){const c=await hiRes();const jb=new Uint8Array(await (aw
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function overlay(b){$("ovi").src=URL.createObjectURL(b);$("ov").classList.add("on")}
 $("ovc").onclick=()=>$("ov").classList.remove("on");
-cv.onclick=async()=>overlay(await toBlob(cv,"image/png"));
+cv.onclick=async e=>{if(BXE.on||BXE.moved){BXE.moved=false;return}if(boxHit(e)){boxEditStart();return}overlay(await toBlob(cv,"image/png"))};
+/* ---------- move / resize the quake box by hand ---------- */
+const BXE={on:false,moved:false,pts:new Map(),start:null};
+function cvScale(){const r=cv.getBoundingClientRect();return{r,k:r.width/1536}}
+function cvPt(e){const{r,k}=cvScale();return[(e.clientX-r.left)/k,(e.clientY-r.top)/k]}
+function boxHit(e){const b=LAYER.boxAt;if(!b||!last||!last.ok)return false;const[px,py]=cvPt(e);return px>=b.bx-8&&px<=b.bx+b.BW+8&&py>=b.by-8&&py<=b.by+b.BH+8}
+function boxSync(){const b=LAYER.boxAt,sel=$("boxSel");const show=BXE.on&&b&&last&&last.ok;sel.hidden=$("boxTip").hidden=!show;$("pvBox").classList.toggle("editing",!!show);
+  $("boxEdit").hidden=BXE.on||!(b&&last&&last.ok);$("boxCtl").hidden=!show;if(!show)return;const{r,k}=cvScale(),pr=$("pvBox").getBoundingClientRect();
+  sel.style.left=(r.left-pr.left+b.bx*k-3)+"px";sel.style.top=(r.top-pr.top+b.by*k-3)+"px";sel.style.width=(b.BW*k+6)+"px";sel.style.height=(b.BH*k+6)+"px";
+  const sc=Math.round(((BOXP&&BOXP.s)||1)*100);$("bxS").value=sc;$("bxV").textContent=sc+"%"}
+function boxEditStart(){BXE.on=true;boxSync();const hd=document.querySelector("header"),top=$("pvBox").getBoundingClientRect().top+scrollY-((hd&&hd.getBoundingClientRect().height)||0)-40;scrollTo({top:Math.max(0,top),behavior:"smooth"})}
+function boxEditEnd(){BXE.on=false;BXE.pts.clear();boxSync()}
+function boxCur(){const b=LAYER.boxAt;return BOXP?{...BOXP}:{x:b.bx,y:b.by,s:1}}
+let bxRaf=0;function boxRender(){if(bxRaf)return;bxRaf=requestAnimationFrame(()=>{bxRaf=0;render();boxSync()})}
+function boxScale(ns){const c=boxCur(),b=LAYER.boxAt,ow=b.BW,oh=b.BH;ns=Math.max(.6,Math.min(1.3,Math.round(ns*100)/100));const f=ns/c.s;BOXP={x:c.x+ow/2-ow*f/2,y:c.y+oh/2-oh*f/2,s:ns};boxRender()}
+$("pvBox").addEventListener("pointerdown",e=>{if(!BXE.on)return;BXE.pts.set(e.pointerId,cvPt(e));try{$("pvBox").setPointerCapture(e.pointerId)}catch(_){}
+  if(BXE.pts.size===1){if(!boxHit(e)){BXE.start=null;return}BXE.start={p:cvPt(e),c:boxCur()}}else if(BXE.pts.size===2){const[a,b]=[...BXE.pts.values()];BXE.start={pinch:Math.hypot(a[0]-b[0],a[1]-b[1]),c:boxCur()}}e.preventDefault()});
+$("pvBox").addEventListener("pointermove",e=>{if(!BXE.on||!BXE.pts.has(e.pointerId)||!BXE.start)return;BXE.pts.set(e.pointerId,cvPt(e));e.preventDefault();
+  if(BXE.start.pinch&&BXE.pts.size>=2){const[a,b]=[...BXE.pts.values()];const f=Math.hypot(a[0]-b[0],a[1]-b[1])/BXE.start.pinch;BOXP={...BXE.start.c};boxScale(BXE.start.c.s*f);BXE.moved=true;return}
+  if(BXE.start.p){const q=cvPt(e),dx=q[0]-BXE.start.p[0],dy=q[1]-BXE.start.p[1];if(Math.abs(dx)+Math.abs(dy)>3)BXE.moved=true;BOXP={x:BXE.start.c.x+dx,y:BXE.start.c.y+dy,s:BXE.start.c.s};boxRender()}});
+const bxUp=e=>{BXE.pts.delete(e.pointerId);if(BXE.pts.size===0){BXE.start=null;if(BOXP&&LAYER.boxAt){BOXP.x=LAYER.boxAt.bx;BOXP.y=LAYER.boxAt.by}save()}};
+$("pvBox").addEventListener("pointerup",bxUp);$("pvBox").addEventListener("pointercancel",bxUp);
+$("boxEdit").onclick=boxEditStart;$("bxOk").onclick=()=>{save();boxEditEnd()};$("bxR").onclick=()=>{BOXP=null;render();boxSync();save()};
+$("bxM").onclick=()=>boxScale(boxCur().s-.05);$("bxP").onclick=()=>boxScale(boxCur().s+.05);$("bxS").oninput=()=>boxScale(+$("bxS").value/100);
+addEventListener("resize",()=>boxSync());
 let DL=null;
 let VWU=null,VWB=null,VWT="";
 function showResult(b,kind,prev){try{if(VWU)URL.revokeObjectURL(VWU);VWB=b;VWT=kind;VWU=URL.createObjectURL(b);const B=$("vwBody");B.innerHTML="";
@@ -664,7 +766,7 @@ async function realGo(){REAL=true;notePlace();VST={};
   const dup=findDup();if(dup){$("dupTxt").textContent=`نفس الهزة (${dup.mag||""} · ${dup.date.split("-").reverse().join("/")} ${dup.time||""} ${dup.ap||""}) مسجلة بالسجل${dup.user?" بواسطة "+dup.user:""}. ما راح تنسجل مرة ثانية.`;$("dupOpen").onclick=()=>{$("dDup").close();openRec(dup)};try{$("dDup").showModal()}catch(_){}return}
   say("جاري التدقيق بمواقع الرصد…",null,16000);const v=await verifyQ();say("");
 
-  if(v&&v.found){VST={v:"ok",vsrc:v.src,vinfo:v.info};if(realRun)realRun(...realArgs);return}
+  if(v&&v.found){VST={v:"ok",vsrc:v.src,vinfo:v.info,vall:JSON.stringify({hits:v.hits||[],none:v.none||[],failed:v.failed||[]})};if(realRun)realRun(...realArgs);return}
   if(!v){VST={v:"wait"};if(realRun)realRun(...realArgs);return}
   $("verTxt").innerHTML=`فحصنا <b>EMSC</b> و<b>USGS</b> و<b>AFAD</b> و<b>IIEES</b> و<b>IRSC</b>، وما لكينا هزة بهذا الوقت (±3 دقايق) وضمن 30 كم من هذي الإحداثيات. ممكن تكون هزة حقيقية بس المواقع ما سجلتها.${v.failed&&v.failed.length?`<br><small>ما اشتغل: ${v.failed.join("، ")}</small>`:""}`;
   verRun=()=>{VST={v:"user"};if(realRun)realRun(...realArgs)};try{$("dVer").showModal()}catch(_){verRun()}}
@@ -800,8 +902,8 @@ function logReport(action){if(!REAL)return;const d=last||data();if(!d.date&&!d.m
   let r=logs.find(l=>l.id===rid)||logs.find(l=>l.key===key);
   const rec={id:r?r.id:rid,key,user:uname(),uid:UID(),created:r?r.created:now,updated:now,action,count:(r?r.count||1:0)+1,
     date:$("dt").value,time:timeStr().h12||"",ap:timeStr().txt?timeStr().ap:"",mag:clean($("mag").value),mt:$("mt").value,dep:clean($("dep").value),lat:clean($("lat").value),lon:clean($("lon").value),
-    loc:$("loc").value.trim(),dis:$("dis").value.trim(),feel:$("feel").value,place:$("place").value.trim(),note:d.note,news:$("news").value||makeNews(),zoom:$("zoom").checked?"نعم":"لا",
-    v:VST.v||(r&&r.v)||"wait",vsrc:VST.vsrc||(r&&r.vsrc)||"",vinfo:VST.vinfo||(r&&r.vinfo)||"",vtries:(r&&r.vtries)||"0"};
+    loc:$("loc").value.trim(),dis:$("dis").value.trim(),feel:$("feel").value,place:$("place").value.trim(),note:d.note,news:$("news").value||makeNews(),zoom:$("zoom").checked?"نعم":"لا",zmap:$("zmap").checked?"نعم":"لا",bpos:bposStr(),
+    v:VST.v||(r&&r.v)||"wait",vsrc:VST.vsrc||(r&&r.vsrc)||"",vinfo:VST.vinfo||(r&&r.vinfo)||"",vtries:(r&&r.vtries)||"0",vall:VST.vall||(r&&r.vall)||"",vdone:VST.v?"":(r&&r.vdone)||""};
   rid=rec.id;const i=logs.indexOf(r);if(i>=0)logs[i]=rec;else logs.unshift(rec);LS.set("imos-log",logs.slice(0,1000));
   const ob=LS.get("imos-outbox",[]).filter(o=>o.id!==rec.id);ob.push(rec);LS.set("imos-outbox",ob);flush();save()}
 let flushing=false;
@@ -828,9 +930,25 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
     const m=document.createElement("span");m.className="m";m.textContent=l.mag||"—";
     const a=document.createElement("span");a.className="a";a.textContent=[l.date?l.date.split("-").reverse().join("/"):"",l.time?`${l.time} ${l.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ";
     const c=document.createElement("span");c.className="b";c.textContent=[l.loc,l.user?`بواسطة ${l.user}`:""].filter(Boolean).join(" · ");
-    const vb=document.createElement("span");vb.className="vb "+(l.v==="ok"?"ok":l.v==="no"?"no":l.v==="kept"?"kept":l.v==="arch"?"arch":l.v==="user"?"user":"wait");vb.textContent=l.v==="ok"?"✓ مؤكد · "+(l.vsrc||""):l.v==="no"?"⚠ غير مؤكد":l.v==="kept"?"✓ هزة محلية":l.v==="arch"?"🗂 أرشيف":l.v==="user"?"✓ أكده المستخدم":"⏳ بانتظار التأكيد";
+    const vb=document.createElement("span");vb.className="vb "+(l.v==="ok"?"ok":l.v==="no"?"no":l.v==="kept"?"kept":l.v==="arch"?"arch":l.v==="user"?"user":"wait");vb.textContent=l.v==="no"?"⚠ غير مؤكد":l.v==="kept"?"✓ هزة محلية":l.v==="arch"?"🗂 أرشيف":l.v==="user"?"✓ أكده المستخدم":"⏳ بانتظار التأكيد";
+    if(l.v==="ok"){const ss=srcList(l);vb.textContent="✓ مؤكد · ";const bd=document.createElement("bdi");bd.dir="ltr";bd.textContent=ss.join(" + ");vb.append(bd);if(String(l.vdone)==="1"){const c=document.createElement("i");c.textContent=ss.length+"/5";vb.append(c)}else{const u=document.createElement("u");u.textContent=" · يكمل الفحص…";vb.append(u)}
+      vb.onclick=ev=>{ev.stopPropagation();showSrc(l)}}
     b.append(m,a,c,vb);b.onclick=()=>openRec(l);return b}))}
-function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom)});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
+const SRCN=["EMSC","USGS","AFAD","IIEES","IRSC"];
+function srcList(l){return String(l.vsrc||"").split(/\s*\+\s*/).filter(Boolean)}
+function showSrc(l){let a={};try{a=JSON.parse(l.vall||"{}")||{}}catch(_){a={}}const hits=a.hits||[],none=a.none||[],failed=a.failed||[];
+  if(!hits.length)srcList(l).forEach((n,i)=>hits.push({src:n,info:i?"":(l.vinfo||"")}));
+  $("srcS").textContent=`هزة ${l.mag||""} · ${l.loc||""} · ${(l.date||"").split("-").reverse().join("/")}`;
+  $("srcList").innerHTML="";for(const n of SRCN){const h=hits.find(x=>x.src===n);const row=document.createElement("div");row.className="srow";
+    const ic=document.createElement("span");ic.className="ic";const nm=document.createElement("span");nm.className="n";nm.textContent=n;const dd=document.createElement("span");dd.className="dd";
+    if(h){ic.classList.add("y");ic.textContent="✓";dd.textContent=h.dt!=null?`فرق الوقت ${h.dt} ثانية · المسافة ${h.km} كم · القوة ${h.mag}`:(h.info||"سجلت الهزة")}
+    else if(none.includes(n)){ic.textContent="✕";dd.textContent="ما مسجلتها"}
+    else if(failed.includes(n)){ic.classList.add("f");ic.textContent="!";dd.textContent="الموقع ما اشتغل وقت الفحص"}
+    else{ic.classList.add("w");ic.textContent="⏳";dd.textContent="بعده ما انفحص، يكمل بالخلفية"}
+    row.append(ic,nm,dd);$("srcList").append(row)}
+  try{$("dSrc").showModal()}catch(_){}}
+$("srcClose").onclick=()=>$("dSrc").close();
+function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom),zmap:l.zmap,bpos:l.bpos});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
 let YM={y:"all",m:"all"},YMV=new Date().getFullYear();
 function ymDraw(){const logs=LS.get("imos-log",[]),c={};for(const l of logs){const d=l.date||"";if(d.slice(0,4)===String(YMV)){const m=d.slice(5,7);c[m]=(c[m]||0)+1}}
   $("ymYear").textContent=YMV;$("ymPrev").textContent="→ "+(YMV-1);$("ymNext").textContent=(YMV+1)+" ←";$("ymGrid").replaceChildren(...MONTHS.map((n,i)=>{const m=String(i+1).padStart(2,"0"),b=document.createElement("button");b.type="button";
@@ -863,7 +981,7 @@ function renderVer(){const d=ADM;if(!d)return;const bad=d.reports.filter(r=>r.v=
     del.onclick=()=>{DSEL.clear();DSEL.add(r.id);$("dGo").onclick()};const keep=document.createElement("button");keep.type="button";keep.textContent="خليه (هزة محلية صغيرة)";
     keep.onclick=async()=>{try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"vset",pin:LS.get("imos-pin",""),id:r.id,v:"kept"})})}catch(e){}r.v="kept";renderVer();say("تمام، انحفظ كهزة محلية.")};
     two.append(del,keep);w.append(it,two);return w}))}
-function renderAdmin(){const d=ADM;if(!d)return;renderVer();const nw=admNew(d);const now=new Date(),mk=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
+function renderAdmin(){const d=ADM;if(!d)return;renderVer();renderPushAdm(d);const nw=admNew(d);const now=new Date(),mk=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
   renderDel();$("kU").textContent=d.users.length;$("kR").textContent=d.reports.filter(r=>(r.date||"").slice(0,7)===mk).length;$("kN").textContent=nw.users.length+nw.reps.length;
   const N=[...nw.users.map(u=>({t:tsOf(u.first),e:itm("جديد",`${u.name} نصب التطبيق`,`${u.device} · ${when(u.first)}`,true)})),
     ...nw.reps.map(r=>({t:tsOf(r.created),e:itm(r.mag||"—",`${r.user||"مستخدم"} سوى تقرير`,`${r.loc||""} · ${when(r.created)}`,true)}))].sort((a,b)=>b.t-a.t);
@@ -1198,10 +1316,11 @@ $("f").addEventListener("input",e=>{const id=e.target.id;
   clearTimeout(tmr);tmr=setTimeout(render,120)});
 $("f").addEventListener("change",()=>render());$("f").addEventListener("submit",e=>e.preventDefault());
 $("news").addEventListener("input",()=>save());
-$("zoom").addEventListener("change",()=>{LS.set("imos-zoom",$("zoom").checked);render()});
+$("zoom").addEventListener("change",()=>{if($("zoom").checked)$("zmap").checked=false;LS.set("imos-zoom",$("zoom").checked);BOXP=null;optUI();render()});
+$("zmap").addEventListener("change",()=>{if($("zmap").checked){$("zoom").checked=false;LS.set("imos-zoom",false)}BOXP=null;optUI();render()});
 $("bCalc").onclick=()=>{recalc(true);render()};
 $("bClr").onclick=()=>{try{$("dConfirm").showModal()}catch(e){doClear()}};
-function doClear(){load({mt:"درجة",ap:"ص",rid:newId()});$("zoom").checked=!!LS.get("imos-zoom",false);render()}
+function doClear(){load({mt:"درجة",ap:"ص",rid:newId()});$("zoom").checked=!!LS.get("imos-zoom",false);BOXP=null;optUI();boxEditEnd();render()}
 $("cYes").onclick=()=>{$("dConfirm").close();doClear()};$("cNo").onclick=()=>$("dConfirm").close();
 $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+FIXED;
 
@@ -1232,7 +1351,7 @@ $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+
   const l=L[0];$("hmLast").innerHTML=l?`<span class="lc">هزات هذا الشهر: ${cnt}</span><div class="lt">آخر هزة مسجلة</div><div class="lm"><b>${l.mag||"-"}</b><span>${l.place||""}</span></div><div class="ld">${l.date.replace(/-/g,"/")} • ${l.time||""} ${l.ap==="م"||l.ap==="PM"?"م":l.ap?"ص":""}</div>${wave}`
    :`<div class="lt">آخر هزة مسجلة</div><div class="lm"><span>ما اكو هزات مسجلة بعد</span></div>${wave}`;
  }catch(e){}}
- window.showHome=function(){fill();H.hidden=false};
+ window.showHome=function(){fill();H.hidden=false;try{pushUI()}catch(e){}};
  H.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{H.hidden=true;const t=$(b.dataset.go);if(t)t.click()});
  const lg=$("hlogo");if(lg)lg.onclick=()=>{fill();H.querySelectorAll(".hm").forEach(e=>{e.style.animationDelay="0s"});H.hidden=false};
  if(window.top!==window){SP.remove();return}
@@ -1246,7 +1365,8 @@ $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+
     const showUpd=w=>{if(!w||!navigator.serviceWorker.controller)return;$("updGo").onclick=()=>{$("updGo").textContent="جاري التحديث…";save();w.postMessage("skip");setTimeout(()=>location.reload(),3000)};$("upd").classList.add("on")};
     if(reg.waiting)showUpd(reg.waiting);
     reg.addEventListener("updatefound",()=>{const w=reg.installing;if(w)w.addEventListener("statechange",()=>{if(w.state==="installed")showUpd(w)})});
-    const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3)}}catch(e){}
+    const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3);
+     navigator.serviceWorker.addEventListener("message",ev=>{if(ev.data==="check-update")chk()});if(/[?&]upd=1/.test(location.search))chk()}}catch(e){}
   try{if(window.top!==window)DL=await window.claude?.use?.("downloads")||null}catch(e){DL=null}
 })();
 }
@@ -1256,6 +1376,7 @@ $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+
  <div class="top hm" style="animation-delay:2.15s"><img src="icon-192.png" alt=""><div><b>Quake <span>Report</span></b><small>قسم الرصد الزلزالي</small></div></div>
  <div class="hi hm" style="animation-delay:2.25s"><span id="hmHi">هلا 👋</span><small id="hmDate"></small></div>
  <div class="last hm" style="animation-delay:2.35s" id="hmLast"></div>
+ <div class="pushcard hm" style="animation-delay:2.4s" id="pushCard" hidden><b>🔔 فعّل الإشعارات</b><p id="pushTxt">حتى يوصلك تنبيه من ينزل تحديث جديد للتطبيق، حتى لو التطبيق مسكّر.</p><button type="button" id="pushYes">تفعيل الإشعارات</button><button type="button" id="pushLater" class="pl">مو هسه</button></div>
  <div class="grid">
   <button type="button" class="tile main hm" style="animation-delay:2.45s" data-go="tR"><i>⚡</i><div><b>تقرير آني</b><br><small>اكتب بيانات الهزة وطلع التقرير بثواني</small></div></button>
   <button type="button" class="tile hm" style="animation-delay:2.55s" data-go="tM"><i>🗺</i><b>تقرير أسبوعي</b><small>خارطة وفيديو لهزات الأسبوع</small></button>

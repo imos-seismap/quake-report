@@ -1,7 +1,7 @@
 // غيّر رقم النسخة كل ما ترفع تعديل، حتى يوصل التحديث لكل التلفونات
-const VERSION = "imos-v9.7.0";
+const VERSION = "imos-v9.8.0";
 // الملفات الأساسية تنحفظ بالتلفون أول مرة، فالتطبيق يفتح فوراً وبدون نت
-const CORE = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'img/base.webp', 'img/imos.webp', 'img/iso.webp', 'img/org.webp', 'img/zf.webp', 'data/geo.js', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2', 'fonts/mapsans-700-1.woff2'];
+const CORE = ['./', 'index.html', 'config.js', 'push-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'img/base.webp', 'img/imos.webp', 'img/iso.webp', 'img/org.webp', 'img/zf.webp', 'data/geo.js', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2', 'fonts/mapsans-700-1.woff2'];
 // الملفات الثقيلة (التضاريس، الموسيقى، قارئ الإكسل) ما تنزل إلا وقت الحاجة، وبعدها تنحفظ بالتلفون
 const EXTRA = [];
 self.addEventListener("install", e => {
@@ -23,5 +23,24 @@ self.addEventListener("fetch", e => {
     if (hit) { e.waitUntil(net); return hit; }
     const r = await net;
     return r || (req.mode === "navigate" ? c.match("index.html") : Response.error());
+  }));
+});
+
+// إشعارات التحديث: تطلع حتى لو التطبيق مسكّر، ومن تنضغط تفتح التطبيق وتفحص التحديث
+self.addEventListener("push", e => {
+  let j = {};
+  try { j = e.data ? e.data.json() : {}; } catch (_) { try { j = { data: { body: e.data.text() } }; } catch (__) {} }
+  const d = j.data || {}, n = j.notification || {};
+  const title = d.title || n.title || "Quake Report";
+  const body = d.body || n.body || "يوجد تحديث لتطبيق Quake Report، يرجى التحديث";
+  const link = d.link || (j.fcmOptions && j.fcmOptions.link) || "./?upd=1";
+  e.waitUntil(self.registration.showNotification(title, { body, icon: "icon-192.png", badge: "icon-192.png", tag: d.type || "imos", renotify: true, dir: "rtl", lang: "ar", data: { link } }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.link) || "./", self.registration.scope).href;
+  e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
+    for (const c of cs) if (c.url.startsWith(self.registration.scope)) { c.postMessage("check-update"); return c.focus(); }
+    return clients.openWindow(url);
   }));
 });
