@@ -1,5 +1,5 @@
 // غيّر رقم النسخة كل ما ترفع تعديل، حتى يوصل التحديث لكل التلفونات
-const VERSION = "imos-v9.8.1";
+const VERSION = "imos-v9.9.0";
 // الملفات الأساسية تنحفظ بالتلفون أول مرة، فالتطبيق يفتح فوراً وبدون نت
 const CORE = ['./', 'index.html', 'config.js', 'push-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'img/base.webp', 'img/imos.webp', 'img/iso.webp', 'img/org.webp', 'img/zf.webp', 'data/geo.js', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2', 'fonts/mapsans-700-1.woff2'];
 // الملفات الثقيلة (التضاريس، الموسيقى، قارئ الإكسل) ما تنزل إلا وقت الحاجة، وبعدها تنحفظ بالتلفون
@@ -34,13 +34,16 @@ self.addEventListener("push", e => {
   const title = d.title || n.title || "Quake Report";
   const body = d.body || n.body || "يوجد تحديث لتطبيق Quake Report، يرجى التحديث";
   const link = d.link || (j.fcmOptions && j.fcmOptions.link) || "./?upd=1";
-  e.waitUntil(self.registration.showNotification(title, { body, icon: "icon-192.png", badge: "icon-192.png", tag: d.type || "imos", renotify: true, dir: "rtl", lang: "ar", data: { link } }));
+  const rep = d.type === "report";
+  e.waitUntil(self.registration.showNotification(title, { body, icon: "icon-192.png", badge: "icon-192.png", tag: rep ? "rep-" + (d.id || Date.now()) : (d.type || "imos"), renotify: true, dir: "rtl", lang: "ar",
+    vibrate: rep ? [700, 120, 160, 80, 160, 80, 160] : [200, 100, 200], data: { link, rep: rep ? (d.id || "") : "" } }));
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   const url = new URL((e.notification.data && e.notification.data.link) || "./", self.registration.scope).href;
   e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
-    for (const c of cs) if (c.url.startsWith(self.registration.scope)) { c.postMessage("check-update"); return c.focus(); }
+    const rep = e.notification.data && e.notification.data.rep;
+    for (const c of cs) if (c.url.startsWith(self.registration.scope)) { c.postMessage(rep ? { rep } : "check-update"); return c.focus(); }
     return clients.openWindow(url);
   }));
 });

@@ -207,6 +207,15 @@ dialog.srcd{border:2px solid #1f9d55;background:linear-gradient(160deg,#16305e,#
 #srcClose{width:100%;margin-top:4px}
 .pushcard{border:2px solid #ffd400;border-radius:18px;padding:14px 16px;background:linear-gradient(160deg,#2b2a10,#16264a)}.pushcard b{font-size:18px;font-weight:900;display:block}.pushcard p{font-size:14px;color:#e6e1c0;margin:6px 0 10px;line-height:1.6}
 .pushcard button{width:100%;font-family:inherit}#pushYes{background:#ffd400;color:#111;border:0;border-radius:12px;padding:11px;font-weight:900;font-size:16px}.pushcard .pl{background:none;border:0;color:#c9d2e3;font-size:13px;margin-top:6px}
+.rview{position:fixed;inset:0;z-index:950;background:#f4f6fa;color:#111;display:flex;flex-direction:column}.rview[hidden]{display:none}
+.rvbar{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:#0a1628;color:#fff}.rvbar button{width:36px;height:36px;border-radius:50%;background:#1a3466;border:1px solid #3b5795;color:#fff;font-weight:900;padding:0}
+.rvbar b{flex:1;font-weight:900;font-size:16px;direction:ltr;text-align:right}.rvro{font-size:11.5px;color:#ffd27a;border:1px solid #7a5a10;background:rgba(122,90,16,.3);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.rvbody{flex:1;overflow:auto;padding:14px 16px 20px}.rvkick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rvkick span{background:#e3121b;color:#fff;font-weight:900;font-size:12px;padding:2px 10px;border-radius:4px}.rvkick em{font-style:normal;color:#1f7a45;font-size:12.5px;font-weight:700}.rvkick em.w{color:#8a6a10}
+.rview h1{margin:8px 0 0;font-size:22px;line-height:1.5;font-weight:900;color:#0b1830}.rvby{margin:6px 0 10px;font-size:12.5px;color:#556}
+.rvimg{border-radius:10px;overflow:hidden;background:#0a1628;min-height:180px;display:flex;align-items:center;justify-content:center}.rvimg img{width:100%;display:block}#rvLoad{color:#c9d2e3;font-size:14px;padding:20px}
+.rvtxt{margin-top:12px;font-size:15px;line-height:1.9;color:#222;white-space:pre-line}
+.rvfoot{display:flex;gap:8px;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dde}.rvfoot button{flex:2;border:0;border-radius:14px;padding:13px 8px;font-weight:900;font-size:15px;font-family:inherit;background:#25d366;color:#fff}
+#rvEd{flex:1;background:#e3121b}.item.isnew{outline:2px solid #ff5a61;box-shadow:0 0 0 5px rgba(255,90,97,.22)}.item .nw{grid-column:2/-1;justify-self:start;font-size:12px;font-weight:900;background:#e3121b;color:#fff;border-radius:999px;padding:1px 10px;margin-top:4px}
 dialog.newd{border:2px solid #e3121b;background:linear-gradient(160deg,#16305e,#0b1830);border-radius:22px;padding:22px 18px 18px;max-width:min(90vw,380px)}
 dialog.newd::backdrop{background:rgba(3,8,20,.72)}.newd .nh{text-align:center;margin-bottom:12px}.newd .nh i{display:block;font-style:normal;font-size:44px;line-height:1.2}
 .newd .nh b{display:block;font-size:20px;font-weight:900}.newd .nh small{color:#a9b7d0;font-size:13px}
@@ -317,6 +326,10 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 <div class="bar"><button class="p" id="bSave" type="button">حفظ الصورة</button><button class="pdf" id="bPdf" type="button">حفظ PDF</button><button class="vid" id="bVid" type="button">فيديو متحرك</button><button class="wa" id="bWa" type="button">واتساب</button></div>
 <div class="msg" id="msg" role="status"></div>
 <dialog id="dCheck"><h3>⚠ انتبه قبل الإرسال</h3><p class="hint">لكيت هذني الملاحظات بالتقرير:</p><ul class="chk-list" id="chkList"></ul><div class="two"><button type="button" id="ckBack">رجوع للتعديل</button><button type="button" class="danger" id="ckGo">كمل الحفظ</button></div></dialog>
+<section id="rview" class="rview" hidden aria-label="عرض التقرير"><div class="rvbar"><button type="button" id="rvX" aria-label="رجوع">✕</button><b>Quake Report</b><span id="rvRO" class="rvro">👁 عرض فقط</span></div>
+<div class="rvbody"><div class="rvkick"><span id="rvTag">🔴 عاجل</span><em id="rvV"></em></div><h1 id="rvH"></h1><div id="rvBy" class="rvby"></div>
+<div class="rvimg"><img id="rvImg" alt="صورة التقرير" hidden><div id="rvLoad">جاري تجهيز التقرير…</div></div><div id="rvTxt" class="rvtxt"></div></div>
+<div class="rvfoot"><button type="button" id="rvWa">🟢 مشاركة بالواتساب (الصورة + الخبر)</button><button type="button" id="rvEd" hidden>✏️ تعديل</button></div></section>
 <dialog id="dSrc" class="srcd"><h3 id="srcT">✓ مواقع الرصد اللي سجلت الهزة</h3><p class="hint" id="srcS"></p><div id="srcList"></div><button type="button" id="srcClose">إغلاق</button></dialog>
 <dialog id="dView" class="viewer"><div class="vhead"><b id="vwTitle">انحفظ</b><button type="button" id="vwClose">إغلاق ✕</button></div><div id="vwBody"></div><p id="vwHint" class="vhint"></p><div class="two"><button type="button" id="vwShare" class="vbig">📤 مشاركة</button><button type="button" id="vwOpen">📂 فتح</button></div></dialog>
 <dialog id="dVer"><h3>⚠ هل إنت متأكد إن هاي معلومات هزة حقيقية؟</h3><p class="hint" id="verTxt"></p><div class="two"><button type="button" id="verBack">رجوع للتعديل</button><button type="button" class="danger" id="verGo">نعم متأكد، احفظ بالسجل</button></div></dialog>
@@ -576,18 +589,16 @@ $("aPushGo").onclick=async()=>{const b=$("aPushGo");if(Date.now()-pushArm>5000){
   try{const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({op:"push-send",pin:LS.get("imos-pin","")})});const j=await r.json();
     $("aPushRes").textContent=j.ok?`✓ انرسل إلى ${j.sent} تلفون`+(j.failed?` · ما وصل لـ ${j.failed}`:"")+(j.removed?` · انمسح ${j.removed} تلفون ما يستخدم التطبيق بعد`:""):(j.error==="nofcm"?"الإشعارات بعدها مو مفعّلة بالجدول (Code.gs).":"ما انرسل: "+(j.err||j.error||""))}
   catch(e){$("aPushRes").textContent="ما كدرنا نتأكد من الإرسال، شيك على النت."}b.disabled=false;b.textContent="📣 إرسال إشعار التحديث"};
-function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} تلفون مفعّل الإشعارات من ${d.users.length} مستخدم. يرسل للكل: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات بعدها مو مفعّلة بالجدول. لازم ينحط Project ID مال Firebase بملف Code.gs.";$("aPushGo").disabled=!p.fcm}
+function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} تلفون مفعّل الإشعارات · ${groupUsers(d.users).length} مستخدم. يرسل للكل: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات بعدها مو مفعّلة بالجدول. لازم ينحط Project ID مال Firebase بملف Code.gs.";$("aPushGo").disabled=!p.fcm}
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="9.8";
+const APPV="9.9";
 const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
 const NEWS=[
- ["🗺","خيار جديد «تكبير الخارطة على الهزة»: الخارطة تتكبر على المحافظة اللي صارت بيها الهزة وتتميز حدودها."],
- ["✥","تكدر تحرك مربع موقع الهزة بإصبعك، وتكبره أو تصغره."],
- ["🔴","نقطة الهزة صارت أوضح ويّا دوائر نبض."],
- ["✓","شارة التأكيد بالسجل تبين كل مواقع الرصد اللي سجلت الهزة، اضغط عليها حتى تشوف التفاصيل."],
- ["📰","الخبر يذكر بالتفصيل وين صارت الهزة وشكد تبعد عن الحدود وأقرب قضاء."],
- ["🔔","إشعارات للتلفون من ينزل تحديث جديد للتطبيق."]];
-const NEWS_OLD={"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
+ ["🔴","من أي زميل يسوي تقرير هزة وتأكده مواقع الرصد، يوصلك إشعار، ومن تضغطه ينفتح التقرير ويّا الخبر."],
+ ["🟢","تكدر تشارك أي تقرير بالسجل بالواتساب، الصورة والخبر سوة، بضغطة وحدة."],
+ ["👁","التقارير تنفتح للعرض. التعديل لصاحب التقرير ومسؤول التطبيق بس."]];
+const NEWS_OLD={"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح ويّا نبض."],["✓","شارة التأكيد تبين كل مواقع الرصد اللي سجلت الهزة."],["🔔","إشعارات للتلفون من ينزل تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
+
 function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
   const old=seen||WASUSER;if(seen===APPV||!old||!NEWS.length)return;
   const sv=parseFloat(seen)||0;const items=[...NEWS];for(const k in NEWS_OLD)if(sv&&sv<parseFloat(k))items.push(...NEWS_OLD[k]);$("newVer").textContent="النسخة "+APPV;$("newList").innerHTML=items.map(([i,t])=>`<li><span>${i}</span><div>${t}</div></li>`).join("");
@@ -900,7 +911,7 @@ function evKey(d){return[$("dt").value,(d.time||""),clean($("lat").value),clean(
 function logReport(action){if(!REAL)return;const d=last||data();if(!d.date&&!d.magN&&!d.ok)return;
   const now=new Date().toISOString();const logs=LS.get("imos-log",[]);const key=evKey(d);
   let r=logs.find(l=>l.id===rid)||logs.find(l=>l.key===key);
-  const rec={id:r?r.id:rid,key,user:uname(),uid:UID(),created:r?r.created:now,updated:now,action,count:(r?r.count||1:0)+1,
+  const rec={id:r?r.id:rid,key,user:(r&&r.user)||uname(),uid:(r&&r.uid)||(r?"":UID()),notify:(!r&&VST.v==="ok")?"1":"",created:r?r.created:now,updated:now,action,count:(r?r.count||1:0)+1,
     date:$("dt").value,time:timeStr().h12||"",ap:timeStr().txt?timeStr().ap:"",mag:clean($("mag").value),mt:$("mt").value,dep:clean($("dep").value),lat:clean($("lat").value),lon:clean($("lon").value),
     loc:$("loc").value.trim(),dis:$("dis").value.trim(),feel:$("feel").value,place:$("place").value.trim(),note:d.note,news:$("news").value||makeNews(),zoom:$("zoom").checked?"نعم":"لا",zmap:$("zmap").checked?"نعم":"لا",bpos:bposStr(),
     v:VST.v||(r&&r.v)||"wait",vsrc:VST.vsrc||(r&&r.vsrc)||"",vinfo:VST.vinfo||(r&&r.vinfo)||"",vtries:(r&&r.vtries)||"0",vall:VST.vall||(r&&r.vall)||"",vdone:VST.v?"":(r&&r.vdone)||""};
@@ -933,7 +944,33 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
     const vb=document.createElement("span");vb.className="vb "+(l.v==="ok"?"ok":l.v==="no"?"no":l.v==="kept"?"kept":l.v==="arch"?"arch":l.v==="user"?"user":"wait");vb.textContent=l.v==="no"?"⚠ غير مؤكد":l.v==="kept"?"✓ هزة محلية":l.v==="arch"?"🗂 أرشيف":l.v==="user"?"✓ أكده المستخدم":"⏳ بانتظار التأكيد";
     if(l.v==="ok"){const ss=srcList(l);vb.textContent="✓ مؤكد · ";const bd=document.createElement("bdi");bd.dir="ltr";bd.textContent=ss.join(" + ");vb.append(bd);if(String(l.vdone)==="1"){const c=document.createElement("i");c.textContent=ss.length+"/5";vb.append(c)}else{const u=document.createElement("u");u.textContent=" · يكمل الفحص…";vb.append(u)}
       vb.onclick=ev=>{ev.stopPropagation();showSrc(l)}}
-    b.append(m,a,c,vb);b.onclick=()=>openRec(l);return b}))}
+    b.append(m,a,c,vb);if(l.id===NEWID){b.classList.add("isnew");const nw=document.createElement("span");nw.className="nw";nw.textContent="جديد";b.append(nw)}b.onclick=()=>openView(l);return b}))}
+let NEWID="",RV=null;
+const isAdmin=()=>!!LS.get("imos-pin","");
+function canEdit(l){return isAdmin()||(!!l.uid&&l.uid===UID())||(!!l.user&&nkey(l.user)===nkey(uname()))}
+async function recImage(l){let keep=null;try{keep=JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){}const kr=rid,kv=VST;
+  try{load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom),zmap:l.zmap,bpos:l.bpos});render();
+    const news=l.news||makeNews();return{blob:await toBlob(cv,"image/png"),news}}
+  finally{if(keep)load(keep);rid=kr;VST=kv;render()}}
+async function openView(l,fromPush){RV={l,blob:null,news:""};const ed=canEdit(l);$("rvRO").hidden=ed;$("rvEd").hidden=!ed;$("rvWa").textContent=ed?"🟢 مشاركة بالواتساب":"🟢 مشاركة بالواتساب (الصورة + الخبر)";
+  $("rvTag").textContent=fromPush?"🔴 عاجل":"🔴 تقرير هزة";const v=$("rvV");v.className="";
+  if(l.v==="ok"){v.textContent="✓ مؤكدة من "+srcList(l).join(" + ")}else if(l.v==="user"){v.textContent="✓ أكدها المستخدم";v.className="w"}else if(l.v==="no"){v.textContent="⚠ غير مؤكدة";v.className="w"}else if(l.v==="wait"||!l.v){v.textContent="⏳ بانتظار التأكيد";v.className="w"}else v.textContent="";
+  $("rvBy").textContent=[l.user?"بواسطة "+l.user:"",l.date?l.date.split("-").reverse().join("/"):"",l.time?`${String(l.time).slice(0,5)} ${l.ap||""}`:""].filter(Boolean).join(" · ");
+  const lines=String(l.news||"").split("\n");$("rvH").textContent=lines[0]||`هزة أرضية بقوة (${l.mag||""}) درجة`;$("rvTxt").textContent=lines.slice(1).join("\n");
+  $("rvImg").hidden=true;$("rvLoad").hidden=false;$("rview").hidden=false;$("rview").querySelector(".rvbody").scrollTop=0;
+  try{const r=await recImage(l);if(RV&&RV.l===l){RV.blob=r.blob;RV.news=r.news;const ls=r.news.split("\n");$("rvH").textContent=ls[0];$("rvTxt").textContent=ls.slice(1).join("\n");$("rvImg").src=URL.createObjectURL(r.blob);$("rvImg").hidden=false;$("rvLoad").hidden=true}}
+  catch(e){$("rvLoad").textContent="ما كدرنا نجهز صورة التقرير."}}
+function closeView(){$("rview").hidden=true;RV=null}
+$("rvX").onclick=closeView;
+$("rvEd").onclick=()=>{const l=RV&&RV.l;closeView();if(l)openRec(l)};
+$("rvWa").onclick=async()=>{if(!RV||!RV.blob)return;const text=RV.news,b=RV.blob,file=new File([b],"quake-report.png",{type:"image/png"});
+  try{await navigator.clipboard.writeText(text)}catch(e){}
+  try{if(navigator.canShare&&navigator.canShare({files:[file],text})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="quake-report.png";document.body.append(a);a.click();a.remove();
+  say("انحفظت الصورة وانتسخ الخبر. افتح واتساب ودز الاثنين.",["https://wa.me/?text="+encodeURIComponent(text),"فتح واتساب"],12000)};
+async function openFromPush(id){if(!id)return;NEWID=id;const H=document.getElementById("home");if(H)H.hidden=true;let l=LS.get("imos-log",[]).find(x=>x.id===id);
+  if(!l){await pull();l=LS.get("imos-log",[]).find(x=>x.id===id)}view("L");renderLog();
+  if(l)openView(l,true);else say("التقرير بعده ما وصل للسجل، حدّث السجل بعد شوية.")}
 const SRCN=["EMSC","USGS","AFAD","IIEES","IRSC"];
 function srcList(l){return String(l.vsrc||"").split(/\s*\+\s*/).filter(Boolean)}
 function showSrc(l){let a={};try{a=JSON.parse(l.vall||"{}")||{}}catch(_){a={}}const hits=a.hits||[],none=a.none||[],failed=a.failed||[];
@@ -982,13 +1019,18 @@ function renderVer(){const d=ADM;if(!d)return;const bad=d.reports.filter(r=>r.v=
     keep.onclick=async()=>{try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"vset",pin:LS.get("imos-pin",""),id:r.id,v:"kept"})})}catch(e){}r.v="kept";renderVer();say("تمام، انحفظ كهزة محلية.")};
     two.append(del,keep);w.append(it,two);return w}))}
 function renderAdmin(){const d=ADM;if(!d)return;renderVer();renderPushAdm(d);const nw=admNew(d);const now=new Date(),mk=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}`;
-  renderDel();$("kU").textContent=d.users.length;$("kR").textContent=d.reports.filter(r=>(r.date||"").slice(0,7)===mk).length;$("kN").textContent=nw.users.length+nw.reps.length;
+  renderDel();$("kU").textContent=groupUsers(d.users).length;$("kR").textContent=d.reports.filter(r=>(r.date||"").slice(0,7)===mk).length;$("kN").textContent=nw.users.length+nw.reps.length;
   const N=[...nw.users.map(u=>({t:tsOf(u.first),e:itm("جديد",`${u.name} نصب التطبيق`,`${u.device} · ${when(u.first)}`,true)})),
     ...nw.reps.map(r=>({t:tsOf(r.created),e:itm(r.mag||"—",`${r.user||"مستخدم"} سوى تقرير`,`${r.loc||""} · ${when(r.created)}`,true)}))].sort((a,b)=>b.t-a.t);
   $("aNew").replaceChildren(...(N.length?N.map(n=>n.e):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو شي جديد."})]));
-  const cnt={};d.reports.forEach(r=>{const k=r.user||"بدون اسم";cnt[k]=(cnt[k]||0)+1});
-  const us=d.users.slice().sort((a,b)=>tsOf(b.last)-tsOf(a.last));
-  $("aUsers").replaceChildren(...(us.length?us.map(u=>itm(String(cnt[u.name]||0),u.name||"بدون اسم",`${u.device} · آخر نشاط ${when(u.last)}`,tsOf(u.first)>LS.get("imos-seen",0),()=>showUser(u.name))):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو مستخدمين مسجلين بعد."})]))}
+  const cnt={};d.reports.forEach(r=>{const k=nkey(r.user||"بدون اسم");cnt[k]=(cnt[k]||0)+1});
+  const us=groupUsers(d.users);
+  $("aUsers").replaceChildren(...(us.length?us.map(g=>itm(String(cnt[g.key]||0),g.name,`${g.devs.length>1?g.devs.length+" أجهزة · ":""}${devSum(g.devs)} · آخر نشاط ${when(g.last)}`,tsOf(g.first)>LS.get("imos-seen",0),()=>showUser(g.name))):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو مستخدمين مسجلين بعد."})]))}
+const nkey=n=>String(n||"").trim().replace(/\s+/g," ").toLowerCase();
+function groupUsers(list){const m=new Map();for(const u of list){const k=nkey(u.name||"بدون اسم");let g=m.get(k);if(!g){g={key:k,name:(u.name||"بدون اسم").trim(),devs:[],first:u.first,last:u.last};m.set(k,g)}
+    g.devs.push(u);if(tsOf(u.last)>tsOf(g.last)){g.last=u.last;g.name=(u.name||g.name).trim()}if(tsOf(u.first)<tsOf(g.first)||!g.first)g.first=u.first}
+  return[...m.values()].sort((a,b)=>tsOf(b.last)-tsOf(a.last))}
+function devSum(devs){const c={};for(const u of devs){const k=u.device||"جهاز آخر";c[k]=(c[k]||0)+1}return Object.entries(c).map(([k,n])=>n>1?`${k} ×${n}`:k).join(" · ")}
 const DSEL=new Set();
 function renderDel(){const d=ADM;if(!d)return;const ms=[...new Set(d.reports.map(r=>(r.date||"").slice(0,7)))].sort().reverse();const cur=$("dMon").value;
   $("dMon").replaceChildren(...[["all","كل الأشهر"],...ms.map(k=>[k,k?monthLabel(k):"بدون تاريخ"])].map(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;return o}));
@@ -1010,8 +1052,10 @@ $("dDelOk").onclick=async()=>{$("dDel").close();const ids=[...DSEL];say("جار�
   try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"delete",pin:LS.get("imos-pin",""),ids})})}catch(e){say("ماكو نت، جرب بعدين.");return}
   const gone=new Set(ids);LS.set("imos-log",LS.get("imos-log",[]).filter(l=>!gone.has(l.id)));
   const d=await admFetch(LS.get("imos-pin",""));if(d.ok){ADM=d;const left=d.reports.filter(r=>gone.has(r.id)).length;DSEL.clear();renderAdmin();say(left?"بعض التقارير ما انمسحت، جرب مرة ثانية.":`انمسح ${ids.length} من السجل.`)}else{DSEL.clear();say("انمسحت. حدّث الصفحة حتى تتأكد.")}};
-function showUser(name){const R=ADM.reports.filter(r=>(r.user||"")===name).sort((a,b)=>tsOf(b.created)-tsOf(a.created));$("aUserBox").hidden=false;$("aUserT").textContent=`تقارير ${name} · ${R.length}`;
-  $("aUserReps").replaceChildren(...(R.length?R.map(r=>itm(r.mag||"—",[r.date?r.date.split("-").reverse().join("/"):"",r.time?`${r.time} ${r.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ",`${r.loc||""} · انحفظ ${when(r.created)}`,false)):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو تقارير."})]));
+function showUser(name){const k=nkey(name);const R=ADM.reports.filter(r=>nkey(r.user)===k).sort((a,b)=>tsOf(b.created)-tsOf(a.created));$("aUserBox").hidden=false;$("aUserT").textContent=`${name} · ${R.length} تقرير`;
+  const devs=ADM.users.filter(u=>nkey(u.name)===k).sort((a,b)=>tsOf(b.last)-tsOf(a.last));
+  const dh=Object.assign(document.createElement("p"),{className:"hint",textContent:`الأجهزة (${devs.length}):`});const rh=Object.assign(document.createElement("p"),{className:"hint",textContent:`التقارير (${R.length}):`});
+  $("aUserReps").replaceChildren(dh,...devs.map(u=>itm(/آيفون|أندرويد/.test(u.device||"")?"📱":"💻",u.device||"جهاز آخر",`آخر نشاط ${when(u.last)} · أول دخول ${when(u.first)}`,false)),rh,...(R.length?R.map(r=>itm(r.mag||"—",[r.date?r.date.split("-").reverse().join("/"):"",r.time?`${r.time} ${r.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ",`${r.loc||""} · انحفظ ${when(r.created)}`,false)):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو تقارير."})]));
   $("aUserBox").scrollIntoView({behavior:"smooth",block:"start"})}
 async function openAdmin(){const pin=LS.get("imos-pin","");if(!pin){$("pinIn").value="";$("pinErr").textContent="";$("dPin").showModal();return}
   if(ADM){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0);requestAnimationFrame(()=>setTimeout(renderAdmin,0))}else say("جاري التحميل…");const d=await admFetch(pin);if(!d.ok){if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
@@ -1366,7 +1410,8 @@ $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+
     if(reg.waiting)showUpd(reg.waiting);
     reg.addEventListener("updatefound",()=>{const w=reg.installing;if(w)w.addEventListener("statechange",()=>{if(w.state==="installed")showUpd(w)})});
     const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3);
-     navigator.serviceWorker.addEventListener("message",ev=>{if(ev.data==="check-update")chk()});if(/[?&]upd=1/.test(location.search))chk()}}catch(e){}
+     navigator.serviceWorker.addEventListener("message",ev=>{if(ev.data==="check-update")chk();else if(ev.data&&ev.data.rep)openFromPush(String(ev.data.rep))});if(/[?&]upd=1/.test(location.search))chk()}}catch(e){}
+   try{const m=location.search.match(/[?&]rep=([^&]+)/);if(m){history.replaceState(null,"",location.pathname);setTimeout(()=>openFromPush(decodeURIComponent(m[1])),document.getElementById("splash")?2400:0)}}catch(e){}
   try{if(window.top!==window)DL=await window.claude?.use?.("downloads")||null}catch(e){DL=null}
 })();
 }
