@@ -226,6 +226,12 @@ background:linear-gradient(160deg,#16305e,#0b1830);border:2px solid #e3121b;box-
 opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1),visibility .3s}
 #upd.on{opacity:1;visibility:visible;transform:translate(-50%,-50%)}#upd .ut{font-weight:900;font-size:19px;line-height:1.6;color:#fff}#upd .ut i{display:block;font-style:normal;font-size:46px;line-height:1.2;margin-bottom:6px}#upd .ut small{display:block;color:#a9b7d0;font-weight:500;font-size:14px;margin-top:4px}
 #upd button{background:linear-gradient(#e3121b,#9c0b12);border:1px solid #ff5a61;color:#fff;font-weight:900;font-size:18px;padding:13px 16px;border-radius:14px}
+.seg{display:flex;background:#0b1830;border:1px solid #2b4677;border-radius:14px;padding:4px;gap:4px}.seg button{flex:1;border:0;border-radius:10px;padding:11px 6px;font-weight:900;font-size:15px;background:none;color:#c9d2e3;font-family:inherit}.seg button[aria-pressed=true]{background:linear-gradient(#e3121b,#9c0b12);color:#fff}
+.mlist{display:grid;gap:8px;margin-bottom:12px}.mrow{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.05);border:1px solid #2b4677;border-radius:12px;padding:8px 10px}.mrow.top{border-color:#ff5a61;background:rgba(227,18,27,.15)}.mrow.ed{outline:2px dashed #ffd27a}
+.mrow .n{width:26px;height:26px;border-radius:50%;background:#0a1a3a;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;flex:none}.mrow.top .n{background:#e3121b}
+.mrow .mm{font-weight:900;font-size:19px;color:#ffd27a;width:40px;text-align:center;direction:ltr;flex:none}.mrow.top .mm{color:#ff8a90}.mrow .md{flex:1;font-size:13px;line-height:1.55;color:#dfe6f5;min-width:0}.mrow .md small{display:block;color:#a9b7d0;font-size:12px}.mrow .md em{font-style:normal;color:#5fd38d}.mrow .md em.w{color:#ffd27a}
+.mrow button{width:38px;height:38px;padding:0;border-radius:10px;font-size:16px;flex:none}.madd{border:1px dashed #3b5795;border-radius:14px;padding:12px;display:grid;gap:10px}.madd h3{margin:0;font-size:15px}.mempty{color:#a9b7d0;font-size:14px;text-align:center;padding:6px 0}
+.mb{display:inline-block;background:#e3121b;color:#fff;font-weight:900;font-size:11.5px;border-radius:999px;padding:0 8px;margin-inline-start:6px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -234,7 +240,22 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 <main>
 <div id="vReport">
 <form id="f" autocomplete="off" style="display:grid;gap:14px">
-<section class="card">
+<div class="seg" id="modeSeg" role="group" aria-label="نوع التقرير"><button type="button" data-m="one" aria-pressed="true">هزة وحدة</button><button type="button" data-m="multi" aria-pressed="false">هزات متعددة</button></div>
+<section class="card" id="mCard" hidden>
+<h2>الهزات (<span id="mN">0</span>)</h2>
+<div class="mlist" id="mList"></div>
+<div class="madd" id="mForm">
+<h3 id="mFormH">➕ إضافة هزة</h3>
+<div class="row"><label>قوة الهزة<input id="qMag" inputmode="decimal" dir="ltr"></label><label>العمق (كم)<input id="qDep" inputmode="decimal" dir="ltr"></label></div>
+<div class="row"><label>التاريخ<input id="qDt" type="date" dir="ltr"></label><label>الوقت المحلي<div class="tm"><input id="qTm" inputmode="numeric" dir="ltr" placeholder="02:29:34" maxlength="8"><select id="qAp"><option>ص</option><option>م</option></select></div></label></div>
+<div class="row"><label>خط العرض °N<input id="qLat" inputmode="decimal" dir="ltr" placeholder="33.76"></label><label>خط الطول °E<input id="qLon" inputmode="decimal" dir="ltr" placeholder="46.79"></label></div>
+<div class="two"><button type="button" class="danger" id="mAdd">➕ إضافة هزة</button><button type="button" id="mCancel" hidden>إلغاء</button></div>
+</div>
+<div class="two" style="margin-top:10px"><button type="button" id="mX">📂 من ملف إكسل</button><button type="button" id="mClr">🗑 مسح كل الهزات</button></div>
+<input type="file" id="mXFile" accept=".xlsx,.xls,.csv" hidden>
+<p class="hint" id="mHint">أقصى عدد 12 هزة. الترقيم بالتقرير: هزات العراق أول، بعدها الحدود، بعدها دول الجوار.</p>
+</section>
+<section class="card" id="sOne1">
 <h2>بيانات الهزة</h2>
 <div class="row">
 <label>قوة الهزة<input id="mag" inputmode="decimal" dir="ltr"></label>
@@ -251,7 +272,7 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 </div>
 <p class="warn" id="warn" role="status"></p>
 </section>
-<section class="card">
+<section class="card" id="sOne2">
 <h2>الموقع</h2>
 <div class="fld"><div class="lh"><label for="loc">موقع الهزة</label></div><input id="loc"></div>
 <div class="optrow"><label class="opt" id="optZoom"><input type="checkbox" id="zoom"><b>🔍 إظهار منطقة الهزة</b><small>مربع صغير بي تكبير مكان الهزة</small></label><label class="opt" id="optZmap"><input type="checkbox" id="zmap"><b>🗺 تكبير الخارطة على الهزة</b><small>الخارطة كلها تتكبر على المحافظة</small></label></div>
@@ -591,13 +612,17 @@ $("aPushGo").onclick=async()=>{const b=$("aPushGo");if(Date.now()-pushArm>5000){
   catch(e){$("aPushRes").textContent="ما كدرنا نتأكد من الإرسال، شيك على النت."}b.disabled=false;b.textContent="📣 إرسال إشعار التحديث"};
 function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} تلفون مفعّل الإشعارات · ${groupUsers(d.users).length} مستخدم. يرسل للكل: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات بعدها مو مفعّلة بالجدول. لازم ينحط Project ID مال Firebase بملف Code.gs.";$("aPushGo").disabled=!p.fcm}
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="9.9";
+const APPV="10.0";
 const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
 const NEWS=[
+ ["🗺","تقرير هزات متعددة: اختار «هزات متعددة» بأعلى صفحة التقرير، وأضف الهزات وحدة وحدة أو من ملف إكسل. التقرير يطلع بخارطة وحدة لكل الهزات، ويّا ملخص وأقوى هزة."],
+ ["📰","خبر واحد يجمع الهزات ويذكر أقواها بالتفصيل."],
+ ["🛠","تصليح: فحص مواقع الرصد ما يرجع يعيد من جديد بعد غلق التطبيق."]];
+const NEWS_99=[
  ["🔴","من أي زميل يسوي تقرير هزة وتأكده مواقع الرصد، يوصلك إشعار، ومن تضغطه ينفتح التقرير ويّا الخبر."],
  ["🟢","تكدر تشارك أي تقرير بالسجل بالواتساب، الصورة والخبر سوة، بضغطة وحدة."],
  ["👁","التقارير تنفتح للعرض. التعديل لصاحب التقرير ومسؤول التطبيق بس."]];
-const NEWS_OLD={"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح ويّا نبض."],["✓","شارة التأكيد تبين كل مواقع الرصد اللي سجلت الهزة."],["🔔","إشعارات للتلفون من ينزل تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
+const NEWS_OLD={"9.9":NEWS_99,"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح ويّا نبض."],["✓","شارة التأكيد تبين كل مواقع الرصد اللي سجلت الهزة."],["🔔","إشعارات للتلفون من ينزل تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
 
 function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
   const old=seen||WASUSER;if(seen===APPV||!old||!NEWS.length)return;
@@ -612,7 +637,7 @@ function parseTime(v){v=clean(v).replace(/[؛;.\s]/g,":");if(!v)return null;let 
 function timeStr(){const t=parseTime($("tm").value);if(!t||t.bad)return{txt:"",t};let h=t.h,ap=$("ap").value;
   if(h>12){h-=12;ap="م"}else if(h===0){h=12;ap="ص"}const p=n=>String(n).padStart(2,"0");return{txt:`${p(h)}:${p(t.mi)}:${p(t.s)} ${ap}`,ap,t,h12:`${p(h)}:${p(t.mi)}:${p(t.s)}`}}
 function noteText(){const f=$("feel").value,pl=$("place").value.trim();let v="";if(f==="تم الشعور بها")v=pl?`${f} ${pl}`:f;else if(f)v=f;return v?`${v} - ${FIXED}`:FIXED}
-function data(){const d={};const mag=clean($("mag").value),dep=clean($("dep").value),la=num($("lat").value),lo=num($("lon").value);
+function data(){if(isM())return mData();const d={};const mag=clean($("mag").value),dep=clean($("dep").value),la=num($("lat").value),lo=num($("lon").value);
   d.magN=mag;d.mag=mag?(($("mt").value)?`${mag} ${$("mt").value}`:mag):"";d.dep=dep?`${dep} كم`:"";
   d.ok=!isNaN(la)&&!isNaN(lo)&&la>20&&la<45&&lo>30&&lo<60;d.lat=la;d.lon=lo;
   d.latS=isNaN(la)?"":`${clean($("lat").value)}° N`;d.lonS=isNaN(lo)?"":`${clean($("lon").value)}° E`;
@@ -654,9 +679,9 @@ let TOUR=false;function fxDraw(ts){if(!ready)return;if(TOUR){const c=document.ge
   if(FX.e)ring(FX.e[0],FX.e[1],10,78,4);
   if(FX.z){const[cx,cy,px,py,pw,ph]=FX.z;g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();ring(cx,cy,6,34,2.4);g.restore()}}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(fxLoop);
-function render(){if(!ready)return;const d=data();last=d;warnings();LAYER.boxAt=null;x.setTransform(SC,0,0,SC,0,0);x.drawImage(IM.base,0,0,W,H);header();map(d);values(d);save();if(typeof boxSync==="function")boxSync()}
-function save(){try{const o={dirty,rid,zoom:$("zoom").checked,zmap:$("zmap").checked,bpos:bposStr()};F.forEach(k=>o[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function load(o){F.forEach(k=>{if(k==="mt")$(k).value=o.mt??"درجة";else if(k==="ap")$(k).value=o.ap||"ص";else if(k==="feel")$(k).value=o.feel||"";else $(k).value=o[k]??""});dirty=o.dirty||{dis:false,loc:false};rid=o.rid||newId();$("zoom").checked=o.zoom===undefined?!!LS.get("imos-zoom",false):isOn(o.zoom);$("zmap").checked=isOn(o.zmap)&&!$("zoom").checked;BOXP=parseBpos(o.bpos);optUI()}
+function render(){if(!ready)return;if(isM())return mRender();const d=data();last=d;warnings();LAYER.boxAt=null;x.setTransform(SC,0,0,SC,0,0);x.drawImage(IM.base,0,0,W,H);header();map(d);values(d);save();if(typeof boxSync==="function")boxSync()}
+function save(){try{const o={mode:MODE,mq:MQ,dirty,rid,zoom:$("zoom").checked,zmap:$("zmap").checked,bpos:bposStr()};F.forEach(k=>o[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(o){F.forEach(k=>{if(k==="mt")$(k).value=o.mt??"درجة";else if(k==="ap")$(k).value=o.ap||"ص";else if(k==="feel")$(k).value=o.feel||"";else $(k).value=o[k]??""});dirty=o.dirty||{dis:false,loc:false};rid=o.rid||newId();$("zoom").checked=o.zoom===undefined?!!LS.get("imos-zoom",false):isOn(o.zoom);$("zmap").checked=isOn(o.zmap)&&!$("zoom").checked;BOXP=parseBpos(o.bpos);optUI();MQ=[];MODE="one";if(o.multi){try{const a=JSON.parse(o.multi);if(Array.isArray(a)&&a.length){MQ=a;MODE="multi"}}catch(_){}}else if(o.mode==="multi"){MODE="multi";MQ=Array.isArray(o.mq)?o.mq:[]}MED=-1;modeUI()}
 let BOXP=null;
 function parseBpos(v){const m=String(v||"").split(",").map(Number);return m.length===3&&m.every(n=>isFinite(n))?{x:m[0],y:m[1],s:m[2]}:null}
 function bposStr(){return BOXP?[Math.round(BOXP.x),Math.round(BOXP.y),BOXP.s.toFixed(2)].join(","):""}
@@ -674,7 +699,7 @@ function newsWhere(d){if(!d.ok)return null;const a=auto(d.lat,d.lon);let best=nu
   const b=r5(distToIraq(d.lon,d.lat));const land=a.outC?`داخل أراضي ${a.outC} (${a.outP})`:(a.loc?`(${a.loc})`:"");
   return{head:(a.outC?`داخل أراضي ${a.outC}`:"خارج الأراضي العراقية")+(b<=100?` قرب الحدود مع محافظة ${a.prov}`:""),
     body:`وأوضح قسم الرصد الزلزالي أن مركز الهزة وقع خارج الأراضي العراقية${land?"، "+land:""}، على بُعد نحو (${b}) كم من الحدود العراقية، و${bd<3?near:near} في محافظة ${a.prov}.`}}
-function makeNews(){const d=data();let p=parseDis(d.dis);if(!p&&d.ok){const a=auto(d.lat,d.lon);p=a.near?{near:true,dist:a.dist,prov:a.prov}:{km:String(a.km),dir:a.dir,prov:a.prov,dist:a.dist}}
+function makeNews(){if(isM())return mNews();const d=data();let p=parseDis(d.dis);if(!p&&d.ok){const a=auto(d.lat,d.lon);p=a.near?{near:true,dist:a.dist,prov:a.prov}:{km:String(a.km),dir:a.dir,prov:a.prov,dist:a.dist}}
   const W=newsWhere(d);const M=d.magN||"…";const where=W?W.head:p?(p.near?`في محافظة ${p.prov}`:`${p.dir} محافظة ${p.prov}`):"…";
   const L=[];L.push(`الأنواء الجوية: تسجيل هزة أرضية بقوة (${M}) درجة ${where}`);
   let when="";if(d.date){const t=bgdToday();const today=t[0]===d.y&&t[1]===d.m&&t[2]===d.dd;when=`${d.ap?(d.ap==="م"?"مساء ":"صباح "):""}${today?"اليوم":"يوم"} ${d.wd} الموافق ${d.dd} ${MONTHS[d.m-1]} ${d.y}`}
@@ -691,7 +716,7 @@ function makeNews(){const d=data();let p=parseDis(d.dis);if(!p&&d.ok){const a=au
 const say=(s,link,ms=6000)=>{const m=$("msg");m.textContent=s;if(link){m.append(" ");const a=document.createElement("a");a.href=link[0];a.target="_blank";a.rel="noopener";a.textContent=link[1];m.append(a)}clearTimeout(say.t);if(s)say.t=setTimeout(()=>m.textContent="",ms)};
 const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
 const fname=ext=>`IMOS-earthquake-${last&&last.stamp||"report"}.${ext}`;
-async function hiRes(){const c=document.createElement("canvas");c.width=W*2;c.height=H*2;const keep=x;x=c.getContext("2d");SC=2;try{x.setTransform(2,0,0,2,0,0);x.drawImage(IM.base,0,0,W,H);header();map(last);values(last)}finally{x=keep;SC=1}return c}
+async function hiRes(){const c=document.createElement("canvas");c.width=W*2;c.height=H*2;const keep=x;x=c.getContext("2d");SC=2;try{x.setTransform(2,0,0,2,0,0);x.drawImage(IM.base,0,0,W,H);header();if(isM())drawMulti();else{map(last);values(last)}}finally{x=keep;SC=1}return c}
 async function pdfBlob(){const c=await hiRes();const jb=new Uint8Array(await (await toBlob(c,"image/jpeg",0.95)).arrayBuffer());
   const enc=new TextEncoder();const parts=[];let off=0;const offs=[];const add=b=>{const u=typeof b==="string"?enc.encode(b):b;parts.push(u);off+=u.length};
   const content=`q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
@@ -748,7 +773,7 @@ async function deliver(b,name,type){const file=new File([b],name,{type});
   if(DL){try{await DL.save({filename:name,data:b});return"saved"}catch(e){if(e&&e.code==="declined")return"abort"}}
   return"none"}
 /* ---------- check before sending ---------- */
-function checks(){const out=[],add=(id,t)=>out.push({id,t});const v=id=>clean($(id).value);
+function checks(){if(isM())return mChecks();const out=[],add=(id,t)=>out.push({id,t});const v=id=>clean($(id).value);
   const req=[["mag","قوة الهزة"],["dep","العمق"],["dt","التاريخ"],["tm","الوقت"],["lat","خط العرض"],["lon","خط الطول"],["loc","موقع الهزة"],["dis","المسافة والاتجاه"]];
   for(const[id,n]of req)if(!v(id))add(id,`حقل ${n} فارغ`);
   const mag=num($("mag").value),dep=num($("dep").value),la=num($("lat").value),lo=num($("lon").value),t=parseTime($("tm").value);
@@ -773,8 +798,10 @@ async function verifyQ(){const T=timeStr();if(!CFG.sheetUrl||!navigator.onLine)r
   const u=CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+new URLSearchParams({op:"verify",date:$("dt").value,time:T.h12||"",ap:T.ap||"",lat:clean($("lat").value),lon:clean($("lon").value)});
   try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);const r=await fetch(u,{signal:ac.signal});clearTimeout(to);const j=await r.json();return j&&j.ok?j:null}catch(e){return null}}
 let verRun=null;
-async function realGo(){REAL=true;notePlace();VST={};
+async function realGo(){if(isM())return mRealGo();REAL=true;notePlace();VST={};
   const dup=findDup();if(dup){$("dupTxt").textContent=`نفس الهزة (${dup.mag||""} · ${dup.date.split("-").reverse().join("/")} ${dup.time||""} ${dup.ap||""}) مسجلة بالسجل${dup.user?" بواسطة "+dup.user:""}. ما راح تنسجل مرة ثانية.`;$("dupOpen").onclick=()=>{$("dDup").close();openRec(dup)};try{$("dDup").showModal()}catch(_){}return}
+  {const d0=last||data(),k0=evKey(d0),r0=LS.get("imos-log",[]).find(l=>l.id===rid)||LS.get("imos-log",[]).find(l=>l.key===k0);
+   if(r0&&r0.key===k0&&(r0.v==="ok"||r0.v==="user"||r0.v==="no")){if(realRun)realRun(...realArgs);return}}
   say("جاري التدقيق بمواقع الرصد…",null,16000);const v=await verifyQ();say("");
 
   if(v&&v.found){VST={v:"ok",vsrc:v.src,vinfo:v.info,vall:JSON.stringify({hits:v.hits||[],none:v.none||[],failed:v.failed||[]})};if(realRun)realRun(...realArgs);return}
@@ -890,7 +917,10 @@ async function recordAnim(drawAt,overlay,dur,name,onDone,music,btn){
   const ext=type.includes("mp4")?"mp4":"webm",b=new Blob(parts,{type:type.split(";")[0]});const r=await deliver(b,`${name}.${ext}`,b.type);
   if(r==="none")say("المتصفح هنا ما يسمح بحفظ الملفات. افتح التطبيق من رابطه.");else if(r!=="abort"){say("");showResult(b,"video");if(onDone)onDone()}}
 $("bVid").onclick=async()=>{if(recBusy)return;recBusy=true;$("bVid").textContent="جاري التسجيل…";
-  try{await reliefReady();render();LAYER.noval=LAYER.nomark=LAYER.nobox=1;const H=await hiRes();LAYER.noval=LAYER.nomark=LAYER.nobox=0;render();const L=reportLayers();FX.e=null;FX.z=null;
+  try{if(isM()){await reliefReady();await document.fonts.ready;const cp=()=>{const c=document.createElement("canvas");c.width=1536;c.height=1024;c.getContext("2d").drawImage(cv,0,0);return c};
+      LAYER.noval=LAYER.nomark=1;const H=await hiRes();render();const R0=cp();LAYER.noval=LAYER.nomark=0;render();const RF=cp(),ML=MLAY;FX.e=null;FX.z=null;const IN=4.6;
+      await recordAnim((g,t)=>t<IN?introFrame(g,{R0,B:ML.S?{e:ML.S}:null},H,t):multiFrame(g,{R0,RF,ML},t-IN),$("fx"),mVidDur()+IN,fname("x").replace(/\.x$/,""),()=>logReport("فيديو"),null,$("bVid"));return}
+    await reliefReady();render();LAYER.noval=LAYER.nomark=LAYER.nobox=1;const H=await hiRes();LAYER.noval=LAYER.nomark=LAYER.nobox=0;render();const L=reportLayers();FX.e=null;FX.z=null;
     const IN=4.6;await recordAnim((g,t)=>t<IN?introFrame(g,L,H,t):reportFrame(g,L,t-IN),$("fx"),12+IN,fname("x").replace(/\.x$/,""),()=>logReport("فيديو"),null,$("bVid"))}
   catch(e){say("ما گدرت أسجل الفيديو بهذا الجهاز.")}finally{recBusy=false;$("bVid").textContent="فيديو متحرك";render()}};
 $("bVid").onclick=guard($("bVid").onclick);
@@ -907,7 +937,7 @@ function askName(){$("uName").value=uname();afterSplash(()=>{try{$("dName").show
 $("nOk").onclick=()=>{const v=$("uName").value.trim();if(v){LS.set("imos-user",v);showWho();regUser(true)}$("dName").close()};
 $("nLater").onclick=()=>$("dName").close();
 $("who").onclick=askName;
-function evKey(d){return[$("dt").value,(d.time||""),clean($("lat").value),clean($("lon").value)].join("|")}
+function evKey(d){if(isM())return mKey();return[$("dt").value,(d.time||""),clean($("lat").value),clean($("lon").value)].join("|")}
 function logReport(action){if(!REAL)return;const d=last||data();if(!d.date&&!d.magN&&!d.ok)return;
   const now=new Date().toISOString();const logs=LS.get("imos-log",[]);const key=evKey(d);
   let r=logs.find(l=>l.id===rid)||logs.find(l=>l.key===key);
@@ -915,6 +945,7 @@ function logReport(action){if(!REAL)return;const d=last||data();if(!d.date&&!d.m
     date:$("dt").value,time:timeStr().h12||"",ap:timeStr().txt?timeStr().ap:"",mag:clean($("mag").value),mt:$("mt").value,dep:clean($("dep").value),lat:clean($("lat").value),lon:clean($("lon").value),
     loc:$("loc").value.trim(),dis:$("dis").value.trim(),feel:$("feel").value,place:$("place").value.trim(),note:d.note,news:$("news").value||makeNews(),zoom:$("zoom").checked?"نعم":"لا",zmap:$("zmap").checked?"نعم":"لا",bpos:bposStr(),
     v:VST.v||(r&&r.v)||"wait",vsrc:VST.vsrc||(r&&r.vsrc)||"",vinfo:VST.vinfo||(r&&r.vinfo)||"",vtries:(r&&r.vtries)||"0",vall:VST.vall||(r&&r.vall)||"",vdone:VST.v?"":(r&&r.vdone)||""};
+  if(isM())Object.assign(rec,mRec());else rec.multi="";
   rid=rec.id;const i=logs.indexOf(r);if(i>=0)logs[i]=rec;else logs.unshift(rec);LS.set("imos-log",logs.slice(0,1000));
   const ob=LS.get("imos-outbox",[]).filter(o=>o.id!==rec.id);ob.push(rec);LS.set("imos-outbox",ob);flush();save()}
 let flushing=false;
@@ -928,7 +959,9 @@ async function pull(){if(!CFG.sheetUrl||!navigator.onLine)return false;
   try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=list&t="+Date.now());const j=await r.json();if(!j||!Array.isArray(j.rows))return false;
     const logs=LS.get("imos-log",[]);const pend=new Set(LS.get("imos-outbox",[]).map(o=>o.id));const map=new Map(logs.map(l=>[l.id,l]));
     const remote=new Set(j.rows.map(s=>s.id));for(const[k]of map)if(!remote.has(k)&&!pend.has(k))map.delete(k);
-    for(const s of j.rows){if(!s.id||pend.has(s.id))continue;map.set(s.id,{...map.get(s.id),...s})}
+    const VK=["v","vsrc","vinfo","vtries","vall","vdone"];let ob=null;
+    for(const s of j.rows){if(!s.id)continue;if(pend.has(s.id)){const loc=map.get(s.id);if(loc&&s.v==="ok"&&(loc.v!=="ok"||String(s.vdone)==="1")){VK.forEach(k=>loc[k]=s[k]);ob=ob||LS.get("imos-outbox",[]);ob.forEach(o=>{if(o.id===s.id)VK.forEach(k=>o[k]=s[k])})}continue}map.set(s.id,{...map.get(s.id),...s})}
+    if(ob)LS.set("imos-outbox",ob);
     LS.set("imos-log",[...map.values()].slice(0,3000));return true}catch(e){return false}}
 const sortKey=l=>`${l.date||""} ${l.ap==="م"?"1":"0"}${(l.time||"").replace(/^12/,"00")} ${l.updated||""}`;
 function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKey(b).localeCompare(sortKey(a)));
@@ -939,7 +972,7 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
   const list=$("list");if(!show.length){list.innerHTML='<p class="empty">ماكو تقارير بعد.</p>';return}
   list.replaceChildren(...show.map(l=>{const b=document.createElement("button");b.type="button";b.className="item";
     const m=document.createElement("span");m.className="m";m.textContent=l.mag||"—";
-    const a=document.createElement("span");a.className="a";a.textContent=[l.date?l.date.split("-").reverse().join("/"):"",l.time?`${l.time} ${l.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ";
+    const a=document.createElement("span");a.className="a";a.textContent=[l.date?l.date.split("-").reverse().join("/"):"",l.time?`${l.time} ${l.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ";if(l.multi){let mn=0;try{mn=JSON.parse(l.multi).length}catch(_){}if(mn){const sb=document.createElement("span");sb.className="mb";sb.textContent=`🔴 ${mn} ${mn===2?"هزتان":mn<=10?"هزات":"هزة"}`;a.append(" ",sb)}}
     const c=document.createElement("span");c.className="b";c.textContent=[l.loc,l.user?`بواسطة ${l.user}`:""].filter(Boolean).join(" · ");
     const vb=document.createElement("span");vb.className="vb "+(l.v==="ok"?"ok":l.v==="no"?"no":l.v==="kept"?"kept":l.v==="arch"?"arch":l.v==="user"?"user":"wait");vb.textContent=l.v==="no"?"⚠ غير مؤكد":l.v==="kept"?"✓ هزة محلية":l.v==="arch"?"🗂 أرشيف":l.v==="user"?"✓ أكده المستخدم":"⏳ بانتظار التأكيد";
     if(l.v==="ok"){const ss=srcList(l);vb.textContent="✓ مؤكد · ";const bd=document.createElement("bdi");bd.dir="ltr";bd.textContent=ss.join(" + ");vb.append(bd);if(String(l.vdone)==="1"){const c=document.createElement("i");c.textContent=ss.length+"/5";vb.append(c)}else{const u=document.createElement("u");u.textContent=" · يكمل الفحص…";vb.append(u)}
@@ -949,11 +982,11 @@ let NEWID="",RV=null;
 const isAdmin=()=>!!LS.get("imos-pin","");
 function canEdit(l){return isAdmin()||(!!l.uid&&l.uid===UID())||(!!l.user&&nkey(l.user)===nkey(uname()))}
 async function recImage(l){let keep=null;try{keep=JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){}const kr=rid,kv=VST;
-  try{load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom),zmap:l.zmap,bpos:l.bpos});render();
+  try{load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom),zmap:l.zmap,bpos:l.bpos,multi:l.multi||""});render();
     const news=l.news||makeNews();return{blob:await toBlob(cv,"image/png"),news}}
   finally{if(keep)load(keep);rid=kr;VST=kv;render()}}
 async function openView(l,fromPush){RV={l,blob:null,news:""};const ed=canEdit(l);$("rvRO").hidden=ed;$("rvEd").hidden=!ed;$("rvWa").textContent=ed?"🟢 مشاركة بالواتساب":"🟢 مشاركة بالواتساب (الصورة + الخبر)";
-  $("rvTag").textContent=fromPush?"🔴 عاجل":"🔴 تقرير هزة";const v=$("rvV");v.className="";
+  $("rvTag").textContent=fromPush?"🔴 عاجل":l.multi?"🔴 تقرير هزات":"🔴 تقرير هزة";const v=$("rvV");v.className="";
   if(l.v==="ok"){v.textContent="✓ مؤكدة من "+srcList(l).join(" + ")}else if(l.v==="user"){v.textContent="✓ أكدها المستخدم";v.className="w"}else if(l.v==="no"){v.textContent="⚠ غير مؤكدة";v.className="w"}else if(l.v==="wait"||!l.v){v.textContent="⏳ بانتظار التأكيد";v.className="w"}else v.textContent="";
   $("rvBy").textContent=[l.user?"بواسطة "+l.user:"",l.date?l.date.split("-").reverse().join("/"):"",l.time?`${String(l.time).slice(0,5)} ${l.ap||""}`:""].filter(Boolean).join(" · ");
   const lines=String(l.news||"").split("\n");$("rvH").textContent=lines[0]||`هزة أرضية بقوة (${l.mag||""}) درجة`;$("rvTxt").textContent=lines.slice(1).join("\n");
@@ -985,7 +1018,7 @@ function showSrc(l){let a={};try{a=JSON.parse(l.vall||"{}")||{}}catch(_){a={}}co
     row.append(ic,nm,dd);$("srcList").append(row)}
   try{$("dSrc").showModal()}catch(_){}}
 $("srcClose").onclick=()=>$("dSrc").close();
-function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom),zmap:l.zmap,bpos:l.bpos});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
+function openRec(l){load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom),zmap:l.zmap,bpos:l.bpos,multi:l.multi||""});view("R");render();window.scrollTo(0,0);say("انفتح التقرير. تكدر تعدله وتعيد حفظه.")}
 let YM={y:"all",m:"all"},YMV=new Date().getFullYear();
 function ymDraw(){const logs=LS.get("imos-log",[]),c={};for(const l of logs){const d=l.date||"";if(d.slice(0,4)===String(YMV)){const m=d.slice(5,7);c[m]=(c[m]||0)+1}}
   $("ymYear").textContent=YMV;$("ymPrev").textContent="→ "+(YMV-1);$("ymNext").textContent=(YMV+1)+" ←";$("ymGrid").replaceChildren(...MONTHS.map((n,i)=>{const m=String(i+1).padStart(2,"0"),b=document.createElement("button");b.type="button";
@@ -1340,7 +1373,7 @@ function fmtTime(e){const el=e.target;let v=DG(el.value);
   el.value=g.length<=2?g:g.length<=4?g.slice(0,2)+":"+g.slice(2):g.slice(0,2)+":"+g.slice(2,4)+":"+g.slice(4);
   try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}}
 function fmtCoord(e){const el=e.target;let v=DG(el.value).replace(/٫/g,".");
-  if(el.id==="lat"){const m=v.match(/^\s*(-?\d+(?:[.,]\d+)?)\s*[,،\s]\s*(-?\d+(?:[.,]\d+)?)\s*$/);if(m&&/[,،\s]/.test(v.trim())&&!/^\d+,\d+$/.test(v.trim())){el.value=m[1].replace(",",".");$("lon").value=m[2].replace(",",".");return}}
+  if(el.id==="lat"||el.id==="qLat"){const m=v.match(/^\s*(-?\d+(?:[.,]\d+)?)\s*[,،\s]\s*(-?\d+(?:[.,]\d+)?)\s*$/);if(m&&/[,،\s]/.test(v.trim())&&!/^\d+,\d+$/.test(v.trim())){el.value=m[1].replace(",",".");$(el.id==="qLat"?"qLon":"lon").value=m[2].replace(",",".");return}}
   if(/^\d+,\d*$/.test(v))v=v.replace(",",".");
   if(isPaste(e)||isDel(e)||v.includes(".")){el.value=v;return}
   const g=v.replace(/[^\d-]/g,"");el.value=g.replace(/^(-?\d{2})(\d+)$/,"$1.$2");
@@ -1349,8 +1382,9 @@ function fmtMag(e){const el=e.target;let v=DG(el.value).replace(/[٫,]/g,".");
   if(isPaste(e)||isDel(e)||v.includes(".")){el.value=v;return}
   const g=v.replace(/\D/g,"");el.value=g.replace(/^(\d)(\d+)$/,"$1.$2");
   try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}}
-$("f").addEventListener("beforeinput",e=>{if(e.target.id==="tm"&&e.data&&!isPaste(e)){const add=DG(e.data).replace(/\D/g,"");const el=e.target;const sel=el.selectionEnd-el.selectionStart;if(!add||(el.value.replace(/\D/g,"").length>=6&&!sel))e.preventDefault()}});
+$("f").addEventListener("beforeinput",e=>{if((e.target.id==="tm"||e.target.id==="qTm")&&e.data&&!isPaste(e)){const add=DG(e.data).replace(/\D/g,"");const el=e.target;const sel=el.selectionEnd-el.selectionStart;if(!add||(el.value.replace(/\D/g,"").length>=6&&!sel))e.preventDefault()}});
 $("f").addEventListener("input",e=>{const id=e.target.id;
+  if(id&&id[0]==="q"&&/^q[A-Z]/.test(id)){if(id==="qTm"){fmtTime(e);const t=parseTime(e.target.value);if(t&&!t.bad&&t.h>12)$("qAp").value="م"}if(id==="qMag")fmtMag(e);if(id==="qLat"||id==="qLon")fmtCoord(e);e.target.classList.remove("bad");return}
   if(id==="tm")fmtTime(e);
   if(id==="mag")fmtMag(e);
   if(id==="lat"||id==="lon")fmtCoord(e);
@@ -1358,15 +1392,186 @@ $("f").addEventListener("input",e=>{const id=e.target.id;
   if(id==="dis"||id==="loc")dirty[id]=true;
   if(id==="tm"){const t=parseTime(e.target.value);if(t&&!t.bad&&t.h>12)$("ap").value="م"}
   clearTimeout(tmr);tmr=setTimeout(render,120)});
-$("f").addEventListener("change",()=>render());$("f").addEventListener("submit",e=>e.preventDefault());
+$("f").addEventListener("change",e=>{if(e.target&&/^q[A-Z]/.test(e.target.id||""))return;render()});$("f").addEventListener("submit",e=>e.preventDefault());
 $("news").addEventListener("input",()=>save());
 $("zoom").addEventListener("change",()=>{if($("zoom").checked)$("zmap").checked=false;LS.set("imos-zoom",$("zoom").checked);BOXP=null;optUI();render()});
 $("zmap").addEventListener("change",()=>{if($("zmap").checked){$("zoom").checked=false;LS.set("imos-zoom",false)}BOXP=null;optUI();render()});
 $("bCalc").onclick=()=>{recalc(true);render()};
 $("bClr").onclick=()=>{try{$("dConfirm").showModal()}catch(e){doClear()}};
-function doClear(){load({mt:"درجة",ap:"ص",rid:newId()});$("zoom").checked=!!LS.get("imos-zoom",false);BOXP=null;optUI();boxEditEnd();render()}
+function doClear(){load({mt:"درجة",ap:"ص",rid:newId(),mode:MODE});$("zoom").checked=!!LS.get("imos-zoom",false);BOXP=null;optUI();boxEditEnd();render()}
 $("cYes").onclick=()=>{$("dConfirm").close();doClear()};$("cNo").onclick=()=>$("dConfirm").close();
 $("fixedTxt").textContent="ينضاف دائماً بآخر الملاحظة: "+FIXED;
+
+/* ---------- multi-quake report (v10.0) ---------- */
+let MODE="one",MQ=[],MED=-1,MLAY=null;const MMAX=12;
+const isM=()=>MODE==="multi";
+const p2z=n=>String(n).padStart(2,"0");
+function qT(q){const t=parseTime(q.tm);if(!t||t.bad)return null;let h=t.h,ap=q.ap||"ص";if(h>12){h-=12;ap="م"}else if(h===0){h=12;ap="ص"}const h12=`${p2z(h)}:${p2z(t.mi)}:${p2z(t.s)}`;return{h12,hm:`${p2z(h)}:${p2z(t.mi)}`,ap,sec:t24(h12,ap)||0}}
+function qNorm(o){const t=parseTime(o.tm);if(!t||t.bad)return null;let h=t.h,ap=o.ap||"ص";if(h>12){h-=12;ap="م"}else if(h===0){h=12;ap="ص"}
+  const d=num(o.dep);return{mag:clean(o.mag),dep:isNaN(d)?"":String(d),dt:o.dt,tm:`${p2z(h)}:${p2z(t.mi)}:${p2z(t.s)}`,ap,lat:String(num(o.lat)),lon:String(num(o.lon))}}
+const MIC=new Map();
+function mInfo(q){const la=+q.lat,lo=+q.lon,ck=la+","+lo;if(MIC.has(ck))return MIC.get(ck);
+  const a=auto(la,lo),p=[lo,la],pr=GEO.prov.find(v=>inAny(p,v.r));let o;
+  if(pr){let pv=pr.ar;if(pv==="السليمانية"&&a.prov==="حلبجة")pv="حلبجة";o={cat:0,prov:pv,full:"محافظة "+pv,short:pv,hl:"iq:"+pv,km:0}}
+  else{const c=GEO.cn.find(v=>v.c!=="IRQ"&&inAny(p,v.r)),km=kmToIraq(p),np=nProv(lo,la),cc=np?np.c:c?c.c:"";
+    const cA=CAR[cc]||(a.loc||"خارج العراق"),adj=ADJ[cc]||"";
+    o={km,prov:a.prov,cA,adj,np:np?`${CPFX[np.c]} ${np.n}`:"",hl:np?"np:"+np.c+":"+np.n:"x:"+ck};
+    if(km<=5&&cc){o.cat=1;o.full=`الحدود العراقية - ${adj}`;o.short="حدود "+cA}
+    else{o.cat=2;o.full=np?`${cA} - ${o.np}`:cA;o.short=np?np.n:cA}}
+  o.a=a;MIC.set(ck,o);return o}
+function mOrd(){const Q=MQ.map((q,i)=>{const T=qT(q),[y,m,d]=String(q.dt||"").split("-").map(Number);return{...q,i,I:mInfo(q),T,m:+q.mag||0,la:+q.lat,lo:+q.lon,abs:(y?Date.UTC(y,m-1,d)/1000:0)+(T?T.sec:0)}});
+  Q.sort((a,b)=>a.I.cat-b.I.cat||a.abs-b.abs);let s=0;Q.forEach((q,k)=>{q.n=k+1;if(q.m>Q[s].m)s=k});return{Q,S:Q[s]||null}}
+const nNom=n=>n===2?"هزتان أرضيتان":n<=10?`${n} هزات أرضية`:`${n} هزة أرضية`;
+const nGen=n=>n===2?"هزتين أرضيتين":n<=10?"هزات أرضية":"هزة أرضية";
+function durTxt(s){const h=s/3600;if(h<1)return"خلال أقل من ساعة";if(h<23.5){const r=Math.round(h);return r===1?"خلال ساعة":r===2?"خلال ساعتين":r<=10?`خلال ${r} ساعات`:`خلال ${r} ساعة`}const d=Math.round(h/24);return d===1?"خلال يوم واحد":d===2?"خلال يومين":d<=10?`خلال ${d} أيام`:`خلال ${d} يوماً`}
+const andL=a=>a.join(" و");
+function mRegion(Q){const C=[0,1,2].map(k=>Q.filter(q=>q.I.cat===k)),out=[...C[1],...C[2]],u=a=>[...new Set(a)];
+  const provs=u(C[0].map(q=>q.I.prov)),cs=u(out.map(q=>q.I.cA));const nq=out.reduce((b,q)=>!b||q.I.km<b.I.km?q:b,null),near=nq&&nq.I.km<=100;
+  if(!out.length)return provs.length===1?{pic:"محافظة "+provs[0],news:"في محافظة "+provs[0]}:{pic:"محافظات "+andL(provs),news:"في محافظات "+andL(provs)};
+  if(!C[0].length){if(cs.length===1){const adj=out[0].I.adj;
+      if(!C[2].length)return{pic:`على الحدود العراقية - ${adj} · قرب محافظة ${nq.I.prov}`,news:`على الحدود العراقية - ${adj} قرب محافظة ${nq.I.prov}`};
+      return{pic:`داخل أراضي ${cs[0]}`+(near?` · قرب الحدود مع محافظة ${nq.I.prov}`:""),news:`داخل الأراضي ${adj}`+(near?" قرب الحدود العراقية":"")}}
+    return{pic:`دول الجوار (${andL(cs)})`+(near?" · قرب الحدود العراقية":""),news:`في دول الجوار (${andL(cs)})`+(near?" قرب الحدود العراقية":"")}}
+  if(!C[2].length)return{pic:"داخل العراق وعلى الحدود العراقية",news:"داخل الأراضي العراقية وعلى الحدود العراقية"};
+  return{pic:"داخل العراق ودول الجوار",news:"داخل الأراضي العراقية ودول الجوار"}}
+function mWhere(q){const a=q.I.a;let best=null,bd=1e9;for(const v of DIST){const k=hav(v[1],v[2],q.la,q.lo);if(k<bd){bd=k;best=v}}const r5=k=>Math.max(5,Math.round(k/5)*5);
+  const inC=bd<3;
+  if(q.I.cat===0)return{card:inC?`ضمن مركز قضاء ${best[0]}`:`على بُعد ${r5(bd)} كم ${a.dir} مركز قضاء ${best[0]}`,news:`داخل الأراضي العراقية في محافظة ${q.I.prov}، ${inC?"ضمن مركز قضاء "+best[0]:`على بُعد نحو (${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]}`}`};
+  if(q.I.cat===1)return{card:`على الحدود العراقية · قرب قضاء ${best[0]}`,news:`على الحدود العراقية - ${q.I.adj}، على بُعد نحو (${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]} في محافظة ${best[3]}`};
+  const b=r5(q.I.km);return{card:`على بُعد نحو ${b} كم من الحدود العراقية`,news:`خارج الأراضي العراقية داخل أراضي ${q.I.cA}${q.I.np?` (${q.I.np})`:""}. وتبعد نحو (${b}) كم عن الحدود العراقية، و(${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]} في محافظة ${best[3]}`}}
+function mDateTxt(Q){const ds=[...new Set(Q.map(q=>q.dt).filter(Boolean))].sort();if(!ds.length)return"";const f=d=>d.split("-").reverse().join("/");
+  if(ds.length===1){const[y,m,d]=ds[0].split("-").map(Number);return`${DAYS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]} ${f(ds[0])}`}
+  const a=ds[0].split("-"),b=ds[ds.length-1].split("-");return`${a[2]}/${a[1]} - ${f(ds[ds.length-1])}`}
+const mCol=m=>m>=5?"#b3000c":m>=4?"#e3121b":m>=3?"#ff7a2f":"#f2c21b";
+function drawMulti(){const{Q,S}=mOrd(),n=Q.length;LAYER.box=null;LAYER.boxAt=null;if(SC===1){FX.e=null;FX.z=null}
+  x.drawImage(IM.base,560,184,3,62,572,184,416,62);x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=6;x.shadowOffsetY=2;txt("تقرير هزات أرضية",776,214,54,900,"#fff","center",400,"rtl","Cairo");x.restore();
+  let a0,a1,b0,b1;if(n){a0=Math.min(...Q.map(q=>q.lo))-.7;a1=Math.max(...Q.map(q=>q.lo))+.7;b0=Math.min(...Q.map(q=>q.la))-.6;b1=Math.max(...Q.map(q=>q.la))+.6}else{a0=38.6;a1=48.8;b0=28.2;b1=37.6}
+  const cxm=(a0+a1)/2,cym=(b0+b1)/2;if(a1-a0<2.6){a0=cxm-1.3;a1=cxm+1.3}if(b1-b0<1.8){b0=cym-.9;b1=cym+.9}
+  const cs=Math.cos(cym*R),mw=MAP.x1-MAP.x0,mh=MAP.y1-MAP.y0,k=Math.min(mw/((a1-a0)*cs),mh/(b1-b0));const WI={k,cs,cx:cxm,cy:cym,mw,mh};
+  const TP=(lo,la)=>[MAP.x0+mw/2+(lo-WI.cx)*cs*k,MAP.y0+mh/2-(la-WI.cy)*k];
+  const keys=new Set(Q.map(q=>q.I.hl)),same=n>0&&keys.size===1&&!Q[0].I.hl.startsWith("x:");
+  const hl0=window._HL;window._HL=same&&S.I.cat===0?S.I.prov:null;try{drawWideMap(WI,TP,{Q:Q.map(q=>({lo:q.lo,la:q.la,m:q.m}))},1)}finally{window._HL=hl0}
+  regionOverlay(same&&S.I.cat!==0?{lon:S.lo,lat:S.la}:{lon:0,lat:0},TP);
+  const P=Q.map(q=>{const e=TP(q.lo,q.la);return[Math.max(MAP.x0+16,Math.min(MAP.x1-16,e[0])),Math.max(MAP.y0+16,Math.min(MAP.y1-16,e[1]))]}),si=S?Q.indexOf(S):-1;
+  const ML={dots:[],pills:[],rects:[],S:si>=0?P[si]:null,n};const rad=i=>i===si?15:Math.max(7,Math.min(18,9+(Q[i].m-3)*3.5));
+  if(si>=0&&!LAYER.nomark){MKS=.62;marker(P[si]);MKS=1}
+  Q.forEach((q,i)=>{if(i===si)return;const[X,Y]=P[i],r=rad(i);ML.dots.push([X,Y,r+5,q.n]);if(LAYER.nomark)return;x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=8;x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=mCol(q.m);x.fill();x.lineWidth=2.6;x.strokeStyle="#fff";x.stroke();x.restore()});
+  const PB=P.map(([X,Y],i)=>{const r=rad(i);return[X-r,Y-r,X+r,Y+r]});
+  Q.forEach((q,i)=>{const[X,Y]=P[i],w=q.n>9?30:24,h=22,r=rad(i);const C=[[r-3,-r-h+5],[-r-w+3,-r-h+5],[r-3,r-5],[-r-w+3,r-5],[r+6,-h/2],[-r-w-6,-h/2],[-w/2,-r-h-4],[-w/2,r+4],[r+14,-r-h-6],[-r-w-14,-r-h-6],[r+14,r+6],[-r-w-14,r+6]];
+    let pick=C[0];for(const c of C){const b=[X+c[0],Y+c[1],X+c[0]+w,Y+c[1]+h];if(b[0]<MAP.x0+4||b[2]>MAP.x1-4||b[1]<MAP.y0+4||b[3]>MAP.y1-4)continue;if(PB.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;pick=c;break}
+    const bx=X+pick[0],by=Y+pick[1];PB.push([bx,by,bx+w,by+h]);ML.pills.push([bx,by,w,h,q.n]);if(LAYER.nomark)return;
+    x.save();rr(bx,by,w,h,11);x.fillStyle=i===si?"#e3121b":"#0a1a3a";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke();x.restore();txt(String(q.n),bx+w/2,by+h/2+1,16,900,"#fff","center",w,"ltr","Cairo",8)});
+  if(si>=0&&SC===1&&!LAYER.nomark)FX.e=P[si];
+  // right panel
+  const PX=846,PY=256,PW=676,PH=620;x.save();rr(PX,PY,PW,PH,18);x.fillStyle=lg(0,PY,0,PY+PH,[[0,"#0f2450"],[1,"#081633"]]);x.fill();x.lineWidth=2;x.strokeStyle="#4c74aa";x.stroke();x.restore();
+  MLAY=ML;if(LAYER.noval)return;
+  const box=(X,Y,w,h,hi)=>{rr(X,Y,w,h,14);x.fillStyle=hi?"rgba(227,18,27,.22)":"rgba(255,255,255,.07)";x.fill();x.lineWidth=hi?2.5:1.2;x.strokeStyle=hi?"#ff5a61":"#34508a";x.stroke()};
+  const badge=(nm,cx,cy,hi,r)=>{x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=hi?"#e3121b":"#0a1a3a";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke();txt(String(nm),cx,cy+1,r+2,900,"#fff","center",r*2,"ltr","Cairo",8)};
+  if(n<2){txt("تقرير هزات أرضية",PX+PW/2,PY+PH/2-30,34,900,"#fff","center",PW-60,"rtl","Cairo");txt(n?"أضف هزة ثانية حتى يكتمل التقرير":"أضف الهزات من الحقول تحت",PX+PW/2,PY+PH/2+22,22,700,"#a9b7d0","center",PW-60,"rtl","Cairo");return}
+  const byT=[...Q].sort((a,b)=>a.abs-b.abs),F=byT[0],L=byT[n-1],RG=mRegion(Q);
+  rr(PX+14,PY+14,PW-28,92,14);x.fillStyle=lg(0,PY+14,0,PY+106,[[0,"#c00d17"],[1,"#7c0a12"]]);x.fill();ML.rects.push([PX+14,PY+14,PW-28,92]);
+  txt(`${nNom(n)} ${durTxt(L.abs-F.abs)}`,PX+PW-34,PY+44,30,900,"#fff","right",PW-60,"rtl","Cairo");
+  txt([RG.pic,mDateTxt(Q)].filter(Boolean).join(" · "),PX+PW-34,PY+84,20,700,"#ffd9db","right",PW-60,"rtl","Cairo");
+  const KY=PY+120,kw=(PW-28-30)/4,kh=104,ms=Q.map(q=>q.m),f1=v=>v.toFixed(1);
+  [["عدد الهزات",String(n),"#fff"],["أقوى هزة",f1(S.m),"#ff8a90"],["أضعف هزة",f1(Math.min(...ms)),"#ffd27a"],["الفترة","","#fff"]].forEach(([l,v,c],i)=>{const X=PX+PW-14-kw-i*(kw+10);box(X,KY,kw,kh);ML.rects.push([X,KY,kw,kh]);txt(l,X+kw/2,KY+26,17,700,"#a9b7d0","center",kw-10,"rtl","Cairo");
+    if(i<3)txt(v,X+kw/2,KY+68,38,900,c,"center",kw-12,"ltr","Cairo");else{const tt=q=>q.T?`${q.T.hm} ${q.T.ap}`:"";txt(tt(F),X+kw/2,KY+56,19,900,"#fff","center",kw-10,"rtl","Cairo");txt("إلى "+tt(L),X+kw/2,KY+84,17,700,"#c9d2e3","center",kw-10,"rtl","Cairo")}});
+  const BY=KY+kh+14,bh=150;box(PX+14,BY,PW-28,bh,1);ML.rects.push([PX+14,BY,PW-28,bh]);
+  txt("⭐ أقوى هزة",PX+PW-36,BY+28,19,900,"#ffd9db","right",200,"rtl","Cairo");txt(f1(S.m),PX+92,BY+bh/2-6,64,900,"#fff","center",140,"ltr","Cairo");txt("درجة",PX+92,BY+bh/2+42,16,700,"#ffd9db","center",80,"rtl","Cairo");
+  txt(S.I.full,PX+PW-36,BY+66,24,900,"#fff","right",PW-230,"rtl","Cairo");txt(`الساعة ${S.T?S.T.hm+" "+S.T.ap:""}${S.dep?" · العمق "+S.dep+" كم":""}`,PX+PW-36,BY+100,19,700,"#ffd9db","right",PW-230,"rtl","Cairo");
+  txt(mWhere(S).card,PX+PW-36,BY+128,17,500,"#ffd9db","right",PW-230,"rtl","Cairo");
+  const LY=BY+bh+12;txt("كل الهزات",PX+PW-30,LY+12,18,900,"#cfe0ff","right",200,"rtl","Cairo");
+  const rows=Math.ceil(n/2),lw=(PW-28-10)/2,top=LY+28,rh=Math.min(42,(PY+PH-12-top)/rows),fz=Math.min(17,rh*.6),manyC=new Set(Q.filter(q=>q.I.cat===2).map(q=>q.I.cA)).size>1;
+  Q.forEach((q,i)=>{const c=Math.floor(i/rows),r=i%rows,X=PX+PW-14-lw-c*(lw+10),Y=top+r*rh,cy=Y+rh/2,hi=q===S;ML.rects.push([X,Y,lw,rh]);
+    if(hi){rr(X,Y+2,lw,rh-4,10);x.fillStyle="rgba(227,18,27,.2)";x.fill()}
+    badge(q.n,X+lw-17,cy,hi,Math.min(13,rh*.36));txt(q.T?`${q.T.hm} ${q.T.ap}`:"",X+lw-38,cy+1,fz,700,"#fff","right",96,"rtl","Cairo",9);
+    txt(f1(q.m),X+lw-160,cy+1,fz+3,900,hi?"#ff8a90":"#ffd27a","center",50,"ltr","Cairo",9);
+    txt(q.I.cat===2&&manyC?`${q.I.cA} · ${q.I.short}`:q.I.short,X+lw-192,cy+1,fz-1,500,"#c9d2e3","right",lw-200,"rtl","Cairo",9)})}
+function mData(){const{S}=mOrd();const d={multi:true,ok:MQ.length>=2,note:noteText(),zoom:false,zmap:false,dis:"",loc:""};if(!S)return d;
+  d.magN=S.mag;d.mag=S.mag+" درجة";d.lat=S.la;d.lon=S.lo;const[y,m,dd]=String(S.dt||"").split("-").map(Number);
+  if(y){d.y=y;d.m=m;d.dd=dd;d.wd=DAYS[new Date(Date.UTC(y,m-1,dd)).getUTCDay()];d.date=`${d.wd} ${y}/${p2z(m)}/${p2z(dd)}`;d.stamp=`${y}-${p2z(m)}-${p2z(dd)}-multi`}
+  d.time=S.T?S.T.h12+" "+S.T.ap:"";d.ap=S.T?S.T.ap:"";return d}
+function mRender(){const d=mData();last=d;$("warn").textContent="";LAYER.boxAt=null;x.setTransform(SC,0,0,SC,0,0);x.drawImage(IM.base,0,0,W,H);header();drawMulti();save();if(typeof boxSync==="function")boxSync()}
+function mNews(){const{Q,S}=mOrd(),n=Q.length;if(n<2)return"";
+  const RG=mRegion(Q),noun=nGen(n),byT=[...Q].sort((a,b)=>a.abs-b.abs),F=byT[0],Lq=byT[n-1],t=bgdToday();
+  const dW=q=>{const[y,m,d]=q.dt.split("-").map(Number);const today=t[0]===y&&t[1]===m&&t[2]===d;return`${today?"اليوم":"يوم"} ${DAYS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]} الموافق ${d} ${MONTHS[m-1]} ${y}`};
+  const tw=q=>{if(!q.T)return"";const h=+q.T.hm.slice(0,2);return`${q.T.hm} ${q.T.ap==="ص"?"صباحاً":(h===12||h<3)?"ظهراً":"مساءً"}`};
+  const same=F.dt===Lq.dt,when=same?`${dW(F)}، خلال الفترة من الساعة ${tw(F)} ولغاية الساعة ${tw(Lq)}`:`خلال الفترة من الساعة ${tw(F)} ${dW(F)} ولغاية الساعة ${tw(Lq)} ${dW(Lq)}`;
+  const ms=Q.map(q=>q.m),mn=Math.min(...ms),mx=Math.max(...ms),f1=v=>v.toFixed(1),c=[0,1,2].map(k=>Q.filter(q=>q.I.cat===k).length),parts=[];
+  if(c[0])parts.push(`(${c[0]}) داخل الأراضي العراقية`);if(c[1])parts.push(`(${c[1]}) على الحدود العراقية`);if(c[2])parts.push(`(${c[2]}) في دول الجوار`);
+  const L=[];L.push(`الأنواء الجوية: تسجيل (${n}) ${noun} ${RG.news}`);
+  L.push(`سجلت المراصد الزلزالية في الهيئة العامة للأنواء الجوية والرصد الزلزالي، إحدى تشكيلات وزارة النقل، حدوث (${n}) ${noun} ${when}، ${mn===mx?`وبلغت قوة كل منها (${f1(mx)}) درجة`:`وتراوحت قوتها بين (${f1(mn)}) و(${f1(mx)}) درجة`}${parts.length>1?"، منها "+parts.join("، و"):""}.`);
+  L.push(`وأوضح قسم الرصد الزلزالي أن أقوى هذه الهزات بلغت قوتها (${f1(S.m)}) درجة، وسُجلت عند الساعة ${tw(S)}${same?"":" "+dW(S)} ${mWhere(S).news}.`);
+  L.push("وتجدون تفاصيل باقي الهزات في التقرير المرفق.");
+  const f=$("feel").value,pl=$("place").value.trim();
+  if(f==="تم الشعور بها")L.push(`وبيّن القسم أن الهزات شعر بها${pl?" "+pl:""}، وسنوافيكم بأي مستجدات أخرى حال ورودها.`);
+  else if(f==="لم يتم الشعور بها")L.push("وبيّن القسم أنه لم يتم الشعور بالهزات، وسنوافيكم بأي مستجدات أخرى حال ورودها.");
+  else L.push("وسنوافيكم بأي مستجدات أخرى حال ورودها.");
+  L.push("وتهيب الهيئة بالمواطنين الكرام الابتعاد عن الأخبار الكاذبة والإشاعات، والاعتماد على المصادر الرسمية في استقاء المعلومات، مع الالتزام بالوصايا والإرشادات الزلزالية.");
+  L.push("#اعلام_وزارة_النقل #اعلام_الأنواء_الجوية");return L.join("\n")}
+function mChecks(){const out=[];if(MQ.length<2)out.push({id:"mAdd",t:"لازم تضيف هزتين على الأقل"});
+  if($("feel").value==="تم الشعور بها"&&!clean($("place").value))out.push({id:"place",t:"مكتوب تم الشعور بها بس مكان الشعور فارغ"});return out}
+function mRec(){const{S}=mOrd(),RG=mRegion(mOrd().Q);return{date:S.dt,time:S.T?S.T.h12:"",ap:S.T?S.T.ap:"",mag:S.mag,mt:"درجة",dep:S.dep,lat:S.lat,lon:S.lon,loc:RG.pic,dis:"",zoom:"لا",zmap:"لا",bpos:"",
+  multi:JSON.stringify(MQ.map(q=>{const o={mag:q.mag,dep:q.dep,dt:q.dt,tm:q.tm,ap:q.ap,lat:q.lat,lon:q.lon};if(q.v){o.v=q.v;o.vsrc=q.vsrc||""}return o}))}}
+function mKey(){const{S}=mOrd();return S?["M",S.dt,S.tm,S.lat,S.lon].join("|"):"M|"}
+async function verifyOne(q){const T=qT(q);if(!T)return null;const u=CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+new URLSearchParams({op:"verify",date:q.dt,time:T.h12,ap:T.ap,lat:q.lat,lon:q.lon});
+  try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);const r=await fetch(u,{signal:ac.signal});clearTimeout(to);const j=await r.json();return j&&j.ok?j:null}catch(e){return null}}
+async function mRealGo(){REAL=true;notePlace();VST={};
+  const k0=mKey(),r0=LS.get("imos-log",[]).find(l=>l.id===rid)||LS.get("imos-log",[]).find(l=>l.key===k0);
+  if(r0&&r0.key===k0&&["ok","user","no"].includes(r0.v)&&MQ.every(q=>q.v)){if(realRun)realRun(...realArgs);return}
+  const todo=MQ.filter(q=>!["ok","user","no"].includes(q.v));let SV=null;const{S}=mOrd(),sq=MQ[S.i];
+  if(todo.length&&CFG.sheetUrl&&navigator.onLine){say(`جاري التدقيق بمواقع الرصد (${todo.length} ${todo.length===1?"هزة":todo.length===2?"هزتين":"هزات"})…`,null,60000);
+    const res=new Array(todo.length);let ix=0;await Promise.all([0,1,2,3].map(async()=>{while(ix<todo.length){const j=ix++;res[j]=await verifyOne(todo[j])}}));say("");
+    res.forEach((v,j)=>{const q=todo[j];if(v&&v.found){q.v="ok";q.vsrc=v.src||"";if(q===sq)SV=v}else if(v){q.v="no";if(q===sq)SV=v}});mListUI();save()}
+  if(sq.v==="ok"){VST={v:"ok",vsrc:sq.vsrc||"",vinfo:SV?SV.info||"":"",vall:SV?JSON.stringify({hits:SV.hits||[],none:SV.none||[],failed:SV.failed||[]}):""};if(realRun)realRun(...realArgs);return}
+  if(sq.v!=="no"&&sq.v!=="user"){VST={v:"wait"};if(realRun)realRun(...realArgs);return}
+  if(sq.v==="user"){VST={v:"user"};if(realRun)realRun(...realArgs);return}
+  $("verTxt").innerHTML=`أقوى هزة (${sq.mag} · ${sq.tm.slice(0,5)} ${sq.ap}) ما لكيناها بمواقع الرصد <b>EMSC</b> و<b>USGS</b> و<b>AFAD</b> و<b>IIEES</b> و<b>IRSC</b> (±3 دقايق، ضمن 30 كم). ممكن تكون هزة حقيقية بس المواقع ما سجلتها.`;
+  verRun=()=>{sq.v="user";VST={v:"user"};save();mListUI();if(realRun)realRun(...realArgs)};try{$("dVer").showModal()}catch(_){verRun()}}
+function mListUI(){const{Q,S}=mOrd(),box=$("mList");$("mN").textContent=Q.length;
+  if(!Q.length){box.innerHTML='<p class="mempty">ما مضاف أي هزة بعد.</p>'}else box.replaceChildren(...Q.map(q=>{const r=document.createElement("div");r.className="mrow"+(q===S&&Q.length>1?" top":"")+(q.i===MED?" ed":"");
+    const n=document.createElement("span");n.className="n";n.textContent=q.n;const m=document.createElement("span");m.className="mm";m.textContent=q.mag;
+    const d=document.createElement("div");d.className="md";d.textContent=[q.T?`${q.T.hm} ${q.T.ap}`:"",q.dt?q.dt.split("-").reverse().slice(0,2).join("/"):"",q.dep?`عمق ${q.dep} كم`:""].filter(Boolean).join(" · ");
+    const sm=document.createElement("small");sm.textContent=q.I.full;d.append(sm);if(q.v){const e=document.createElement("em");e.className=q.v==="ok"?"":"w";e.textContent=q.v==="ok"?"✓ "+(q.vsrc||"مؤكدة"):q.v==="user"?"✓ أكدها المستخدم":"⚠ ما لكيناها بالمواقع";sm.append(" ",e)}
+    const ed=document.createElement("button");ed.type="button";ed.textContent="✏️";ed.setAttribute("aria-label","تعديل الهزة "+q.n);ed.onclick=()=>mEdit(q.i);
+    const dl=document.createElement("button");dl.type="button";dl.textContent="🗑";dl.setAttribute("aria-label","حذف الهزة "+q.n);dl.onclick=()=>{if(confirm(`تمسح الهزة رقم ${q.n} (${q.mag})؟`)){MQ.splice(q.i,1);if(MED===q.i)mFormReset();else if(MED>q.i)MED--;mListUI();render()}};
+    r.append(n,m,d,ed,dl);return r}));
+  $("mAdd").textContent=MED>=0?"✓ حفظ التعديل":"➕ إضافة هزة";$("mFormH").textContent=MED>=0?"✏️ تعديل الهزة":"➕ إضافة هزة";$("mCancel").hidden=MED<0;$("mClr").hidden=!Q.length}
+const QF=["qMag","qDep","qTm","qLat","qLon"];
+function mFormReset(){MED=-1;QF.forEach(id=>{$(id).value="";$(id).classList.remove("bad")})}
+function mEdit(i){const q=MQ[i];if(!q)return;MED=i;$("qMag").value=q.mag;$("qDep").value=q.dep;$("qDt").value=q.dt;$("qTm").value=q.tm;$("qAp").value=q.ap;$("qLat").value=q.lat;$("qLon").value=q.lon;mListUI();$("mForm").scrollIntoView({block:"center",behavior:"smooth"})}
+function mAddClick(){const o={mag:clean($("qMag").value),dep:clean($("qDep").value),dt:$("qDt").value,tm:$("qTm").value,ap:$("qAp").value,lat:clean($("qLat").value),lon:clean($("qLon").value)};
+  const e=[],m=num(o.mag),la=num(o.lat),lo=num(o.lon),t=parseTime(o.tm),dp=num(o.dep);
+  if(isNaN(m)||m<1||m>9)e.push(["qMag","القوة"]);if(o.dep&&(isNaN(dp)||dp<0||dp>300))e.push(["qDep","العمق"]);if(!o.dt)e.push(["qDt","التاريخ"]);if(!t||t.bad)e.push(["qTm","الوقت"]);if(isNaN(la)||la<20||la>45)e.push(["qLat","خط العرض"]);if(isNaN(lo)||lo<30||lo>60)e.push(["qLon","خط الطول"]);
+  QF.concat("qDt").forEach(id=>$(id).classList.remove("bad"));if(e.length){e.forEach(([id])=>$(id).classList.add("bad"));say("تأكد من: "+e.map(v=>v[1]).join("، "));$(e[0][0]).focus();return}
+  if(MED<0&&MQ.length>=MMAX){say(`أقصى عدد ${MMAX} هزة بالتقرير الواحد.`);return}
+  const q=qNorm(o);if(MQ.some((z,i)=>i!==MED&&z.dt===q.dt&&z.tm===q.tm&&z.ap===q.ap&&z.lat===q.lat&&z.lon===q.lon)){say("هاي الهزة مضافة قبل.");return}
+  if(MED>=0){const old=MQ[MED];if(old&&old.dt===q.dt&&old.tm===q.tm&&old.ap===q.ap&&old.lat===q.lat&&old.lon===q.lon&&old.v){q.v=old.v;q.vsrc=old.vsrc}MQ[MED]=q}else MQ.push(q);
+  mFormReset();mListUI();render();say(MQ.length<2?"انضافت. أضف هزة ثانية.":`انضافت. صار عدد الهزات ${MQ.length}.`,null,3500)}
+function modeUI(){$("modeSeg").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===MODE)));
+  $("mCard").hidden=!isM();$("sOne1").hidden=$("sOne2").hidden=isM();if(isM()){if(!$("qDt").value){const t=bgdToday();$("qDt").value=$("dt").value||`${t[0]}-${p2z(t[1])}-${p2z(t[2])}`}mListUI()}
+  if(typeof boxEditEnd==="function")boxEditEnd()}
+function setMode(m){if(m===MODE)return;
+  if(m==="multi"&&!MQ.length){const T=timeStr(),la=num($("lat").value),lo=num($("lon").value),mg=num($("mag").value);
+    if(!isNaN(mg)&&!isNaN(la)&&!isNaN(lo)&&T.txt&&$("dt").value){const q=qNorm({mag:clean($("mag").value),dep:clean($("dep").value),dt:$("dt").value,tm:T.h12,ap:T.ap,lat:clean($("lat").value),lon:clean($("lon").value)});if(q)MQ.push(q)}}
+  MODE=m;rid=newId();MED=-1;mFormReset();modeUI();render()}
+$("modeSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
+$("mAdd").onclick=mAddClick;$("mCancel").onclick=()=>{mFormReset();mListUI()};
+$("mClr").onclick=()=>{if(confirm("تمسح كل الهزات من القائمة؟")){MQ=[];mFormReset();mListUI();render()}};
+$("mX").onclick=()=>$("mXFile").click();
+$("mXFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;say("جاري قراءة الملف…");
+  try{await loadXLSX();const wb=XLSX.read(await f.arrayBuffer(),{type:"array"});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true});const ev=xParse(rows);
+    if(!ev||!ev.length){say("ما لكيت أعمدة التاريخ وخط العرض وخط الطول بالملف.");return}
+    let add=0,skip=0;for(const r of ev){if(MQ.length>=MMAX){skip++;continue}const q=qNorm({mag:r.mag,dep:r.depth,dt:r.date,tm:r.time||"00:00:00",ap:"ص",lat:r.lat,lon:r.lon});
+      if(!q||!q.mag||MQ.some(z=>z.dt===q.dt&&z.tm===q.tm&&z.ap===q.ap&&z.lat===q.lat&&z.lon===q.lon))continue;MQ.push(q);add++}
+    mListUI();render();say(`انضافت ${add} ${add===1?"هزة":"هزات"} من الملف.`+(skip?` ${skip} ما انضافت لأن أقصى عدد ${MMAX}.`:""),null,7000)}catch(err){say("ما گدرت أقرا الملف. تأكد أنه ملف إكسل.")}};
+function multiFrame(g,L,t){const{R0,RF,ML}=L;g.drawImage(R0,0,0);const wipe=(x0,y,w,h,t0,d)=>{const p=EZ1((t-t0)/d);if(p<=0)return;const vw=w*p;g.drawImage(RF,x0+w-vw,y,vw,h,x0+w-vw,y,vw,h)};
+  const D=[...ML.dots].sort((a,b)=>a[3]-b[3]);D.forEach(([X,Y,r],i)=>{const t0=.3+i*.3,p=BK1((t-t0)/.45);if(p<=0)return;g.save();g.globalAlpha=Math.min(1,(t-t0)/.2);g.translate(X,Y);g.scale(p,p);g.beginPath();g.arc(0,0,r,0,7);g.clip();g.drawImage(RF,X-r,Y-r,2*r,2*r,-r,-r,2*r,2*r);g.restore()});
+  const tS=.3+D.length*.3+.2;let tp=tS;if(ML.S){const[X,Y]=ML.S,R=82,p=EZ1((t-tS)/.5);if(p>0){g.save();g.globalAlpha=p;g.beginPath();g.arc(X,Y,R,0,7);g.clip();g.drawImage(RF,X-R,Y-R,2*R,2*R,X-R,Y-R,2*R,2*R);g.restore();
+      const q=(t-tS)/.9;if(q<1){g.beginPath();g.arc(X,Y,10+q*100,0,7);g.strokeStyle=`rgba(255,60,70,${1-q})`;g.lineWidth=4;g.stroke()}}tp=tS+.4}
+  ML.pills.forEach(([bx,by,w,h,nm])=>{const di=D.findIndex(d=>d[3]===nm),t0=di>=0?.45+di*.3:tp,a=Math.min(1,Math.max(0,(t-t0)/.3));if(a<=0)return;g.save();g.globalAlpha=a;g.drawImage(RF,bx-3,by-3,w+6,h+6,bx-3,by-3,w+6,h+6);g.restore()});
+  FX.e=ML.S&&t>=tS+.4?ML.S:null;FX.z=null;
+  const t1=tS+.6;ML.rects.forEach(([x0,y,w,h],i)=>{const t0=i===0?t1:i<5?t1+.5+(i-1)*.22:i===5?t1+1.5:t1+2.1+(i-6)*.18;wipe(x0,y,w,h,t0,i<6?.55:.4)})}
+function mVidDur(){const n=MLAY?MLAY.n:0;return Math.max(9,.3+n*.3+.6+2.1+n*.18+3)}
 
 /* ---------- start ---------- */
 (async()=>{
