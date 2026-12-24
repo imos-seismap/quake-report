@@ -705,6 +705,7 @@ function makeNews(){if(isM())return mNews();const d=data();let p=parseDis(d.dis)
   let when="";if(d.date){const t=bgdToday();const today=t[0]===d.y&&t[1]===d.m&&t[2]===d.dd;when=`${d.ap?(d.ap==="م"?"مساء ":"صباح "):""}${today?"اليوم":"يوم"} ${d.wd} الموافق ${d.dd} ${MONTHS[d.m-1]} ${d.y}`}
   L.push(`سجلت المراصد الزلزالية في الهيئة العامة للأنواء الجوية والرصد الزلزالي، إحدى تشكيلات وزارة النقل، حدوث هزة أرضية بلغت قوتها (${M}) درجة${when?"، "+when:""}.`);
   if(W)L.push(W.body);else if(p){const border=d.loc.startsWith("الحدود العراقية")?` وعلى ${d.loc}`:"";L.push(p.near?`وأوضح قسم الرصد الزلزالي أن الهزة وقعت ضمن مركز قضاء ${p.dist} في محافظة ${p.prov}${border}.`:`وأوضح قسم الرصد الزلزالي أن الهزة وقعت على بُعد نحو (${p.km}) كم ${p.dir} محافظة ${p.prov}، بالقرب من قضاء ${p.dist}${border}.`)}
+  {const c=calmTxt(parseFloat(d.magN),false);if(c)L.push(c)}
   const f=$("feel").value,pl=$("place").value.trim();
   if(f==="تم الشعور بها")L.push(`وبين القسم أن الهزة شعر بها${pl?" "+pl:""}، وسنوافيكم بأي مستجدات أخرى حال ورودها.`);
   else if(f==="لم يتم الشعور بها")L.push("وبين القسم أنه لم يتم الشعور بالهزة، وسنوافيكم بأي مستجدات أخرى حال ورودها.");
@@ -1416,33 +1417,38 @@ function mInfo(q){const la=+q.lat,lo=+q.lon,ck=la+","+lo;if(MIC.has(ck))return M
   else{const c=GEO.cn.find(v=>v.c!=="IRQ"&&inAny(p,v.r)),km=kmToIraq(p),np=nProv(lo,la),cc=np?np.c:c?c.c:"";
     const cA=CAR[cc]||(a.loc||"خارج العراق"),adj=ADJ[cc]||"";
     o={km,prov:a.prov,cA,adj,np:np?`${CPFX[np.c]} ${np.n}`:"",hl:np?"np:"+np.c+":"+np.n:"x:"+ck};
-    if(km<=5&&cc){o.cat=1;o.full=`الحدود العراقية - ${adj}`;o.short="حدود "+cA}
+    if(km<=5&&cc){o.cat=1;o.full=`الحدود العراقية - ${adj}`;o.short=o.full}
     else{o.cat=2;o.full=np?`${cA} - ${o.np}`:cA;o.short=np?np.n:cA}}
   o.a=a;MIC.set(ck,o);return o}
 function mOrd(){const Q=MQ.map((q,i)=>{const T=qT(q),[y,m,d]=String(q.dt||"").split("-").map(Number);return{...q,i,I:mInfo(q),T,m:+q.mag||0,la:+q.lat,lo:+q.lon,abs:(y?Date.UTC(y,m-1,d)/1000:0)+(T?T.sec:0)}});
   Q.sort((a,b)=>a.I.cat-b.I.cat||a.abs-b.abs);let s=0;Q.forEach((q,k)=>{q.n=k+1;if(q.m>Q[s].m)s=k});return{Q,S:Q[s]||null}}
 const nNom=n=>n===2?"هزتان أرضيتان":n<=10?`${n} هزات أرضية`:`${n} هزة أرضية`;
 const nGen=n=>n===2?"هزتين أرضيتين":n<=10?"هزات أرضية":"هزة أرضية";
-function durTxt(s){const h=s/3600;if(h<1)return"خلال أقل من ساعة";if(h<23.5){const r=Math.round(h);return r===1?"خلال ساعة":r===2?"خلال ساعتين":r<=10?`خلال ${r} ساعات`:`خلال ${r} ساعة`}const d=Math.round(h/24);return d===1?"خلال يوم واحد":d===2?"خلال يومين":d<=10?`خلال ${d} أيام`:`خلال ${d} يوماً`}
+function durTxt(s){const h=s/3600;if(h<1)return"خلال أقل من ساعة";if(h<23.5){const r=Math.round(h);return r===1?"خلال ساعة":r===2?"خلال ساعتين":r<=10?`خلال ${r} ساعات`:`خلال ${r} ساعة`}const d=Math.ceil(h/24-.05);return d===1?"خلال يوم واحد":d===2?"خلال يومين":d<=10?`خلال ${d} أيام`:`خلال ${d} يوماً`}
 const andL=a=>a.join(" و");
 function mRegion(Q){const C=[0,1,2].map(k=>Q.filter(q=>q.I.cat===k)),out=[...C[1],...C[2]],u=a=>[...new Set(a)];
   const provs=u(C[0].map(q=>q.I.prov)),cs=u(out.map(q=>q.I.cA));const nq=out.reduce((b,q)=>!b||q.I.km<b.I.km?q:b,null),near=nq&&nq.I.km<=100;
   if(!out.length)return provs.length===1?{pic:"محافظة "+provs[0],news:"في محافظة "+provs[0]}:{pic:"محافظات "+andL(provs),news:"في محافظات "+andL(provs)};
+  if(!C[0].length&&C[1].length&&C[2].length)return{pic:"الحدود العراقية و"+andL(cs),news:mParts(Q).map(v=>v.t).join(" و")};
   if(!C[0].length){if(cs.length===1){const adj=out[0].I.adj;
       if(!C[2].length)return{pic:`على الحدود العراقية - ${adj} · قرب محافظة ${nq.I.prov}`,news:`على الحدود العراقية - ${adj} قرب محافظة ${nq.I.prov}`};
       return{pic:`داخل أراضي ${cs[0]}`+(near?` · قرب الحدود مع محافظة ${nq.I.prov}`:""),news:`داخل الأراضي ${adj}`+(near?" قرب الحدود العراقية":"")}}
-    return{pic:`دول الجوار (${andL(cs)})`+(near?" · قرب الحدود العراقية":""),news:`في دول الجوار (${andL(cs)})`+(near?" قرب الحدود العراقية":"")}}
-  if(!C[2].length)return{pic:"داخل العراق وعلى الحدود العراقية",news:"داخل الأراضي العراقية وعلى الحدود العراقية"};
-  return{pic:"داخل العراق ودول الجوار",news:"داخل الأراضي العراقية ودول الجوار"}}
+    return{pic:"داخل "+andL(cs)+(near?" · قرب الحدود العراقية":""),news:"داخل الأراضي "+[...new Set(out.map(q=>q.I.adj))].join(" و")+(near?" قرب الحدود العراقية":"")}}
+  return{pic:"داخل العراق و"+andL(u(out.map(q=>q.I.cA))),news:mParts(Q).map(v=>v.t).join(" و")}}
+function mParts(Q){const out=[],u=a=>[...new Set(a)];if(Q.some(q=>q.I.cat===0))out.push({t:"داخل الأراضي العراقية",n:Q.filter(q=>q.I.cat===0).length});
+  const b=Q.filter(q=>q.I.cat===1);for(const a of u(b.map(q=>q.I.adj)))out.push({t:"على الحدود العراقية - "+a,n:b.filter(q=>q.I.adj===a).length});
+  const o=Q.filter(q=>q.I.cat===2),as=u(o.map(q=>q.I.adj));if(as.length)out.push({t:"داخل الأراضي "+as.join(" و"),n:o.length,sub:as.length>1?as.map(a=>({t:"داخل الأراضي "+a,n:o.filter(q=>q.I.adj===a).length})):null});return out}
 function mWhere(q){const a=q.I.a;let best=null,bd=1e9;for(const v of DIST){const k=hav(v[1],v[2],q.la,q.lo);if(k<bd){bd=k;best=v}}const r5=k=>Math.max(5,Math.round(k/5)*5);
   const inC=bd<3;
   if(q.I.cat===0)return{card:inC?`ضمن مركز قضاء ${best[0]}`:`على بُعد ${r5(bd)} كم ${a.dir} مركز قضاء ${best[0]}`,news:`داخل الأراضي العراقية في محافظة ${q.I.prov}، ${inC?"ضمن مركز قضاء "+best[0]:`على بُعد نحو (${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]}`}`};
   if(q.I.cat===1)return{card:`على الحدود العراقية · قرب قضاء ${best[0]}`,news:`على الحدود العراقية - ${q.I.adj}، على بُعد نحو (${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]} في محافظة ${best[3]}`};
   const b=r5(q.I.km);return{card:`على بُعد نحو ${b} كم من الحدود العراقية`,news:`خارج الأراضي العراقية داخل أراضي ${q.I.cA}${q.I.np?` (${q.I.np})`:""}. وتبعد نحو (${b}) كم عن الحدود العراقية، و(${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]} في محافظة ${best[3]}`}}
+function mDateAr(Q){const ds=[...new Set(Q.map(q=>q.dt).filter(Boolean))].sort();if(!ds.length)return"";const A=ds[0].split("-").map(Number),B=ds[ds.length-1].split("-").map(Number);
+  if(ds.length===1)return`${A[2]} ${MONTHS[A[1]-1]} ${A[0]}`;return A[1]===B[1]&&A[0]===B[0]?`${A[2]} و${B[2]} ${MONTHS[B[1]-1]} ${B[0]}`:`${A[2]} ${MONTHS[A[1]-1]} - ${B[2]} ${MONTHS[B[1]-1]} ${B[0]}`}
 function mDateTxt(Q){const ds=[...new Set(Q.map(q=>q.dt).filter(Boolean))].sort();if(!ds.length)return"";const f=d=>d.split("-").reverse().join("/");
   if(ds.length===1){const[y,m,d]=ds[0].split("-").map(Number);return`${DAYS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]} ${f(ds[0])}`}
-  const a=ds[0].split("-"),b=ds[ds.length-1].split("-");return`${a[2]}/${a[1]} - ${f(ds[ds.length-1])}`}
-const mCol=m=>m>=5?"#b3000c":m>=4?"#e3121b":m>=3?"#ff7a2f":"#f2c21b";
+  const a=ds[0].split("-"),b=ds[ds.length-1].split("-");return a[0]===b[0]&&a[1]===b[1]?`من ${+a[2]} لغاية ${f(ds[ds.length-1])}`:`من ${a[2]}/${a[1]} لغاية ${f(ds[ds.length-1])}`}
+const MOPT={col:"R",title:"N",top:"tag"};const mCol=m=>{const c=MOPT.col;if(c==="R")return"#e3121b";if(c==="B")return"#8b2cf5";if(c==="C")return"#00b4ff";return m>=4?"#e3121b":m>=3?"#a347ff":"#2f7bff"};
 function drawMulti(){const{Q,S}=mOrd(),n=Q.length;LAYER.box=null;LAYER.boxAt=null;if(SC===1){FX.e=null;FX.z=null}
   x.drawImage(IM.base,560,184,3,62,572,184,416,62);x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=6;x.shadowOffsetY=2;txt("تقرير هزات أرضية",776,214,54,900,"#fff","center",400,"rtl","Cairo");x.restore();
   let a0,a1,b0,b1;if(n){a0=Math.min(...Q.map(q=>q.lo))-.7;a1=Math.max(...Q.map(q=>q.lo))+.7;b0=Math.min(...Q.map(q=>q.la))-.6;b1=Math.max(...Q.map(q=>q.la))+.6}else{a0=38.6;a1=48.8;b0=28.2;b1=37.6}
@@ -1453,25 +1459,39 @@ function drawMulti(){const{Q,S}=mOrd(),n=Q.length;LAYER.box=null;LAYER.boxAt=nul
   const hl0=window._HL;window._HL=same&&S.I.cat===0?S.I.prov:null;try{drawWideMap(WI,TP,{Q:Q.map(q=>({lo:q.lo,la:q.la,m:q.m}))},1)}finally{window._HL=hl0}
   regionOverlay(same&&S.I.cat!==0?{lon:S.lo,lat:S.la}:{lon:0,lat:0},TP);
   const P=Q.map(q=>{const e=TP(q.lo,q.la);return[Math.max(MAP.x0+16,Math.min(MAP.x1-16,e[0])),Math.max(MAP.y0+16,Math.min(MAP.y1-16,e[1]))]}),si=S?Q.indexOf(S):-1;
-  const ML={dots:[],pills:[],rects:[],S:si>=0?P[si]:null,n};const rad=i=>i===si?15:Math.max(7,Math.min(18,9+(Q[i].m-3)*3.5));
-  if(si>=0&&!LAYER.nomark){MKS=.62;marker(P[si]);MKS=1}
-  Q.forEach((q,i)=>{if(i===si)return;const[X,Y]=P[i],r=rad(i);ML.dots.push([X,Y,r+5,q.n]);if(LAYER.nomark)return;x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=8;x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=mCol(q.m);x.fill();x.lineWidth=2.6;x.strokeStyle="#fff";x.stroke();x.restore()});
+  const ML={dots:[],pills:[],rects:[],S:si>=0?P[si]:null,n};const rad=i=>i===si?(MOPT.top==="pulse"?18:MOPT.top==="tag"?22:MOPT.top==="pin"?20:32):Math.max(16,Math.min(25,16+(Q[i].m-2.5)*3));
+  if(si>=0&&!LAYER.nomark){const[X,Y]=P[si],T=MOPT.top;
+    if(T==="pulse"){MKS=.62;marker(P[si]);MKS=1}else{x.save();for(const p of[0,.33,.66]){x.beginPath();x.arc(X,Y,30+p*46,0,7);x.strokeStyle=`rgba(255,45,55,${(1-p)*.8})`;x.lineWidth=3*(1-p)+1;x.stroke()}
+    if(T==="star"){x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=10;x.beginPath();for(let k=0;k<10;k++){const r=k%2?13:30,a=-Math.PI/2+k*Math.PI/5;x.lineTo(X+r*Math.cos(a),Y+r*Math.sin(a))}x.closePath();x.fillStyle="#e3121b";x.fill();x.shadowBlur=0;x.lineWidth=3.5;x.strokeStyle="#fff";x.lineJoin="round";x.stroke()}
+    else if(T==="mag"){x.shadowColor="rgba(255,20,30,.9)";x.shadowBlur=16;x.beginPath();x.arc(X,Y,30,0,7);x.fillStyle="#e3121b";x.fill();x.shadowBlur=0;x.lineWidth=4;x.strokeStyle="#fff";x.stroke();txt(S.m.toFixed(1),X,Y+2,24,900,"#fff","center",52,"ltr","Cairo",10)}
+    else if(T==="pin"){x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=10;x.shadowOffsetY=3;x.beginPath();x.moveTo(X,Y);x.bezierCurveTo(X-6,Y-14,X-26,Y-28,X-26,Y-46);x.arc(X,Y-46,26,Math.PI,0);x.bezierCurveTo(X+26,Y-28,X+6,Y-14,X,Y);x.closePath();x.fillStyle="#e3121b";x.fill();x.shadowBlur=0;x.shadowOffsetY=0;x.lineWidth=3.5;x.strokeStyle="#fff";x.stroke();
+      x.beginPath();x.arc(X,Y-46,15,0,7);x.fillStyle="#fff";x.fill();txt(S.m.toFixed(1),X,Y-44,15,900,"#e3121b","center",28,"ltr","Cairo",8)}
+    else if(T==="tag"){x.shadowColor="rgba(255,20,30,.9)";x.shadowBlur=14;x.beginPath();x.arc(X,Y,20,0,7);x.fillStyle="#e3121b";x.fill();x.shadowBlur=0;x.lineWidth=4;x.strokeStyle="#fff";x.stroke();
+      const tw=150,th=40,tx=Math.max(MAP.x0+8,Math.min(MAP.x1-tw-8,X-tw/2)),ty=Y-30-th-14<MAP.y0+6?Y+34:Y-30-th-14;x.strokeStyle="#fff";x.lineWidth=2.5;x.beginPath();x.moveTo(X,Y+(ty>Y?20:-20));x.lineTo(X,ty>Y?ty:ty+th);x.stroke();
+      ML.tag=[tx-6,ty-6,tw+12,th+12];x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=10;rr(tx,ty,tw,th,10);x.fillStyle="#e3121b";x.fill();x.shadowBlur=0;x.lineWidth=2.5;x.strokeStyle="#fff";x.stroke();txt(`أقوى هزة ${S.m.toFixed(1)}`,tx+tw/2,ty+th/2+1,20,900,"#fff","center",tw-12,"rtl","Cairo",10)}
+    else if(T==="gold"){x.shadowColor="rgba(255,200,0,.9)";x.shadowBlur=18;x.beginPath();x.arc(X,Y,24,0,7);x.fillStyle="#ffd400";x.fill();x.shadowBlur=0;x.lineWidth=4;x.strokeStyle="#fff";x.stroke();x.beginPath();x.arc(X,Y,11,0,7);x.fillStyle="#e3121b";x.fill()}
+    else{x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=8;x.beginPath();x.arc(X,Y,22,0,7);x.fillStyle="#e3121b";x.fill();x.shadowBlur=0;x.lineWidth=4;x.strokeStyle="#fff";x.stroke();x.strokeStyle="#ffd400";x.lineWidth=3.5;x.lineCap="round";const S=36,c=13;for(const[sx,sy]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const cx=X+sx*S,cy=Y+sy*S;x.beginPath();x.moveTo(cx-sx*c,cy);x.lineTo(cx,cy);x.lineTo(cx,cy-sy*c);x.stroke()}}
+    x.restore()}}
+  Q.forEach((q,i)=>{if(i===si)return;const[X,Y]=P[i],r=rad(i);ML.dots.push([X,Y,r+5,q.n]);if(LAYER.nomark)return;x.save();x.shadowColor="rgba(0,0,0,.6)";x.shadowBlur=8;x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=mCol(q.m);x.fill();x.lineWidth=3;x.strokeStyle="#fff";x.stroke();x.restore()});
   const PB=P.map(([X,Y],i)=>{const r=rad(i);return[X-r,Y-r,X+r,Y+r]});
-  Q.forEach((q,i)=>{const[X,Y]=P[i],w=q.n>9?30:24,h=22,r=rad(i);const C=[[r-3,-r-h+5],[-r-w+3,-r-h+5],[r-3,r-5],[-r-w+3,r-5],[r+6,-h/2],[-r-w-6,-h/2],[-w/2,-r-h-4],[-w/2,r+4],[r+14,-r-h-6],[-r-w-14,-r-h-6],[r+14,r+6],[-r-w-14,r+6]];
+  Q.forEach((q,i)=>{const[X,Y]=P[i],w=q.n>9?34:28,h=26,r=rad(i);const C=[[r-3,-r-h+5],[-r-w+3,-r-h+5],[r-3,r-5],[-r-w+3,r-5],[r+6,-h/2],[-r-w-6,-h/2],[-w/2,-r-h-4],[-w/2,r+4],[r+14,-r-h-6],[-r-w-14,-r-h-6],[r+14,r+6],[-r-w-14,r+6]];
     let pick=C[0];for(const c of C){const b=[X+c[0],Y+c[1],X+c[0]+w,Y+c[1]+h];if(b[0]<MAP.x0+4||b[2]>MAP.x1-4||b[1]<MAP.y0+4||b[3]>MAP.y1-4)continue;if(PB.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))continue;pick=c;break}
     const bx=X+pick[0],by=Y+pick[1];PB.push([bx,by,bx+w,by+h]);ML.pills.push([bx,by,w,h,q.n]);if(LAYER.nomark)return;
-    x.save();rr(bx,by,w,h,11);x.fillStyle=i===si?"#e3121b":"#0a1a3a";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke();x.restore();txt(String(q.n),bx+w/2,by+h/2+1,16,900,"#fff","center",w,"ltr","Cairo",8)});
+    if(i===si){x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=6;rr(bx-2,by-2,w+4,h+4,15);x.fillStyle="#ffd400";x.fill();x.shadowBlur=0;x.lineWidth=2.4;x.strokeStyle="#fff";x.stroke();x.restore();txt(String(q.n),bx+w/2,by+h/2+1,19,900,"#111","center",w,"ltr","Cairo",8);return}
+    x.save();x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=6;rr(bx,by,w,h,13);x.fillStyle="#0a1a3a";x.fill();x.shadowBlur=0;x.lineWidth=2.2;x.strokeStyle="#fff";x.stroke();x.restore();txt(String(q.n),bx+w/2,by+h/2+1,19,900,"#fff","center",w,"ltr","Cairo",8)});
   if(si>=0&&SC===1&&!LAYER.nomark)FX.e=P[si];
   // right panel
   const PX=846,PY=256,PW=676,PH=620;x.save();rr(PX,PY,PW,PH,18);x.fillStyle=lg(0,PY,0,PY+PH,[[0,"#0f2450"],[1,"#081633"]]);x.fill();x.lineWidth=2;x.strokeStyle="#4c74aa";x.stroke();x.restore();
   MLAY=ML;if(LAYER.noval)return;
   const box=(X,Y,w,h,hi)=>{rr(X,Y,w,h,14);x.fillStyle=hi?"rgba(227,18,27,.22)":"rgba(255,255,255,.07)";x.fill();x.lineWidth=hi?2.5:1.2;x.strokeStyle=hi?"#ff5a61":"#34508a";x.stroke()};
-  const badge=(nm,cx,cy,hi,r)=>{x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=hi?"#e3121b":"#0a1a3a";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke();txt(String(nm),cx,cy+1,r+2,900,"#fff","center",r*2,"ltr","Cairo",8)};
+  const badge=(nm,cx,cy,hi,r)=>{x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle=hi?"#ffd400":"#0a1a3a";x.fill();x.lineWidth=2;x.strokeStyle="#fff";x.stroke();txt(String(nm),cx,cy+1,r+2,900,hi?"#111":"#fff","center",r*2,"ltr","Cairo",8)};
   if(n<2){txt("تقرير هزات أرضية",PX+PW/2,PY+PH/2-30,34,900,"#fff","center",PW-60,"rtl","Cairo");txt(n?"أضف هزة ثانية حتى يكتمل التقرير":"أضف الهزات من الحقول تحت",PX+PW/2,PY+PH/2+22,22,700,"#a9b7d0","center",PW-60,"rtl","Cairo");return}
   const byT=[...Q].sort((a,b)=>a.abs-b.abs),F=byT[0],L=byT[n-1],RG=mRegion(Q);
   rr(PX+14,PY+14,PW-28,92,14);x.fillStyle=lg(0,PY+14,0,PY+106,[[0,"#c00d17"],[1,"#7c0a12"]]);x.fill();ML.rects.push([PX+14,PY+14,PW-28,92]);
-  txt(`${nNom(n)} ${durTxt(L.abs-F.abs)}`,PX+PW-34,PY+44,30,900,"#fff","right",PW-60,"rtl","Cairo");
-  txt([RG.pic,mDateTxt(Q)].filter(Boolean).join(" · "),PX+PW-34,PY+84,20,700,"#ffd9db","right",PW-60,"rtl","Cairo");
+  const DU=durTxt(L.abs-F.abs),DT=mDateTxt(Q),DA=mDateAr(Q),TT=MOPT.title==="N"?["سجلت مراصدنا الزلزالية نشاطاً زلزالياً",[`${nNom(n)} ${DU}`,RG.pic,DT]]:MOPT.title==="E"?["هزات أرضية متعددة",[nNom(n),RG.pic,DT]]:MOPT.title==="F"?[`سجلت مراصدنا الزلزالية ${nNom(n)}`,[RG.pic,DT]]:MOPT.title==="G"?[`تقرير الهزات · ${DA}`,[nNom(n),RG.pic]]:MOPT.title==="H"?["__H",[]]:MOPT.title==="B"?[`هزات أرضية ${RG.pic}`,[nNom(n),DU,DT]]:MOPT.title==="C"?[`تسجيل ${nNom(n)}`,[RG.pic,DU,DT]]:MOPT.title==="D"?[`نشاط زلزالي ${DU}`,[nNom(n),RG.pic,DT]]:[`${nNom(n)} ${DU}`,[RG.pic,DT]];
+  if(TT[0]==="__H"){x.beginPath();x.arc(PX+74,PY+60,38,0,7);x.fillStyle="#fff";x.fill();txt(String(n),PX+74,PY+62,40,900,"#c00d17","center",60,"ltr","Cairo");txt(nGen(n).replace("هزتين أرضيتين","هزتان أرضيتان"),PX+PW-34,PY+42,30,900,"#fff","right",PW-160,"rtl","Cairo");txt([RG.pic,DT].join(" · "),PX+PW-34,PY+84,20,700,"#ffd9db","right",PW-160,"rtl","Cairo")}else
+  txt(TT[0],PX+PW-34,PY+44,30,900,"#fff","right",PW-60,"rtl","Cairo");if(TT[0]!=="__H")
+  txt(TT[1].filter(Boolean).join(" · "),PX+PW-34,PY+84,20,700,"#ffd9db","right",PW-60,"rtl","Cairo");
   const KY=PY+120,kw=(PW-28-30)/4,kh=104,ms=Q.map(q=>q.m),f1=v=>v.toFixed(1);
   [["عدد الهزات",String(n),"#fff"],["أقوى هزة",f1(S.m),"#ff8a90"],["أضعف هزة",f1(Math.min(...ms)),"#ffd27a"],["الفترة","","#fff"]].forEach(([l,v,c],i)=>{const X=PX+PW-14-kw-i*(kw+10);box(X,KY,kw,kh);ML.rects.push([X,KY,kw,kh]);txt(l,X+kw/2,KY+26,17,700,"#a9b7d0","center",kw-10,"rtl","Cairo");
     if(i<3)txt(v,X+kw/2,KY+68,38,900,c,"center",kw-12,"ltr","Cairo");else{const tt=q=>q.T?`${q.T.hm} ${q.T.ap}`:"";txt(tt(F),X+kw/2,KY+56,19,900,"#fff","center",kw-10,"rtl","Cairo");txt("إلى "+tt(L),X+kw/2,KY+84,17,700,"#c9d2e3","center",kw-10,"rtl","Cairo")}});
@@ -1491,16 +1511,20 @@ function mData(){const{S}=mOrd();const d={multi:true,ok:MQ.length>=2,note:noteTe
   if(y){d.y=y;d.m=m;d.dd=dd;d.wd=DAYS[new Date(Date.UTC(y,m-1,dd)).getUTCDay()];d.date=`${d.wd} ${y}/${p2z(m)}/${p2z(dd)}`;d.stamp=`${y}-${p2z(m)}-${p2z(dd)}-multi`}
   d.time=S.T?S.T.h12+" "+S.T.ap:"";d.ap=S.T?S.T.ap:"";return d}
 function mRender(){const d=mData();last=d;$("warn").textContent="";LAYER.boxAt=null;x.setTransform(SC,0,0,SC,0,0);x.drawImage(IM.base,0,0,W,H);header();drawMulti();save();if(typeof boxSync==="function")boxSync()}
+function calmTxt(m,multi){if(!(m>0))return"";const h=multi?"هذه الهزات":"هذه الهزة";
+  if(m<3)return`وأكد القسم أن ${h} ضعيفة ولا ${multi?"تشكل":"تشكل"} أي خطورة، وتُعد من النشاط الزلزالي الاعتيادي الذي تشهده المنطقة، فلا داعي للقلق.`;
+  if(m<4.5)return`وأشار القسم إلى أن ${h} تُصنف ضمن الهزات الخفيفة إلى المتوسطة، وهي من النشاط الزلزالي المعتاد في المنطقة.`;return""}
 function mNews(){const{Q,S}=mOrd(),n=Q.length;if(n<2)return"";
   const RG=mRegion(Q),noun=nGen(n),byT=[...Q].sort((a,b)=>a.abs-b.abs),F=byT[0],Lq=byT[n-1],t=bgdToday();
   const dW=q=>{const[y,m,d]=q.dt.split("-").map(Number);const today=t[0]===y&&t[1]===m&&t[2]===d;return`${today?"اليوم":"يوم"} ${DAYS[new Date(Date.UTC(y,m-1,d)).getUTCDay()]} الموافق ${d} ${MONTHS[m-1]} ${y}`};
   const tw=q=>{if(!q.T)return"";const h=+q.T.hm.slice(0,2);return`${q.T.hm} ${q.T.ap==="ص"?"صباحاً":(h===12||h<3)?"ظهراً":"مساءً"}`};
   const same=F.dt===Lq.dt,when=same?`${dW(F)}، خلال الفترة من الساعة ${tw(F)} ولغاية الساعة ${tw(Lq)}`:`خلال الفترة من الساعة ${tw(F)} ${dW(F)} ولغاية الساعة ${tw(Lq)} ${dW(Lq)}`;
-  const ms=Q.map(q=>q.m),mn=Math.min(...ms),mx=Math.max(...ms),f1=v=>v.toFixed(1),c=[0,1,2].map(k=>Q.filter(q=>q.I.cat===k).length),parts=[];
-  if(c[0])parts.push(`(${c[0]}) داخل الأراضي العراقية`);if(c[1])parts.push(`(${c[1]}) على الحدود العراقية`);if(c[2])parts.push(`(${c[2]}) في دول الجوار`);
+  const ms=Q.map(q=>q.m),mn=Math.min(...ms),mx=Math.max(...ms),f1=v=>v.toFixed(1),parts=[];
+  for(const v of mParts(Q))for(const w of (v.sub||[v]))parts.push(`(${w.n}) ${w.t}`);
   const L=[];L.push(`الأنواء الجوية: تسجيل (${n}) ${noun} ${RG.news}`);
   L.push(`سجلت المراصد الزلزالية في الهيئة العامة للأنواء الجوية والرصد الزلزالي، إحدى تشكيلات وزارة النقل، حدوث (${n}) ${noun} ${when}، ${mn===mx?`وبلغت قوة كل منها (${f1(mx)}) درجة`:`وتراوحت قوتها بين (${f1(mn)}) و(${f1(mx)}) درجة`}${parts.length>1?"، منها "+parts.join("، و"):""}.`);
   L.push(`وأوضح قسم الرصد الزلزالي أن أقوى هذه الهزات بلغت قوتها (${f1(S.m)}) درجة، وسُجلت عند الساعة ${tw(S)}${same?"":" "+dW(S)} ${mWhere(S).news}.`);
+  {const c=calmTxt(S.m,true);if(c)L.push(c)}
   L.push("وتجدون تفاصيل باقي الهزات في التقرير المرفق.");
   const f=$("feel").value,pl=$("place").value.trim();
   if(f==="تم الشعور بها")L.push(`وبيّن القسم أن الهزات شعر بها${pl?" "+pl:""}، وسنوافيكم بأي مستجدات أخرى حال ورودها.`);
@@ -1567,7 +1591,7 @@ $("mXFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f
 function multiFrame(g,L,t){const{R0,RF,ML}=L;g.drawImage(R0,0,0);const wipe=(x0,y,w,h,t0,d)=>{const p=EZ1((t-t0)/d);if(p<=0)return;const vw=w*p;g.drawImage(RF,x0+w-vw,y,vw,h,x0+w-vw,y,vw,h)};
   const D=[...ML.dots].sort((a,b)=>a[3]-b[3]);D.forEach(([X,Y,r],i)=>{const t0=.3+i*.3,p=BK1((t-t0)/.45);if(p<=0)return;g.save();g.globalAlpha=Math.min(1,(t-t0)/.2);g.translate(X,Y);g.scale(p,p);g.beginPath();g.arc(0,0,r,0,7);g.clip();g.drawImage(RF,X-r,Y-r,2*r,2*r,-r,-r,2*r,2*r);g.restore()});
   const tS=.3+D.length*.3+.2;let tp=tS;if(ML.S){const[X,Y]=ML.S,R=82,p=EZ1((t-tS)/.5);if(p>0){g.save();g.globalAlpha=p;g.beginPath();g.arc(X,Y,R,0,7);g.clip();g.drawImage(RF,X-R,Y-R,2*R,2*R,X-R,Y-R,2*R,2*R);g.restore();
-      const q=(t-tS)/.9;if(q<1){g.beginPath();g.arc(X,Y,10+q*100,0,7);g.strokeStyle=`rgba(255,60,70,${1-q})`;g.lineWidth=4;g.stroke()}}tp=tS+.4}
+      if(ML.tag){const[a,b,c,d]=ML.tag;g.save();g.globalAlpha=p;g.drawImage(RF,a,b,c,d,a,b,c,d);g.restore()}const q=(t-tS)/.9;if(q<1){g.beginPath();g.arc(X,Y,10+q*100,0,7);g.strokeStyle=`rgba(255,60,70,${1-q})`;g.lineWidth=4;g.stroke()}}tp=tS+.4}
   ML.pills.forEach(([bx,by,w,h,nm])=>{const di=D.findIndex(d=>d[3]===nm),t0=di>=0?.45+di*.3:tp,a=Math.min(1,Math.max(0,(t-t0)/.3));if(a<=0)return;g.save();g.globalAlpha=a;g.drawImage(RF,bx-3,by-3,w+6,h+6,bx-3,by-3,w+6,h+6);g.restore()});
   FX.e=ML.S&&t>=tS+.4?ML.S:null;FX.z=null;
   const t1=tS+.6;ML.rects.forEach(([x0,y,w,h],i)=>{const t0=i===0?t1:i<5?t1+.5+(i-1)*.22:i===5?t1+1.5:t1+2.1+(i-6)*.18;wipe(x0,y,w,h,t0,i<6?.55:.4)})}
