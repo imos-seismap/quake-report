@@ -330,7 +330,7 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 </section>
 </div>
 <div id="vAdmin" hidden class="adm" style="display:grid;gap:12px">
-<button type="button" id="aRef">تحديث</button>
+<div style="display:flex;gap:8px;align-items:center"><button type="button" id="aRef" style="flex:1">🔄 تحديث</button><span class="hint" id="aUpd" style="margin:0;white-space:nowrap"></span></div>
 <div class="kpis"><div><b id="kU">0</b><span>مستخدم</span></div><div><b id="kR">0</b><span>تقرير هذا الشهر</span></div><div><b id="kN">0</b><span>جديد</span></div></div>
 <section class="card" id="aCit"><h3>📱 تطبيق المواطنين «هزة أرضية»</h3>
 <div class="cseg" id="cPer"><button type="button" data-p="all" class="on">الكل</button><button type="button" data-p="m">هذا الشهر</button><button type="button" data-p="w">هذا الأسبوع</button></div>
@@ -1132,10 +1132,14 @@ function showUser(name){const k=nkey(name);const R=ADM.reports.filter(r=>nkey(r.
   const dh=Object.assign(document.createElement("p"),{className:"hint",textContent:`الأجهزة (${devs.length}):`});const rh=Object.assign(document.createElement("p"),{className:"hint",textContent:`التقارير (${R.length}):`});
   $("aUserReps").replaceChildren(dh,...devs.map(u=>itm(/آيفون|أندرويد/.test(u.device||"")?"📱":"💻",u.device||"جهاز آخر",`آخر نشاط ${when(u.last)} · أول دخول ${when(u.first)}`,false)),rh,...(R.length?R.map(r=>itm(r.mag||"—",[r.date?r.date.split("-").reverse().join("/"):"",r.time?`${r.time} ${r.ap||""}`:""].filter(Boolean).join(" · ")||"بدون تاريخ",`${r.loc||""} · انحفظ ${when(r.created)}`,false)):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو تقارير."})]));
   $("aUserBox").scrollIntoView({behavior:"smooth",block:"start"})}
-async function openAdmin(){const pin=LS.get("imos-pin","");if(!pin){$("pinIn").value="";$("pinErr").textContent="";$("dPin").showModal();return}
-  if(ADM){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0);requestAnimationFrame(()=>setTimeout(renderAdmin,0))}else say("جاري التحميل…");const d=await admFetch(pin);if(!d.ok){if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
-  ADM=d;$("aUserBox").hidden=true;view("A");renderAdmin();say("");LS.set("imos-seen",Date.now());setBadges(0);window.scrollTo(0,0)}
-$("tA").onclick=openAdmin;$("aRef").onclick=openAdmin;
+let ABUSY=0,ALAST=0;const aBusy=on=>{ABUSY=on;const b=$("aRef");b.disabled=!!on;b.textContent=on?"⏳ جاري التحديث…":"🔄 تحديث"};
+const aStamp=()=>{ALAST=Date.now();const d=new Date();$("aUpd").textContent="آخر تحديث "+d.toLocaleTimeString("ar-IQ",{hour:"numeric",minute:"2-digit"})};
+async function openAdmin(silent){const pin=LS.get("imos-pin","");if(!pin){$("pinIn").value="";$("pinErr").textContent="";$("dPin").showModal();return}
+  if(ABUSY)return;aBusy(1);
+  if(!silent){if(ADM){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0);requestAnimationFrame(()=>setTimeout(renderAdmin,0))}else say("جاري التحميل…")}
+  const cp=loadCit();const d=await admFetch(pin);if(!d.ok){aBusy(0);if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else if(!silent)say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
+  ADM=d;if(!silent){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0)}renderAdmin();say("");LS.set("imos-seen",Date.now());setBadges(0);await cp;aBusy(0);aStamp()}
+$("tA").onclick=()=>openAdmin();$("aRef").onclick=()=>openAdmin(true);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("vAdmin").hidden&&Date.now()-ALAST>20e3)openAdmin(true)});
 $("aLock").onclick=()=>{LS.set("imos-pin","");setBadges(0);view("R");say("انقفلت صفحة المتابعة بهذا الجهاز.")};
 $("pinNo").onclick=()=>$("dPin").close();
 $("pinOk").onclick=async()=>{const pin=$("pinIn").value.trim();if(!pin)return;$("pinErr").textContent="جاري التحقق…";const d=await admFetch(pin);
@@ -1704,8 +1708,8 @@ $("rvPub").onclick=()=>{if(!RV||!RV.l)return;if(!RV.blob){say("انتظر لحد
 function pubInfo(){const t=$("pubTest").checked;$("pubInfo").textContent=t?"راح ينعرض التقرير بتطبيق المواطنين ويّا علامة «تجريبي»، ويوصل إشعار تجريبي للمشتركين.":"⚠ راح ينعرض التقرير والخبر للمواطنين، ويوصل إشعار لكل المشتركين.";$("pubGo").textContent=t?"نشر تجريبي":"نشر";$("pubGo").className=t?"":"danger";if(t)$("pubGo").style.cssText="background:#ffb300;color:#2a1a00;border-color:#c98700";else $("pubGo").style.cssText=""}
 $("pubTest").onchange=()=>{LS.set("imos-pubtest",$("pubTest").checked);pubInfo()};
 $("pubNo").onclick=()=>$("dPub").close();
-async function jpeg64(blob){const bm=await createImageBitmap(blob);const w=Math.min(1600,bm.width),h=Math.round(bm.height*w/bm.width);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bm,0,0,w,h);
-  const jb=await new Promise(r=>c.toBlob(r,"image/jpeg",.86));return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(jb)})}
+async function jpeg64(blob){const bm=await createImageBitmap(blob);const w=Math.min(1280,bm.width),h=Math.round(bm.height*w/bm.width);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bm,0,0,w,h);
+  const jb=await new Promise(r=>c.toBlob(r,"image/jpeg",.82));return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(jb)})}
 $("pubGo").onclick=async()=>{const l=RV&&RV.l;if(!l)return;const nb=$("pubBody").value.trim();if($("pubPush").checked&&!nb){$("pubRes").textContent="اكتب نص الإشعار";return}
   $("pubGo").disabled=true;$("pubRes").textContent="جاري النشر…";
   try{const img=await jpeg64(RV.blob);let n=0;try{n=l.multi?JSON.parse(l.multi).length:0}catch(_){}
@@ -1714,7 +1718,7 @@ $("pubGo").onclick=async()=>{const l=RV&&RV.l;if(!l)return;const nb=$("pubBody")
     else{$("pubRes").textContent=citErr(j.error);$("pubGo").disabled=false}}
   catch(e){$("pubRes").textContent="ما گدرت أنشر، تأكد من النت وجرب مرة ثانية.";$("pubGo").disabled=false}};
 /* إحصائيات تطبيق المواطنين بصفحة المتابعة */
-async function loadCit(){if(!CFG.sheetUrl)return;$("cPubs").innerHTML='<div class="empty">جاري التحميل…</div>';try{const d=await citGet("op=cstats");if(!d.ok){$("cPubs").innerHTML=`<div class="empty">${cEsc(citErr(d.error))}</div>`;return}CIT.d=d;renderCit()}catch(e){$("cPubs").innerHTML='<div class="empty">ماكو نت، جرب بعدين.</div>'}}
+async function loadCit(){if(!CFG.sheetUrl)return;if(!CIT.d)$("cPubs").innerHTML='<div class="empty">جاري التحميل…</div>';try{const d=await citGet("op=cstats");if(!d.ok){$("cPubs").innerHTML=`<div class="empty">${cEsc(citErr(d.error))}</div>`;return}CIT.d=d;renderCit()}catch(e){$("cPubs").innerHTML='<div class="empty">ماكو نت، جرب بعدين.</div>'}}
 function perStart(){const n=new Date(Date.now()+3*3600e3);if(CIT.per==="m")return n.toISOString().slice(0,7)+"-01";if(CIT.per==="w")return new Date(n.getTime()-6*864e5).toISOString().slice(0,10);return""}
 function renderCit(){const d=CIT.d;if(!d)return;const s=perStart(),ok=x=>x&&(!s||x>=s);
   $("cDev").textContent=d.devices.filter(v=>ok(v[0])).length.toLocaleString("en");$("cIns").textContent=d.devices.filter(v=>ok(v[1])).length.toLocaleString("en");
@@ -1724,7 +1728,7 @@ function renderCit(){const d=CIT.d;if(!d)return;const s=perStart(),ok=x=>x&&(!s|
 $("cPer").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;CIT.per=b.dataset.p;[...$("cPer").children].forEach(x=>x.classList.toggle("on",x===b));renderCit()};
 let clrArm=0;$("cClear").onclick=async()=>{if(Date.now()-clrArm>5000){clrArm=Date.now();$("cClear").textContent="متأكد؟ اضغط مرة ثانية للحذف";setTimeout(()=>{if(Date.now()-clrArm>=5000)$("cClear").textContent="🧹 حذف كل التقارير التجريبية"},5200);return}
   clrArm=0;$("cClear").disabled=true;$("cRes").textContent="جاري الحذف…";try{const j=await citPost({op:"pubclear"});$("cRes").textContent=j.ok?`✓ انحذف ${j.deleted} تقرير تجريبي ويّا إجاباته`:citErr(j.error);if(j.ok)loadCit()}catch(e){$("cRes").textContent="ماكو نت"}$("cClear").disabled=false;$("cClear").textContent="🧹 حذف كل التقارير التجريبية"};
-const _renderAdmin=renderAdmin;renderAdmin=function(){_renderAdmin();if(!CIT.d)loadCit();else renderCit()};
+const _renderAdmin=renderAdmin;renderAdmin=function(){_renderAdmin();if(CIT.d)renderCit()};
 /* تفاصيل تقرير منشور: الأرقام، خارطة الشعور، الإجابات */
 async function openCit(p){CIT.pub=p;CIT.rows=[];CIT.full=false;CIT.mode="int";$("cvT").textContent=(p.test?"🧪 ":"")+"تفاصيل التقرير";
   $("cvTop").textContent=`🔴 هزة ${p.mag||""} · ${p.loc||""} · ${(p.date||"").split("-").reverse().join("/")} ${p.time||""} ${p.ap||""}`;
