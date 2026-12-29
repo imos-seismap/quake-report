@@ -334,8 +334,8 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 <div class="kpis"><div><b id="kU">0</b><span>مستخدم</span></div><div><b id="kR">0</b><span>تقرير هذا الشهر</span></div><div><b id="kN">0</b><span>جديد</span></div></div>
 <section class="card" id="aCit"><h3>📱 تطبيق المواطنين «هزة أرضية»</h3>
 <div class="cseg" id="cPer"><button type="button" data-p="all" class="on">الكل</button><button type="button" data-p="m">هذا الشهر</button><button type="button" data-p="w">هذا الأسبوع</button></div>
-<div class="kpis k4"><div><b id="cDev">–</b><span>📱 أجهزة فتحت التطبيق</span></div><div><b id="cIns">–</b><span>🏠 ثبّتوه على الشاشة</span></div><div><b id="cSub">–</b><span>🔔 مفعّلين الإشعارات</span></div><div><b id="cViews">–</b><span>👁 مشاهدات التقارير</span></div></div>
-<p class="hint">أعداد فقط، بدون أي بيانات شخصية. الأرقام تقريبية لأن التطبيق ما ينزل من متجر.</p>
+<div class="kpis k4"><div><b id="cIns">–</b><span>🏠 ثبّتوه على الشاشة</span></div><div><b id="cSub">–</b><span>🔔 مفعّلين الإشعارات</span></div><div><b id="cDev">–</b><span>🌐 زيارات من المتصفح</span></div><div><b id="cViews">–</b><span>👁 مشاهدات التقارير</span></div></div>
+<p class="hint">أعداد فقط، بدون أي بيانات شخصية. الأدق «ثبّتوه» و«مفعّلين الإشعارات»: كل جهاز ينحسب مرة وحدة. «زيارات من المتصفح» مو عدد أشخاص، لأن نفس الشخص ينحسب من Safari ومن واتساب ومن أي متصفح ثاني.</p>
 <h3 style="margin:2px 0 0">التقارير المنشورة</h3><div class="list" id="cPubs"><div class="empty">جاري التحميل…</div></div>
 <button type="button" id="cClear">🧹 حذف كل التقارير التجريبية</button><p class="hint" id="cRes"></p></section>
 <section class="card" id="aPush"><h3>📣 إشعار التحديث</h3><p class="hint" id="aPushTxt"></p><button type="button" class="danger" id="aPushGo">📣 إرسال إشعار التحديث</button><p class="hint" id="aPushRes"></p></section>
@@ -1721,7 +1721,7 @@ $("pubGo").onclick=async()=>{const l=RV&&RV.l;if(!l)return;const nb=$("pubBody")
 async function loadCit(){if(!CFG.sheetUrl)return;if(!CIT.d)$("cPubs").innerHTML='<div class="empty">جاري التحميل…</div>';try{const d=await citGet("op=cstats");if(!d.ok){$("cPubs").innerHTML=`<div class="empty">${cEsc(citErr(d.error))}</div>`;return}CIT.d=d;renderCit()}catch(e){$("cPubs").innerHTML='<div class="empty">ماكو نت، جرب بعدين.</div>'}}
 function perStart(){const n=new Date(Date.now()+3*3600e3);if(CIT.per==="m")return n.toISOString().slice(0,7)+"-01";if(CIT.per==="w")return new Date(n.getTime()-6*864e5).toISOString().slice(0,10);return""}
 function renderCit(){const d=CIT.d;if(!d)return;const s=perStart(),ok=x=>x&&(!s||x>=s);
-  $("cDev").textContent=d.devices.filter(v=>ok(v[0])).length.toLocaleString("en");$("cIns").textContent=d.devices.filter(v=>ok(v[1])).length.toLocaleString("en");
+  $("cDev").textContent=d.devices.filter(v=>ok(v[0])&&!v[1]).length.toLocaleString("en");$("cIns").textContent=d.devices.filter(v=>ok(v[1])).length.toLocaleString("en");
   $("cSub").textContent=(d.subs||0).toLocaleString("en");$("cViews").textContent=d.views.filter(v=>ok(v[1])).length.toLocaleString("en");
   const L=$("cPubs");L.innerHTML="";if(!d.pubs.length){L.innerHTML='<div class="empty">ما انتشر أي تقرير بعد. افتح أي تقرير بالسجل ودوس «📢 نشر للمواطنين».</div>';return}
   for(const p of d.pubs){const m=Number(p.multi)>1,e=itm(p.mag||"–",(p.test?"🧪 ":"")+(p.status!=="منشور"?"↩️ مسحوب · ":"")+String(p.title||p.loc||"").replace(/^الأنواء الجوية:\s*/,""),`${(p.date||"").split("-").reverse().join("/")} · 👁 ${p.views} · 🙋 ${p.feltYes}${p.felt>p.feltYes?" (+"+(p.felt-p.feltYes)+" لا)":""}`,false,()=>openCit(p));L.append(e)}}
