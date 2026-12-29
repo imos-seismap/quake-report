@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://*.googleapis.com https://www.gstatic.com; font-src 'self' data:; manifest-src 'self'; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{var t=JSON.parse(localStorage.getItem("imos-theme")||'"auto"');if(t==="light"||(t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.classList.add("lt")}catch(e){}</script>
 <title>Quake Report</title>
 <meta name="claude:search" content="تطبيق للتلفون يدخل فيه الراصد بيانات هزة أرضية (القوة، العمق، التاريخ، الوقت، الإحداثيات) فيطلع تقرير هزة أرضية كصورة PNG أو PDF بقياس 1536×1024 على قالب ثابت كحلي وأحمر فيه خارطة العراق ونقطة مركز الهزة، ويولد خبراً نصياً ويحفظ سجلاً للتقارير. Earthquake report generator with Iraq map, news text, PDF export and report log.">
 <meta name="theme-color" content="#0a1628">
@@ -146,6 +147,8 @@ dialog.viewer{width:min(96vw,900px);max-width:96vw;padding:12px}.viewer .vhead{d
 .adm .new{border-color:#ff5a61;background:#2a1020}
 .adm .item .m{font-size:15px;min-width:auto;padding:6px 10px}
 .kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.kpis.k4{grid-template-columns:1fr 1fr}
+.aseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#0b1d36;border:1px solid var(--line);border-radius:14px;padding:4px}.aseg button{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--mute);font-weight:700;font-size:14px;padding:4px;position:relative}.aseg button.on{background:#1f4fa0;color:#fff}.aseg i{position:absolute;top:2px;left:6px;background:#e11d2a;color:#fff;font-style:normal;font-size:11px;font-weight:900;border-radius:99px;min-width:18px;height:18px;line-height:18px;padding:0 5px}
+.apn{display:grid;gap:12px}.att h4{margin:6px 0 4px;font-size:14px;color:#dbe6f5}.attok{margin:0;color:#5ee39a;font-weight:700;text-align:center;padding:6px}
 .cseg{display:flex;gap:6px}.cseg button{flex:1;min-height:40px;font-size:13.5px;padding:4px}.cseg button.on{background:#1f4fa0;border-color:#3b74d6}
 .rvpub{background:#ffb300!important;color:#2a1a00!important;border-color:#c98700!important}
 .pubsw{display:flex;gap:10px;align-items:center;background:rgba(255,179,0,.12);border:1.5px solid #ffb300;border-radius:14px;padding:10px 12px;color:#ffd27a;cursor:pointer}.pubsw input{width:26px;min-height:26px;height:26px;flex:none}.pubsw span{display:grid}.pubsw b{font-size:15px}.pubsw small{font-size:12px;color:#d9c08a;font-weight:500}
@@ -248,10 +251,41 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 .mrow .mm{font-weight:900;font-size:19px;color:#ffd27a;width:40px;text-align:center;direction:ltr;flex:none}.mrow.top .mm{color:#ff8a90}.mrow .md{flex:1;font-size:13px;line-height:1.55;color:#dfe6f5;min-width:0}.mrow .md small{display:block;color:#a9b7d0;font-size:12px}.mrow .md em{font-style:normal;color:#5fd38d}.mrow .md em.w{color:#ffd27a}
 .mrow button{width:38px;height:38px;padding:0;border-radius:10px;font-size:16px;flex:none}.madd{border:1px dashed #3b5795;border-radius:14px;padding:12px;display:grid;gap:10px}.madd h3{margin:0;font-size:15px}.mempty{color:#a9b7d0;font-size:14px;text-align:center;padding:6px 0}
 .mb{display:inline-block;background:#e3121b;color:#fff;font-weight:900;font-size:11.5px;border-radius:999px;padding:0 8px;margin-inline-start:6px;line-height:1.7}
+
+/* النسخة 12 */
+.attbox{display:grid;gap:6px;border:1px solid #3a5a86;border-radius:12px;padding:8px;background:#0b1d36}
+.attbox .two{gap:8px}.attbox button{min-height:42px;font-size:14px}button.ok{background:#15803d;border-color:#22c55e;color:#fff}
+.reqpv summary{cursor:pointer;font-weight:700;font-size:14px;color:#9fd0ff}.reqpv img{width:100%;border-radius:10px;margin-top:6px;display:block}
+.item .mini{grid-column:1/-1;min-height:36px;font-size:13px;padding:4px 10px;justify-self:start}
+.roles{display:grid;gap:6px}.role{display:grid;text-align:right;gap:0;min-height:auto;padding:8px 12px;background:#0b1d36;border:1.5px solid #3a5a86}.role b{font-size:14.5px}.role span{font-size:12.5px;color:var(--mute);font-weight:500}.role.on{border-color:#3b82f6;background:#12305e}
+.opn summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:16px}.opn summary::-webkit-details-marker{display:none}.opn summary::after{content:"▾";margin-inline-start:6px;color:var(--mute)}.opn[open] summary::after{content:"▴"}
+.opn .pill{margin-inline-start:auto;background:#1f4fa0;color:#fff;border-radius:99px;padding:0 10px;font-weight:900;font-size:13px}.opn .list{margin-top:8px}.opi{min-height:48px}.opi .m{font-size:18px;background:#1d3557}
+.rvreq{margin:8px 0 0;padding:8px 12px;border-radius:12px;font-weight:700;font-size:14px}.rvreq.wt{background:rgba(240,170,40,.15);color:#ffc65a;border:1px solid rgba(240,170,40,.45)}.rvreq.ok{background:rgba(30,170,90,.15);color:#5fe39a;border:1px solid rgba(60,200,120,.5)}.rvreq.no{background:rgba(220,40,50,.15);color:#ff8a90;border:1px solid rgba(255,90,97,.5)}
+.thb{width:40px;min-height:40px;height:40px;border-radius:12px;padding:0;font-size:18px;display:grid;place-items:center;flex:none}
+.thg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tho{display:grid;justify-items:center;gap:2px;padding:10px 4px;min-height:auto;border-width:2px}.tho i{font-style:normal;font-size:26px}.tho small{font-size:11.5px;color:var(--mute);font-weight:500}.tho.on{border-color:#d5121c}
+/* المظهر الفاتح (صورة التقرير ما تتغير) */
+html.lt{background:#eef3f9;color-scheme:light}
+html.lt #who{color:#5a6b8c!important;-webkit-text-fill-color:#5a6b8c!important}
+html.lt body{background:radial-gradient(1200px 600px at 70% -10%,#dbe7f7 0,transparent 60%),#eef3f9;--card:#fff;--line:#d3ddec;--ink:#0d1b3e;--mute:#5a6b8c;--warn:#b45309;color:#0d1b3e}
+html.lt header{background:linear-gradient(160deg,#fff 0%,#f2f6fc 60%,#e9f0fa 100%)!important;box-shadow:0 2px 0 #d5121c,0 6px 18px rgba(13,27,62,.08)!important}
+html.lt header h1{background:linear-gradient(90deg,#0d1b3e 0%,#0d1b3e 55%,#d5121c 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent}
+html.lt header .uname{color:#9c0b12!important;background:rgba(213,18,28,.08)!important}html.lt header img{box-shadow:0 2px 8px #0002}
+html.lt section.card,html.lt .card{background:#fff;border-color:#d3ddec;box-shadow:0 2px 10px rgba(13,27,62,.05)}
+html.lt input,html.lt select,html.lt textarea{background:#f5f8fc;border-color:#c5d3e8;color:#0d1b3e}
+html.lt button{background:#eef3fa;border-color:#c5d3e8;color:#0d1b3e}
+html.lt .tabs button[aria-pressed=true],html.lt .seg button[aria-pressed=true],html.lt .cseg button.on,html.lt .ymgrid button.on{background:#d5121c;border-color:#ff5a61;color:#fff}
+html.lt #modeSeg,html.lt .seg button,html.lt .fl button,html.lt .chk,html.lt .fixed,html.lt .sug,html.lt .chk-list li,html.lt .szr output,html.lt .kpis div,html.lt .attbox,html.lt .role,html.lt .ympop{background:#f5f8fc;border-color:#c5d3e8;color:#0d1b3e}
+html.lt .fl button[aria-pressed=true]{background:#fff;border-color:#d5121c}html.lt .role.on{background:#e8f0ff;border-color:#3b82f6}
+html.lt .item{background:#f7faff;border-color:#d3ddec;color:#0d1b3e}html.lt .item .m{color:#fff}html.lt .adm .new{background:#fff1f2;border-color:#fda4af}
+html.lt .bar{background:#fffffff5;border-top-color:#d3ddec}html.lt .bar .pdf{background:#1f4f9a;color:#fff}html.lt .bar .p,html.lt .bar .vid,html.lt .bar .wa,html.lt .danger,html.lt button.ok{color:#fff}
+html.lt .bar .p{background:linear-gradient(#e3121b,#b30d16)}html.lt .bar .vid{background:linear-gradient(#6d33a3,#4a1d7a)}html.lt .bar .wa{background:#16a34a}html.lt .danger{background:#c8101a;border-color:#ff5a61}html.lt button.ok{background:#15803d}
+html.lt dialog{background:#fff;color:#0d1b3e;border-color:#c5d3e8}html.lt .msg{background:#0d1b3e;color:#fff}
+html.lt .aseg{background:#eef3fa;border-color:#c5d3e8}html.lt .aseg button{color:#5a6b8c;background:transparent}html.lt .aseg button.on{background:#1f4fa0;color:#fff}html.lt .kpis b{color:#c8101a}
+html.lt .att h4{color:#0d1b3e}html.lt .opi .m{background:#1f4fa0}
 </style>
 </head>
 <body>
-<header><div class="hrow"><img id="hlogo" alt="" src="icon-192.png"><div class="t"><h1 dir="ltr">Quake Report</h1><small id="who">قسم الرصد الزلزالي</small></div><div class="ublk" id="ublk" hidden><span class="ulab">اسم المستخدم</span><span class="uname" id="uchip"></span></div></div>
+<header><div class="hrow"><img id="hlogo" alt="" src="icon-192.png"><div class="t"><h1 dir="ltr">Quake Report</h1><small id="who">قسم الرصد الزلزالي</small></div><div class="ublk" id="ublk" hidden><span class="ulab">اسم المستخدم</span><span class="uname" id="uchip"></span></div><button type="button" class="thb" id="thBtn" aria-label="المظهر">🌙</button></div>
 <nav class="tabs" aria-label="الأقسام"><button type="button" id="tR" aria-pressed="true">تقرير آني</button><button type="button" id="tM" aria-pressed="false">تقرير أسبوعي</button><button type="button" id="tL" aria-pressed="false">السجل</button><button type="button" id="tA" aria-pressed="false">🔒 المتابعة</button></nav></header>
 <main>
 <div id="vReport">
@@ -331,23 +365,36 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 </div>
 <div id="vAdmin" hidden class="adm" style="display:grid;gap:12px">
 <div style="display:flex;gap:8px;align-items:center"><button type="button" id="aRef" style="flex:1">🔄 تحديث</button><span class="hint" id="aUpd" style="margin:0;white-space:nowrap"></span></div>
+<div class="aseg" id="aSeg" role="tablist"><button type="button" data-s="S" class="on">👥 الكادر<i id="sgS" hidden></i></button><button type="button" data-s="C">📱 المواطنين</button><button type="button" data-s="A">⚙️ الإدارة</button></div>
+<div class="apn" id="pS">
 <div class="kpis"><div><b id="kU">0</b><span>مستخدم</span></div><div><b id="kR">0</b><span>تقرير هذا الشهر</span></div><div><b id="kN">0</b><span>جديد</span></div></div>
+<section class="card att" id="aAtt"><h3>🔔 يحتاج انتباهك</h3><p class="attok" id="attOk" hidden>✓ ماكو شي يحتاج انتباهك هسه.</p>
+<div id="attDev" hidden><h4>🔑 طلبات فتح صفحة المتابعة</h4><div class="list" id="aDevList"></div></div>
+<div id="attReq" hidden><h4>📨 طلبات نشر للمواطنين</h4><div class="list" id="aReqList"></div></div>
+<div id="attNew"><h4>🆕 الجديد من آخر زيارة</h4><div class="list" id="aNew"></div></div>
+<div id="aVer"><h4>⚠ تقارير غير مؤكدة</h4><p class="hint">ما لگيناها بمواقع الرصد بعد 3 محاولات. تفاصيل المطابقة تظهر إلك بس.</p><div class="list" id="aVerList"></div></div></section>
+<section class="card" id="aStaffPub" hidden><h3>📢 آخر نشر من الكادر</h3><div class="list" id="aStaffList"></div></section>
+<section class="card"><h3>👥 المستخدمين</h3><p class="hint">دوس على أي اسم حتى تشوف تقاريره.</p><div class="list" id="aUsers"></div></section>
+<section class="card" id="aUserBox" hidden><h3 id="aUserT"></h3><div id="aRole"></div><div class="list" id="aUserReps"></div></section>
+</div>
+<div class="apn" id="pC" hidden>
 <section class="card" id="aCit"><h3>📱 تطبيق المواطنين «هزة أرضية»</h3>
 <div class="cseg" id="cPer"><button type="button" data-p="all" class="on">الكل</button><button type="button" data-p="m">هذا الشهر</button><button type="button" data-p="w">هذا الأسبوع</button></div>
 <div class="kpis k4"><div><b id="cIns">–</b><span>🏠 ثبّتوه على الشاشة</span></div><div><b id="cSub">–</b><span>🔔 مفعّلين الإشعارات</span></div><div><b id="cDev">–</b><span>🌐 زيارات من المتصفح</span></div><div><b id="cViews">–</b><span>👁 مشاهدات التقارير</span></div></div>
 <p class="hint">أعداد فقط، بدون أي بيانات شخصية. الأدق «ثبّتوه» و«مفعّلين الإشعارات»: كل جهاز ينحسب مرة وحدة. «زيارات من المتصفح» مو عدد أشخاص، لأن نفس الشخص ينحسب من Safari ومن واتساب ومن أي متصفح ثاني.</p>
 <h3 style="margin:2px 0 0">التقارير المنشورة</h3><div class="list" id="cPubs"><div class="empty">جاري التحميل…</div></div>
 <button type="button" id="cClear">🧹 حذف كل التقارير التجريبية</button><p class="hint" id="cRes"></p></section>
+</div>
+<div class="apn" id="pA" hidden>
+<p class="hint" style="margin:0 4px">أدوات للمسؤول. انتبه، المسح ما يرجع.</p>
+<details class="card opn" id="aOpen"><summary><b>🔑 صفحة المتابعة مفتوحة عند</b><span class="pill" id="aOpenN">0</span></summary><div class="list" id="aOpenList"></div></details>
 <section class="card" id="aPush"><h3>📣 إشعار التحديث</h3><p class="hint" id="aPushTxt"></p><button type="button" class="danger" id="aPushGo">📣 إرسال إشعار التحديث</button><p class="hint" id="aPushRes"></p></section>
-<section class="card"><h3>الجديد من آخر زيارة</h3><div class="list" id="aNew"></div></section>
-<section class="card" id="aVer"><h3>⚠ تقارير غير مؤكدة</h3><p class="hint">ما لكيناها بمواقع الرصد بعد 3 محاولات. تفاصيل المطابقة تظهر إلك بس.</p><div class="list" id="aVerList"></div></section>
-<section class="card"><h3>المستخدمين</h3><p class="hint">دوس على أي اسم حتى تشوف تقاريره.</p><div class="list" id="aUsers"></div></section>
-<section class="card" id="aUserBox" hidden><h3 id="aUserT"></h3><div class="list" id="aUserReps"></div></section>
-<section class="card"><h3>مسح تقارير من السجل</h3><p class="hint">أشّر على التقارير اللي تريد تمسحها (مثل تقارير التجربة)، وبعدها دوس مسح. تنمسح من السجل المشترك ومن كل التلفونات.</p>
+<section class="card"><h3>🗑️ مسح تقارير من السجل</h3><p class="hint">أشّر على التقارير اللي تريد تمسحها (مثل تقارير التجربة)، وبعدها دوس مسح. تنمسح من السجل المشترك ومن كل التلفونات.</p>
 <div class="two"><label style="display:block"><select id="dMon" aria-label="الشهر"></select></label><button type="button" id="dAll">تحديد الكل</button></div>
 <div class="list" id="dList"></div>
 <button type="button" class="danger" id="dGo" disabled>مسح المحدد</button></section>
-<button type="button" id="aLock">قفل صفحة المتابعة بهذا الجهاز</button>
+<button type="button" id="aLock">🔒 قفل صفحة المتابعة بهذا الجهاز</button>
+</div>
 </div>
 <div id="vMonth" hidden style="display:grid;gap:12px">
 <section class="card"><h2>استيراد هزات الأسبوع من شعبة التحليل</h2>
@@ -372,12 +419,14 @@ opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.85);transition
 <section id="rview" class="rview" hidden aria-label="عرض التقرير"><div class="rvbar"><button type="button" id="rvX" aria-label="رجوع">✕</button><b>Quake Report</b><span id="rvRO" class="rvro">👁 عرض فقط</span></div>
 <div class="rvbody"><div class="rvkick"><span id="rvTag">🔴 عاجل</span><em id="rvV"></em></div><h1 id="rvH"></h1><div id="rvBy" class="rvby"></div>
 <div class="rvimg"><img id="rvImg" alt="صورة التقرير" hidden><div id="rvLoad">جاري تجهيز التقرير…</div></div><div id="rvTxt" class="rvtxt"></div></div>
-<div class="rvfoot"><button type="button" id="rvWa">🟢 مشاركة بالواتساب (الصورة + الخبر)</button><button type="button" id="rvEd" hidden>✏️ تعديل</button><button type="button" id="rvPub" class="rvpub" hidden>📢 نشر للمواطنين</button></div></section>
+<div class="rvfoot"><button type="button" id="rvWa">🟢 مشاركة بالواتساب (الصورة + الخبر)</button><button type="button" id="rvEd" hidden>✏️ تعديل</button><button type="button" id="rvPub" class="rvpub" hidden>📢 نشر للمواطنين</button></div><p class="rvreq" id="rvReq" hidden></p></section>
 <dialog id="dSrc" class="srcd"><h3 id="srcT">✓ مواقع الرصد اللي سجلت الهزة</h3><p class="hint" id="srcS"></p><div id="srcList"></div><button type="button" id="srcClose">إغلاق</button></dialog>
 <dialog id="dView" class="viewer"><div class="vhead"><b id="vwTitle">انحفظ</b><button type="button" id="vwClose">إغلاق ✕</button></div><div id="vwBody"></div><p id="vwHint" class="vhint"></p><div class="two"><button type="button" id="vwShare" class="vbig">📤 مشاركة</button><button type="button" id="vwOpen">📂 فتح</button></div></dialog>
 <dialog id="dVer"><h3>⚠ هل إنت متأكد إن هاي معلومات هزة حقيقية؟</h3><p class="hint" id="verTxt"></p><div class="two"><button type="button" id="verBack">رجوع للتعديل</button><button type="button" class="danger" id="verGo">نعم متأكد، احفظ بالسجل</button></div></dialog>
 <dialog id="dDup"><h3>⛔ هذا التقرير مسجل قبل</h3><p class="hint" id="dupTxt"></p><div class="two"><button type="button" id="dupOpen">افتح التقرير المسجل</button><button type="button" class="danger" id="dupOk">تمام</button></div></dialog>
 <dialog id="dReal"><h3>هل هذا تقرير هزة حقيقية حدثت؟</h3><p class="hint" style="font-size:15px">التقرير الحقيقي ينحفظ بالسجل ويدخل بالتقرير الأسبوعي. تقرير التجربة ينحفظ أو ينرسل عادي، بس ما يروح للسجل.</p><div style="display:grid;gap:10px;margin-top:14px"><button type="button" class="danger" id="rYes">نعم، تقرير حقيقي · يروح للسجل</button><button type="button" id="rNo">لا، تقرير تجربة · لا تسجله</button></div></dialog>
+<dialog id="dWait"><div style="text-align:center;display:grid;gap:10px"><div style="font-size:52px" id="wIc">⏳</div><h3 id="wT">الرمز صحيح ✓</h3><p class="hint" id="wP" style="font-size:15px">أرسلنا طلب للمسؤول حتى يوافق على فتح صفحة المتابعة بهذا الجهاز. تنفتح وحدها أول ما يوافق.</p><button type="button" id="wNo">إلغاء الطلب</button></div></dialog>
+<dialog id="dTheme"><h3>🎨 المظهر</h3><div class="thg" id="thG"></div><p class="hint" style="text-align:center;margin-top:10px">صورة التقرير والخارطة ما تتغير، يتغير شكل التطبيق بس.</p><button type="button" id="thOk" style="width:100%;margin-top:10px">تم</button></dialog>
 <dialog id="dPin"><h3>🔒 صفحة المتابعة</h3><p class="hint">اكتب الرمز السري. الصفحة هاي للمسؤول بس.</p><input id="pinIn" type="password" inputmode="numeric" dir="ltr" autocomplete="off"><p class="warn" id="pinErr"></p><div class="two"><button type="button" class="danger" id="pinOk">دخول</button><button type="button" id="pinNo">إلغاء</button></div></dialog>
 <dialog id="dDel"><h3>مسح نهائي؟</h3><p class="hint" id="dDelTxt"></p><div class="two"><button type="button" class="danger" id="dDelOk">نعم، امسح</button><button type="button" id="dDelNo">إلغاء</button></div></dialog>
 <dialog id="dConfirm"><h3>تفريغ الحقول؟</h3><p class="hint">راح تنمسح كل بيانات التقرير الحالي من الشاشة. التقارير المحفوظة بالسجل تبقى.</p><div class="two"><button type="button" id="cYes" class="danger">إي، فرّغ</button><button type="button" id="cNo">لا</button></div></dialog>
@@ -650,11 +699,13 @@ $("aPushGo").onclick=async()=>{const b=$("aPushGo");if(Date.now()-pushArm>5000){
   catch(e){$("aPushRes").textContent="ما كدرنا نتأكد من الإرسال، شيك على النت."}b.disabled=false;b.textContent="📣 إرسال إشعار التحديث"};
 function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} تلفون مفعّل الإشعارات · ${groupUsers(d.users).length} مستخدم. يرسل للكل: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات بعدها مو مفعّلة بالجدول. لازم ينحط Project ID مال Firebase بملف Code.gs.";$("aPushGo").disabled=!p.fcm}
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="11.0";
+const APPV="12.0";
 const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
 const NEWS=[
- ["🔒","حماية أقوى لصفحة المتابعة والرمز السري."],
- ["⚡","تحسينات عامة بالسرعة والثبات."]];
+ ["🎨","مظهر فاتح أو داكن أو تلقائي من زر 🌙 فوگ. صورة التقرير ما تتغير."],
+ ["📢","المسؤول يگدر ينطيك صلاحية «نشر» أو «طلب نشر» للمواطنين، فيطلعلك الزر بعرض التقرير."],
+ ["⚡","صفحة المتابعة أسرع وتتحدث وحدها."]];
+const NEWS_110=[["🔒","حماية أقوى لصفحة المتابعة والرمز السري."]];
 const NEWS_100=[
  ["🗺","تقرير هزات متعددة: اختار «هزات متعددة» بأعلى صفحة التقرير، وأضف الهزات وحدة وحدة أو من ملف إكسل. التقرير يطلع بخارطة وحدة لكل الهزات، ويّا ملخص وأقوى هزة."],
  ["📰","خبر واحد يجمع الهزات ويذكر أقواها بالتفصيل."],
@@ -663,7 +714,7 @@ const NEWS_99=[
  ["🔴","من أي زميل يسوي تقرير هزة وتأكده مواقع الرصد، يوصلك إشعار، ومن تضغطه ينفتح التقرير ويّا الخبر."],
  ["🟢","تكدر تشارك أي تقرير بالسجل بالواتساب، الصورة والخبر سوة، بضغطة وحدة."],
  ["👁","التقارير تنفتح للعرض. التعديل لصاحب التقرير ومسؤول التطبيق بس."]];
-const NEWS_OLD={"10.0":NEWS_100,"9.9":NEWS_99,"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح ويّا نبض."],["✓","شارة التأكيد تبين كل مواقع الرصد اللي سجلت الهزة."],["🔔","إشعارات للتلفون من ينزل تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
+const NEWS_OLD={"11.0":NEWS_110,"10.0":NEWS_100,"9.9":NEWS_99,"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح ويّا نبض."],["✓","شارة التأكيد تبين كل مواقع الرصد اللي سجلت الهزة."],["🔔","إشعارات للتلفون من ينزل تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
 
 function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
   const old=seen||WASUSER;if(seen===APPV||!old||!NEWS.length)return;
@@ -1021,7 +1072,7 @@ function renderLog(){const logs=LS.get("imos-log",[]).slice().sort((a,b)=>sortKe
       vb.onclick=ev=>{ev.stopPropagation();showSrc(l)}}
     b.append(m,a,c,vb);if(l.id===NEWID){b.classList.add("isnew");const nw=document.createElement("span");nw.className="nw";nw.textContent="جديد";b.append(nw)}b.onclick=()=>openView(l);return b}))}
 let NEWID="",RV=null;
-const isAdmin=()=>!!LS.get("imos-pin","");
+const isAdmin=()=>!!LS.get("imos-pin","")&&LS.get("imos-aok",true)!==false;
 function canEdit(l){return isAdmin()||(!!l.uid&&l.uid===UID())||(!!l.user&&nkey(l.user)===nkey(uname()))}
 async function recImage(l){let keep=null;try{keep=JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){}const kr=rid,kv=VST;
   try{load({mag:l.mag,mt:l.mt??"درجة",dep:l.dep,dt:l.date,tm:l.time,ap:l.ap||"ص",lat:l.lat,lon:l.lon,loc:l.loc,dis:l.dis,feel:l.feel,place:l.place,news:l.news,dirty:{dis:true,loc:true},rid:l.id,zoom:isOn(l.zoom),zmap:l.zmap,bpos:l.bpos,multi:l.multi||""});render();
@@ -1079,14 +1130,14 @@ function devName(){const a=navigator.userAgent;return /iPad/.test(a)||(navigator
 async function regUser(force){if(!CFG.sheetUrl||!uname()||!navigator.onLine)return;const last=LS.get("imos-ureg",0);if(!force&&Date.now()-last<12*3600e3)return;
   try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"user",user:{uid:UID(),name:uname(),device:devName()}})});LS.set("imos-ureg",Date.now())}catch(e){}}
 let ADM=null;
-async function admFetch(pin){if(!CFG.sheetUrl)return{ok:false,error:"nosheet"};try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=admin&pin="+encodeURIComponent(pin)+"&uid="+encodeURIComponent(UID())+"&t="+Date.now());return await r.json()}catch(e){return{ok:false,error:"net"}}}
+async function admFetch(pin){if(!CFG.sheetUrl)return{ok:false,error:"nosheet"};try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=admin&nm="+encodeURIComponent(uname())+"&dv="+encodeURIComponent(devName())+"&pin="+encodeURIComponent(pin)+"&uid="+encodeURIComponent(UID())+"&t="+Date.now());return await r.json()}catch(e){return{ok:false,error:"net"}}}
 const tsOf=v=>{const t=Date.parse(v);return isNaN(t)?0:t};
 function admNew(d){const seen=LS.get("imos-seen",0);return{users:d.users.filter(u=>tsOf(u.first)>seen),reps:d.reports.filter(r=>tsOf(r.created)>seen)}}
 function setBadges(n){const b=$("admBadge");b.hidden=true;b.textContent=n;let t=$("tA").querySelector(".dot");if(n){if(!t){t=document.createElement("span");t.className="badge dot";$("tA").append(t)}t.textContent=n}else if(t)t.remove()}
-async function admCheck(){const pin=LS.get("imos-pin","");if(!pin)return;const d=await admFetch(pin);if(!d.ok){if(d.error==="pin")LS.set("imos-pin","");return}ADM=d;const nw=admNew(d);setBadges(nw.users.length+nw.reps.length)}
+async function admCheck(){const pin=LS.get("imos-pin","");if(!pin||LS.get("imos-aok",true)===false)return;const d=await admFetch(pin);if(!d.ok){if(d.error==="pin"||d.error==="denied")LS.set("imos-pin","");if(d.error==="wait"||d.error==="denied")LS.set("imos-aok",false);return}ADM=d;const nw=admNew(d);setBadges(nw.users.length+nw.reps.length+attExtra(d))}
 const when=v=>{const t=tsOf(v);if(!t)return v||"";const d=new Date(t),p=n=>String(n).padStart(2,"0");let h=d.getHours(),ap=h<12?"ص":"م";h=h%12||12;return`${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(h)}:${p(d.getMinutes())} ${ap}`};
 function itm(tag,a,b,isNew,on){const e=document.createElement(on?"button":"div");if(on){e.type="button";e.onclick=on}e.className="item"+(isNew?" new":"");const m=document.createElement("span");m.className="m";m.textContent=tag;const x1=document.createElement("span");x1.className="a";x1.textContent=a;const x2=document.createElement("span");x2.className="b";x2.textContent=b;e.append(m,x1,x2);return e}
-function renderVer(){const d=ADM;if(!d)return;const bad=d.reports.filter(r=>r.v==="no");$("aVer").querySelector("h3").textContent=`⚠ تقارير غير مؤكدة (${bad.length})`;
+function renderVer(){const d=ADM;if(!d)return;const bad=d.reports.filter(r=>r.v==="no");$("aVer").querySelector("h4").textContent=`⚠ تقارير غير مؤكدة (${bad.length})`;
   const L=$("aVerList");if(!bad.length){L.innerHTML='<p class="empty">ماكو تقارير غير مؤكدة.</p>';return}
   L.replaceChildren(...bad.map(r=>{const w=document.createElement("div");const it=itm(r.mag||"—",`${r.user||"مستخدم"} · ${r.loc||""}`,`${(r.date||"").split("-").reverse().join("/")} · ${r.time||""} ${r.ap||""}${r.vinfo?" · "+r.vinfo:""}`,true);
     const two=document.createElement("div");two.className="two";two.style.marginTop="6px";const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="احذفه من السجل";
@@ -1097,7 +1148,7 @@ function renderAdmin(){const d=ADM;if(!d)return;renderVer();renderPushAdm(d);con
   renderDel();$("kU").textContent=groupUsers(d.users).length;$("kR").textContent=d.reports.filter(r=>(r.date||"").slice(0,7)===mk).length;$("kN").textContent=nw.users.length+nw.reps.length;
   const N=[...nw.users.map(u=>({t:tsOf(u.first),e:itm("جديد",`${u.name} نصب التطبيق`,`${u.device} · ${when(u.first)}`,true)})),
     ...nw.reps.map(r=>({t:tsOf(r.created),e:itm(r.mag||"—",`${r.user||"مستخدم"} سوى تقرير`,`${r.loc||""} · ${when(r.created)}`,true)}))].sort((a,b)=>b.t-a.t);
-  $("aNew").replaceChildren(...(N.length?N.map(n=>n.e):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو شي جديد."})]));
+  $("aNew").replaceChildren(...N.map(n=>n.e));const nb=d.reports.filter(r=>r.v==="no").length,na=N.length+nb;$("attNew").hidden=!N.length;$("aVer").hidden=!nb;$("attOk").hidden=na>0;$("sgS").hidden=!na;$("sgS").textContent=na;
   const cnt={};d.reports.forEach(r=>{const k=nkey(r.user||"بدون اسم");cnt[k]=(cnt[k]||0)+1});
   const us=groupUsers(d.users);
   $("aUsers").replaceChildren(...(us.length?us.map(g=>itm(String(cnt[g.key]||0),g.name,`${g.devs.length>1?g.devs.length+" أجهزة · ":""}${devSum(g.devs)} · آخر نشاط ${when(g.last)}`,tsOf(g.first)>LS.get("imos-seen",0),()=>showUser(g.name))):[Object.assign(document.createElement("p"),{className:"empty",textContent:"ماكو مستخدمين مسجلين بعد."})]))}
@@ -1137,14 +1188,17 @@ const aStamp=()=>{ALAST=Date.now();const d=new Date();$("aUpd").textContent="آ�
 async function openAdmin(silent){const pin=LS.get("imos-pin","");if(!pin){$("pinIn").value="";$("pinErr").textContent="";$("dPin").showModal();return}
   if(ABUSY)return;aBusy(1);
   if(!silent){if(ADM){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0);requestAnimationFrame(()=>setTimeout(renderAdmin,0))}else say("جاري التحميل…")}
-  const cp=loadCit();const d=await admFetch(pin);if(!d.ok){aBusy(0);if(d.error==="pin"){LS.set("imos-pin","");openAdmin()}else if(!silent)say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
-  ADM=d;if(!silent){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0)}renderAdmin();say("");LS.set("imos-seen",Date.now());setBadges(0);await cp;aBusy(0);aStamp()}
+  const d=await admFetch(pin);if(!d.ok){aBusy(0);if(d.error==="pin"){LS.set("imos-pin","");LS.set("imos-aok",false);openAdmin()}else if(d.error==="wait"){LS.set("imos-aok",false);if(!$("vAdmin").hidden)view("R");waitApproval()}else if(d.error==="denied"){LS.set("imos-pin","");LS.set("imos-aok",false);view("R");say("⛔ المسؤول رفض فتح صفحة المتابعة من هذا الجهاز.")}else if(!silent)say(d.error==="nosheet"?"السجل المشترك مو مفعّل.":"ماكو نت، جرب بعدين.");return}
+  LS.set("imos-aok",true);const cp=loadCit();ADM=d;if(!silent){$("aUserBox").hidden=true;view("A");window.scrollTo(0,0)}renderAdmin();say("");LS.set("imos-seen",Date.now());setBadges(0);await cp;aBusy(0);aStamp()}
+const aTab=t=>{["S","C","A"].forEach(k=>{$("p"+k).hidden=k!==t});[...$("aSeg").children].forEach(b=>{const on=b.dataset.s===t;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});LS.set("imos-atab",t)};
+$("aSeg").onclick=e=>{const b=e.target.closest("[data-s]");if(b){aTab(b.dataset.s);window.scrollTo({top:0,behavior:"smooth"})}};aTab(LS.get("imos-atab","S"));
 $("tA").onclick=()=>openAdmin();$("aRef").onclick=()=>openAdmin(true);document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!$("vAdmin").hidden&&Date.now()-ALAST>20e3)openAdmin(true)});
-$("aLock").onclick=()=>{LS.set("imos-pin","");setBadges(0);view("R");say("انقفلت صفحة المتابعة بهذا الجهاز.")};
+$("aLock").onclick=async()=>{try{await citPost({op:"devout"})}catch(e){}LS.set("imos-pin","");LS.set("imos-aok",false);setBadges(0);view("R");say("انقفلت صفحة المتابعة بهذا الجهاز.")};
 $("pinNo").onclick=()=>$("dPin").close();
 $("pinOk").onclick=async()=>{const pin=$("pinIn").value.trim();if(!pin)return;$("pinErr").textContent="جاري التحقق…";const d=await admFetch(pin);
-  if(!d.ok){$("pinErr").textContent=d.error==="pin"?"الرمز غلط.":d.error==="locked"?"انقفلت صفحة المتابعة مؤقتاً بسبب محاولات غلط. جرب بعدين.":d.error==="nopin"?"الرمز السري مو محطوط بإعدادات Apps Script بعد (ADMIN_PIN).":"ما گدرت أتصل بالسجل، تأكد من النت.";return}
-  LS.set("imos-pin",pin);$("dPin").close();ADM=d;openAdmin()};
+  if(!d.ok&&d.error==="wait"){LS.set("imos-pin",pin);LS.set("imos-aok",false);$("dPin").close();waitApproval();return}
+  if(!d.ok){$("pinErr").textContent=d.error==="denied"?"⛔ المسؤول رفض فتح الصفحة من هذا الجهاز.":d.error==="pin"?"الرمز غلط.":d.error==="locked"?"انقفلت صفحة المتابعة مؤقتاً بسبب محاولات غلط. جرب بعدين.":d.error==="nopin"?"الرمز السري مو محطوط بإعدادات Apps Script بعد (ADMIN_PIN).":"ما گدرت أتصل بالسجل، تأكد من النت.";return}
+  LS.set("imos-pin",pin);LS.set("imos-aok",true);$("dPin").close();ADM=d;openAdmin()};
 setTimeout(()=>{regUser(false);admCheck()},2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)admCheck()});
 /* ---------- monthly map ---------- */
 const FXM={dots:[],top:null};
@@ -1684,7 +1738,7 @@ function mVidDur(){const n=MLAY?MLAY.n:0;return Math.max(9,.3+n*.3+.6+2.1+n*.18+
     if(reg.waiting)showUpd(reg.waiting);
     reg.addEventListener("updatefound",()=>{const w=reg.installing;if(w)w.addEventListener("statechange",()=>{if(w.state==="installed")showUpd(w)})});
     const chk=()=>reg.update().catch(()=>{});document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,30*60e3);
-     navigator.serviceWorker.addEventListener("message",ev=>{if(ev.data==="check-update")chk();else if(ev.data&&ev.data.rep)openFromPush(String(ev.data.rep))});if(/[?&]upd=1/.test(location.search))chk()}}catch(e){}
+     navigator.serviceWorker.addEventListener("message",ev=>{if(ev.data==="check-update")chk();else if(ev.data&&ev.data.rep)openFromPush(String(ev.data.rep));else if(ev.data&&ev.data.adm){const H=document.getElementById("home");if(H)H.hidden=true;openAdmin()}else if(ev.data&&ev.data.role)loadRole(true)});if(/[?&]upd=1/.test(location.search))chk()}}catch(e){}
    try{const m=location.search.match(/[?&]rep=([^&]+)/);if(m){history.replaceState(null,"",location.pathname);setTimeout(()=>openFromPush(decodeURIComponent(m[1])),document.getElementById("splash")?2400:0)}}catch(e){}
   try{if(window.top!==window)DL=await window.claude?.use?.("downloads")||null}catch(e){DL=null}
 })();
@@ -1692,20 +1746,23 @@ function mVidDur(){const n=MLAY?MLAY.n:0;return Math.max(9,.3+n*.3+.6+2.1+n*.18+
 const CIT={d:null,per:"all",pub:null,rows:[],mode:"int",full:false};
 const INTN={"ضعيف جداً":1,"ضعيف":2,"متوسط":3,"قوي":4,"قوي جداً":5},INTC=["#13284f","#ffe08a","#ffc05a","#ff8a3d","#ff4b55","#c0101a"],INTL=["","ضعيف جداً","ضعيف","متوسط","قوي","قوي جداً"];
 const cEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pinQ=()=>"pin="+encodeURIComponent(LS.get("imos-pin",""))+"&uid="+encodeURIComponent(UID());
+const pinQ=()=>"pin="+encodeURIComponent(LS.get("imos-pin",""))+"&uid="+encodeURIComponent(UID())+"&nm="+encodeURIComponent(uname())+"&dv="+encodeURIComponent(devName());
 async function citGet(q){const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+q+"&"+pinQ()+"&t="+Date.now());return r.json()}
-async function citPost(o){const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({pin:LS.get("imos-pin",""),uid:UID()},o))});return r.json()}
-function citErr(e){if(e==="pin")LS.set("imos-pin","");return e==="locked"?"صفحة المتابعة مقفولة مؤقتاً بسبب محاولات رمز غلط.":e==="nopin"?"الرمز السري مو محطوط بإعدادات Apps Script (ADMIN_PIN).":e==="pin"?"الرمز تغيّر، افتح صفحة المتابعة وادخل الرمز الجديد.":e==="noimg"?"ما وصلت صورة التقرير.":e==="big"?"صورة التقرير كبيرة كلش.":"ما گدرت أتصل بالسجل، تأكد من النت."}
+async function citPost(o){const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({pin:LS.get("imos-pin",""),uid:UID(),nm:uname(),dv:devName()},o))});return r.json()}
+function citErr(e){if(e==="pin")LS.set("imos-pin","");return e==="perm"?"ما عندك صلاحية نشر. اطلبها من المسؤول.":e==="wait"?"صفحة المتابعة بهذا الجهاز بانتظار موافقة المسؤول.":e==="denied"?"المسؤول رفض هذا الجهاز.":e==="locked"?"صفحة المتابعة مقفولة مؤقتاً بسبب محاولات رمز غلط.":e==="nopin"?"الرمز السري مو محطوط بإعدادات Apps Script (ADMIN_PIN).":e==="pin"?"الرمز تغيّر، افتح صفحة المتابعة وادخل الرمز الجديد.":e==="noimg"?"ما وصلت صورة التقرير.":e==="big"?"صورة التقرير كبيرة كلش.":"ما گدرت أتصل بالسجل، تأكد من النت."}
 /* نص الإشعار (صيغة Ⓑ) من أول سطر بالخبر */
 function notifText(l,news){const t=String(news||l.news||"").split("\n")[0].trim();let n=0;try{n=l.multi?JSON.parse(l.multi).length:0}catch(_){}
   if(n>1){let b=t.replace(/^الأنواء الجوية:\s*تسجيل\s*\(?(\d+)\)?\s*هزات? أرضية/,"الرصد الزلزالي - الأنواء الجوية: يسجل نشاطاً زلزالياً بـ $1 هزات أرضية");if(b===t)b=`الرصد الزلزالي - الأنواء الجوية: يسجل نشاطاً زلزالياً بـ ${n} هزات أرضية`;return b+(l.mag?`، أقواها ${l.mag} درجة`:"")}
   const b=t.replace(/^الأنواء الجوية:\s*تسجيل/,"الرصد الزلزالي - الأنواء الجوية: يسجل").replace(/\((\d+(?:\.\d+)?)\)/,"$1");return /^الرصد الزلزالي/.test(b)?b:`الرصد الزلزالي - الأنواء الجوية: يسجل هزة أرضية بقوة ${l.mag||""} درجة`}
 /* زر النشر بعرض التقرير (للأدمن بس) */
-function pubBtnSync(){const b=$("rvPub");if(b)b.hidden=!(isAdmin()&&CFG.sheetUrl&&RV&&RV.l)}
+function myRole(){return isAdmin()?"admin":LS.get("imos-role","none")}
+function pubBtnSync(){const b=$("rvPub");if(!b)return;const r=myRole();b.hidden=!(r!=="none"&&CFG.sheetUrl&&RV&&RV.l);b.textContent=r==="req"?"📨 طلب نشر للمواطنين":"📢 نشر للمواطنين";reqLine()}
 const _openView=openView;openView=async function(l,fp){const r=_openView(l,fp);pubBtnSync();return r};
 $("rvPub").onclick=()=>{if(!RV||!RV.l)return;if(!RV.blob){say("انتظر لحد ما تجهز صورة التقرير");return}
+  const rq=myRole()==="req";$("dPub").querySelector("h3").textContent=rq?"📨 طلب نشر للمواطنين":"📢 نشر للمواطنين؟";
   $("pubTest").checked=LS.get("imos-pubtest",true);$("pubPush").checked=true;$("pubBody").value=notifText(RV.l,RV.news);$("pubRes").textContent="";$("pubGo").disabled=false;pubInfo();$("dPub").showModal()};
-function pubInfo(){const t=$("pubTest").checked;$("pubInfo").textContent=t?"راح ينعرض التقرير بتطبيق المواطنين ويّا علامة «تجريبي»، ويوصل إشعار تجريبي للمشتركين.":"⚠ راح ينعرض التقرير والخبر للمواطنين، ويوصل إشعار لكل المشتركين.";$("pubGo").textContent=t?"نشر تجريبي":"نشر";$("pubGo").className=t?"":"danger";if(t)$("pubGo").style.cssText="background:#ffb300;color:#2a1a00;border-color:#c98700";else $("pubGo").style.cssText=""}
+function pubInfo(){const t=$("pubTest").checked;$("pubInfo").textContent=t?"راح ينعرض التقرير بتطبيق المواطنين ويّا علامة «تجريبي»، ويوصل إشعار تجريبي للمشتركين.":"⚠ راح ينعرض التقرير والخبر للمواطنين، ويوصل إشعار لكل المشتركين.";const rq=myRole()==="req",rp=myRole()==="pub";if(rq)$("pubInfo").textContent="📨 الطلب يوصل للمسؤول، وما ينعرض للمواطنين إلا بعد موافقته."+(t?" (تجريبي)":"");else if(rp)$("pubInfo").textContent+=" النشر ينسجل باسمك ويوصل للمسؤول إشعار بيه.";
+  $("pubGo").textContent=rq?"إرسال الطلب":t?"نشر تجريبي":"نشر";$("pubGo").className=t?"":"danger";if(t)$("pubGo").style.cssText="background:#ffb300;color:#2a1a00;border-color:#c98700";else $("pubGo").style.cssText=""}
 $("pubTest").onchange=()=>{LS.set("imos-pubtest",$("pubTest").checked);pubInfo()};
 $("pubNo").onclick=()=>$("dPub").close();
 async function jpeg64(blob){const bm=await createImageBitmap(blob);const w=Math.min(1280,bm.width),h=Math.round(bm.height*w/bm.width);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(bm,0,0,w,h);
@@ -1713,8 +1770,9 @@ async function jpeg64(blob){const bm=await createImageBitmap(blob);const w=Math.
 $("pubGo").onclick=async()=>{const l=RV&&RV.l;if(!l)return;const nb=$("pubBody").value.trim();if($("pubPush").checked&&!nb){$("pubRes").textContent="اكتب نص الإشعار";return}
   $("pubGo").disabled=true;$("pubRes").textContent="جاري النشر…";
   try{const img=await jpeg64(RV.blob);let n=0;try{n=l.multi?JSON.parse(l.multi).length:0}catch(_){}
-    const news=RV.news||l.news||"";const j=await citPost({op:"pub",rid:l.id,test:$("pubTest").checked,push:$("pubPush").checked,img,mag:l.mag,loc:l.loc,date:l.date,time:String(l.time||"").slice(0,5),ap:l.ap||"",lat:l.lat,lon:l.lon,multi:n,title:news.split("\n")[0],news,nbody:nb});
-    if(j.ok){$("pubRes").textContent=(j.updated?"✓ تحدّث النشر":"✓ انتشر بتطبيق المواطنين")+($("pubPush").checked?` · وصل الإشعار إلى ${j.sent} جهاز`:"");CIT.d=null;setTimeout(()=>{try{$("dPub").close()}catch(_){}},2200)}
+    const news=RV.news||l.news||"";const j=await citPost({op:"pub",rid:l.id,test:$("pubTest").checked,push:$("pubPush").checked,img,dep:String(l.dep||"").replace(/[^\d.]/g,""),mag:l.mag,loc:l.loc,date:l.date,time:String(l.time||"").slice(0,5),ap:l.ap||"",lat:l.lat,lon:l.lon,multi:n,title:news.split("\n")[0],news,nbody:nb});
+    if(j.ok&&j.pending){$("pubRes").textContent="✓ وصل الطلب للمسؤول، وتشوف حالته هنا.";loadRole(true);setTimeout(()=>{try{$("dPub").close()}catch(_){}},2200)}
+    else if(j.ok){$("pubRes").textContent=(j.updated?"✓ تحدّث النشر":"✓ انتشر بتطبيق المواطنين")+($("pubPush").checked?` · وصل الإشعار إلى ${j.sent} جهاز`:"");CIT.d=null;setTimeout(()=>{try{$("dPub").close()}catch(_){}},2200)}
     else{$("pubRes").textContent=citErr(j.error);$("pubGo").disabled=false}}
   catch(e){$("pubRes").textContent="ما گدرت أنشر، تأكد من النت وجرب مرة ثانية.";$("pubGo").disabled=false}};
 /* إحصائيات تطبيق المواطنين بصفحة المتابعة */
@@ -1724,11 +1782,50 @@ function renderCit(){const d=CIT.d;if(!d)return;const s=perStart(),ok=x=>x&&(!s|
   $("cDev").textContent=d.devices.filter(v=>ok(v[0])&&!v[1]).length.toLocaleString("en");$("cIns").textContent=d.devices.filter(v=>ok(v[1])).length.toLocaleString("en");
   $("cSub").textContent=(d.subs||0).toLocaleString("en");$("cViews").textContent=d.views.filter(v=>ok(v[1])).length.toLocaleString("en");
   const L=$("cPubs");L.innerHTML="";if(!d.pubs.length){L.innerHTML='<div class="empty">ما انتشر أي تقرير بعد. افتح أي تقرير بالسجل ودوس «📢 نشر للمواطنين».</div>';return}
-  for(const p of d.pubs){const m=Number(p.multi)>1,e=itm(p.mag||"–",(p.test?"🧪 ":"")+(p.status!=="منشور"?"↩️ مسحوب · ":"")+String(p.title||p.loc||"").replace(/^الأنواء الجوية:\s*/,""),`${(p.date||"").split("-").reverse().join("/")} · 👁 ${p.views} · 🙋 ${p.feltYes}${p.felt>p.feltYes?" (+"+(p.felt-p.feltYes)+" لا)":""}`,false,()=>openCit(p));L.append(e)}}
+  for(const p of d.pubs){const m=Number(p.multi)>1,e=itm(p.mag||"–",(p.test?"🧪 ":"")+(p.status==="بانتظار الموافقة"?"⏳ بانتظار الموافقة · ":p.status==="مرفوض"?"❌ مرفوض · ":p.status!=="منشور"?"↩️ مسحوب · ":"")+String(p.title||p.loc||"").replace(/^الأنواء الجوية:\s*/,""),`${(p.date||"").split("-").reverse().join("/")} · 👁 ${p.views} · 🙋 ${p.feltYes}${p.felt>p.feltYes?" (+"+(p.felt-p.feltYes)+" لا)":""}`,false,()=>openCit(p));L.append(e)}}
 $("cPer").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;CIT.per=b.dataset.p;[...$("cPer").children].forEach(x=>x.classList.toggle("on",x===b));renderCit()};
 let clrArm=0;$("cClear").onclick=async()=>{if(Date.now()-clrArm>5000){clrArm=Date.now();$("cClear").textContent="متأكد؟ اضغط مرة ثانية للحذف";setTimeout(()=>{if(Date.now()-clrArm>=5000)$("cClear").textContent="🧹 حذف كل التقارير التجريبية"},5200);return}
   clrArm=0;$("cClear").disabled=true;$("cRes").textContent="جاري الحذف…";try{const j=await citPost({op:"pubclear"});$("cRes").textContent=j.ok?`✓ انحذف ${j.deleted} تقرير تجريبي ويّا إجاباته`:citErr(j.error);if(j.ok)loadCit()}catch(e){$("cRes").textContent="ماكو نت"}$("cClear").disabled=false;$("cClear").textContent="🧹 حذف كل التقارير التجريبية"};
-const _renderAdmin=renderAdmin;renderAdmin=function(){_renderAdmin();if(CIT.d)renderCit()};
+const _renderAdmin=renderAdmin;renderAdmin=function(){_renderAdmin();renderAtt();renderOpen();if(CIT.d)renderCit()};
+/* ===== النسخة 12: موافقة الأجهزة، صلاحيات النشر، المظهر ===== */
+function attExtra(d){return(d.adevs||[]).filter(a=>a.status==="بانتظار").length+(d.pubreqs||[]).length}
+const mkBtn=(t,cls,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=t;if(cls)b.className=cls;b.onclick=fn;return b};
+function renderAtt(){const d=ADM;if(!d)return;const dv=(d.adevs||[]).filter(a=>a.status==="بانتظار"),rq=d.pubreqs||[];
+  $("attDev").hidden=!dv.length;$("aDevList").replaceChildren(...dv.map(a=>{const w=document.createElement("div");w.className="attbox";w.append(itm("🔑",a.name||"بدون اسم",`${a.device||"جهاز"} · طلب ${when(a.asked)}`,true));
+    const two=document.createElement("div");two.className="two";two.append(mkBtn("✓ موافق","ok",async e=>{e.target.disabled=true;const j=await citPost({op:"devok",dev:a.uid});say(j.ok?`✓ انفتحت صفحة المتابعة عند ${a.name}`:citErr(j.error));openAdmin(true)}),mkBtn("✕ رفض","danger",async e=>{e.target.disabled=true;const j=await citPost({op:"devno",dev:a.uid});say(j.ok?"انرفض الطلب":citErr(j.error));openAdmin(true)}));w.append(two);return w}));
+  $("attReq").hidden=!rq.length;$("aReqList").replaceChildren(...rq.map(r=>{const w=document.createElement("div");w.className="attbox";w.append(itm(r.mag||"—",`${r.byname||"موظف"}${r.test?" · 🧪 تجريبي":""}`,`${r.loc||""} · ${when(r.updated)}`,true));
+    const pv=document.createElement("details");pv.className="reqpv";pv.innerHTML=`<summary>👁 شوف التقرير والإشعار</summary><img alt="" loading="lazy"><p class="hint"></p>`;pv.querySelector("img").src=r.img||"";pv.querySelector("p").textContent="نص الإشعار: "+(r.nbody||"—");w.append(pv);
+    const rs=document.createElement("input");rs.placeholder="سبب الرفض (اختياري)";rs.hidden=true;rs.style.marginTop="6px";
+    const two=document.createElement("div");two.className="two";two.append(mkBtn("✓ موافق وانشر","ok",async e=>{e.target.disabled=true;const j=await citPost({op:"reqok",pid:r.pid});say(j.ok?`✓ انتشر للمواطنين · وصل الإشعار إلى ${j.sent||0} جهاز`:citErr(j.error));CIT.d=null;openAdmin(true)}),
+      mkBtn("✕ رفض","danger",async e=>{if(rs.hidden){rs.hidden=false;rs.focus();e.target.textContent="تأكيد الرفض";return}e.target.disabled=true;const j=await citPost({op:"reqno",pid:r.pid,reason:rs.value.trim()});say(j.ok?"انرفض الطلب":citErr(j.error));openAdmin(true)}));w.append(rs,two);return w}));
+  const sp=d.staffpubs||[];$("aStaffPub").hidden=!sp.length;$("aStaffList").replaceChildren(...sp.map(x=>{const e=itm(x.mag||"—",`${x.byname} نشر للمواطنين${x.test?" · 🧪":""}`,`${x.loc||""} · ${when(x.created)}`,false);const u=mkBtn("↩️ سحب","",async ev=>{if(ev.target.dataset.arm!=="1"){ev.target.dataset.arm="1";ev.target.textContent="متأكد؟ اضغط مرة ثانية";return}ev.target.disabled=true;const j=await citPost({op:"unpub",pid:x.pid});say(j.ok?"✓ انسحب من تطبيق المواطنين":citErr(j.error));CIT.d=null;openAdmin(true)});u.className="mini";e.append(u);return e}));
+  const nb=d.reports.filter(r=>r.v==="no").length,nw=admNew(d),tot=nw.users.length+nw.reps.length+nb+dv.length+rq.length;$("attOk").hidden=tot>0;$("sgS").hidden=!tot;$("sgS").textContent=tot}
+function renderOpen(){const d=ADM;if(!d)return;const m=new Map();for(const a of(d.adevs||[]).filter(a=>a.status==="مقبول")){const k=nkey(a.name);const g=m.get(k)||{name:a.name,me:false};if(a.uid===UID())g.me=true;m.set(k,g)}
+  const L=[...m.values()];$("aOpenN").textContent=L.length;$("aOpenList").replaceChildren(...L.map(g=>{const e=document.createElement("div");e.className="item opi";e.innerHTML=`<span class="m">👤</span><span class="a"></span>`;e.querySelector(".a").textContent=g.name+(g.me?"  · انت":"");return e}))}
+/* صلاحية النشر بصفحة المستخدم */
+const _showUser=showUser;showUser=function(name){_showUser(name);const k=nkey(name),devs=ADM.users.filter(u=>nkey(u.name)===k).map(u=>u.uid),P=ADM.perms||[];
+  const cur=(P.find(p=>devs.includes(p.uid))||{}).role||"none";const box=$("aRole");box.innerHTML=`<h4>📢 النشر للمواطنين</h4><div class="roles"></div><p class="hint">الصلاحية لأجهزة ${cEsc(name)} بس. إذا ضاع تلفونه رجّعها «بدون نشر».</p>`;
+  const R=[["none","🚫 بدون نشر","ما يطلعله أي زر نشر"],["req","📨 طلب نشر","يرسل طلب، وما ينشر إلا بعد موافقتك"],["pub","📢 ناشر مباشر","ينشر بنفسه، ويوصلك إشعار بكل نشر"]];
+  box.querySelector(".roles").replaceChildren(...R.map(r=>{const b=document.createElement("button");b.type="button";b.className="role"+(r[0]===cur?" on":"");b.innerHTML=`<b>${r[1]}</b><span>${r[2]}</span>`;
+    b.onclick=async()=>{box.querySelectorAll(".role").forEach(x=>x.classList.toggle("on",x===b));const j=await citPost({op:"setrole",uids:devs,target:devs[0],name,role:r[0]});say(j.ok?`✓ صار ${name}: ${r[1]}`:citErr(j.error));if(j.ok){ADM.perms=(ADM.perms||[]).filter(p=>!devs.includes(p.uid)).concat(devs.map(u=>({uid:u,name,role:r[0]})))}};return b}))};
+/* صلاحيتي وطلباتي (للموظف) */
+async function loadRole(force){if(!CFG.sheetUrl||!navigator.onLine)return;if(!force&&Date.now()-LS.get("imos-role-at",0)<60e3)return;
+  try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=myrole&uid="+encodeURIComponent(UID())+"&t="+Date.now());const j=await r.json();if(j.ok){LS.set("imos-role",j.role||"none");LS.set("imos-reqs",j.reqs||[]);LS.set("imos-role-at",Date.now());pubBtnSync()}}catch(e){}}
+function reqLine(){const el=$("rvReq");if(!el)return;const l=RV&&RV.l;const q=l?LS.get("imos-reqs",[]).filter(x=>x.rid===l.id).pop():null;if(!q||myRole()==="admin"){el.hidden=true;return}
+  el.hidden=false;el.className="rvreq "+(q.status==="منشور"?"ok":q.status==="مرفوض"?"no":"wt");el.textContent=q.status==="منشور"?"✅ انتشر للمواطنين":q.status==="مرفوض"?"❌ انرفض الطلب"+(q.reason?`: «${q.reason}»`:""):q.status==="بانتظار الموافقة"?"⏳ طلب النشر وصل للمسؤول · بانتظار الموافقة":"↩️ انسحب من تطبيق المواطنين"}
+setTimeout(()=>loadRole(false),3000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadRole(false)});
+/* انتظار موافقة المسؤول */
+let WAITT=0;function waitApproval(){const d=$("dWait");$("wIc").textContent="⏳";$("wT").textContent="الرمز صحيح ✓";$("wP").textContent="أرسلنا طلب للمسؤول حتى يوافق على فتح صفحة المتابعة بهذا الجهاز. تنفتح وحدها أول ما يوافق.";$("wNo").textContent="إلغاء الطلب";if(!d.open)d.showModal();clearInterval(WAITT);
+  WAITT=setInterval(async()=>{if(!d.open){clearInterval(WAITT);return}const r=await admFetch(LS.get("imos-pin",""));if(r.ok){clearInterval(WAITT);LS.set("imos-aok",true);$("wIc").textContent="✅";$("wT").textContent="وافق المسؤول";$("wP").textContent="صفحة المتابعة انفتحت بهذا الجهاز.";setTimeout(()=>{d.close();openAdmin()},1200)}
+    else if(r.error==="denied"){clearInterval(WAITT);LS.set("imos-pin","");$("wIc").textContent="⛔";$("wT").textContent="المسؤول رفض الطلب";$("wP").textContent="ما تگدر تفتح صفحة المتابعة من هذا الجهاز.";$("wNo").textContent="رجوع"}},5000)}
+$("wNo").onclick=()=>{clearInterval(WAITT);if(LS.get("imos-aok",true)===false)LS.set("imos-pin","");$("dWait").close()};
+/* فتح المتابعة من إشعار المسؤول */
+try{if(/[?&]a=1/.test(location.search)){history.replaceState(null,"",location.pathname);setTimeout(()=>{const H=document.getElementById("home");if(H)H.hidden=true;openAdmin()},document.getElementById("splash")?2400:300)}}catch(e){}
+/* المظهر: فاتح / داكن / تلقائي */
+const MQL=matchMedia("(prefers-color-scheme: light)");function applyTheme(){const t=LS.get("imos-theme","auto"),lt=t==="light"||(t==="auto"&&MQL.matches);document.documentElement.classList.toggle("lt",lt);$("thBtn").textContent=lt?"☀️":"🌙";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=lt?"#ffffff":"#0a1628"}
+try{MQL.addEventListener("change",applyTheme)}catch(e){}applyTheme();
+function thSheet(){const t=LS.get("imos-theme","auto");$("thG").innerHTML=[["light","☀️","فاتح","مريح بالنهار"],["dark","🌙","داكن","الشكل الأصلي"],["auto","📱","تلقائي","حسب التلفون"]].map(o=>`<button type="button" class="tho${t===o[0]?" on":""}" data-th="${o[0]}"><i>${o[1]}</i><b>${o[2]}</b><small>${o[3]}</small></button>`).join("")}
+$("thBtn").onclick=()=>{thSheet();$("dTheme").showModal()};$("thG").onclick=e=>{const b=e.target.closest("[data-th]");if(!b)return;LS.set("imos-theme",b.dataset.th);applyTheme();thSheet()};$("thOk").onclick=()=>$("dTheme").close();
 /* تفاصيل تقرير منشور: الأرقام، خارطة الشعور، الإجابات */
 async function openCit(p){CIT.pub=p;CIT.rows=[];CIT.full=false;CIT.mode="int";$("cvT").textContent=(p.test?"🧪 ":"")+"تفاصيل التقرير";
   $("cvTop").textContent=`🔴 هزة ${p.mag||""} · ${p.loc||""} · ${(p.date||"").split("-").reverse().join("/")} ${p.time||""} ${p.ap||""}`;

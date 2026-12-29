@@ -1,5 +1,5 @@
 // غيّر رقم النسخة كل ما ترفع تعديل، حتى يوصل التحديث لكل التلفونات
-const VERSION = "imos-v11.3";
+const VERSION = "imos-v12.0";
 // الملفات الأساسية تنحفظ بالتلفون أول مرة، فالتطبيق يفتح فوراً وبدون نت
 const CORE = ['./', 'index.html', 'config.js', 'push-config.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'img/base.webp', 'img/imos.webp', 'img/iso.webp', 'img/org.webp', 'img/zf.webp', 'data/geo.js', 'fonts/cairo-500-1.woff2', 'fonts/cairo-700-1.woff2', 'fonts/cairo-900-1.woff2', 'fonts/mapsans-700-1.woff2'];
 // الملفات الثقيلة (التضاريس، الموسيقى، قارئ الإكسل) ما تنزل إلا وقت الحاجة، وبعدها تنحفظ بالتلفون
@@ -43,7 +43,8 @@ self.addEventListener("notificationclick", e => {
   const url = new URL((e.notification.data && e.notification.data.link) || "./", self.registration.scope).href;
   e.waitUntil(clients.matchAll({ type: "window", includeUncontrolled: true }).then(cs => {
     const rep = e.notification.data && e.notification.data.rep;
-    for (const c of cs) if (c.url.startsWith(self.registration.scope)) { c.postMessage(rep ? { rep } : "check-update"); return c.focus(); }
+    const adm = /[?&]a=1/.test(url), rl = /^req(ok|no)$/.test(e.notification.tag || "");
+    for (const c of cs) if (c.url.startsWith(self.registration.scope)) { c.postMessage(rep ? { rep } : adm ? { adm: 1 } : rl ? { role: 1 } : "check-update"); return c.focus(); }
     return clients.openWindow(url);
   }));
 });
