@@ -393,7 +393,7 @@ html.lt .att h4{color:#0d1b3e}html.lt .opi .m{background:#1f4fa0}
 <section class="card" id="aPush"><h3>📣 إشعار التحديث</h3><p class="hint" id="aPushTxt"></p><button type="button" class="danger" id="aPushGo">📣 إرسال إشعار التحديث</button><p class="hint" id="aPushRes"></p></section>
 <section class="card" id="sysCard"><h3>⚙️ جاهزية تطبيق المواطنين</h3><p class="hint">حالة الأنظمة اللي تخلي «هزة أرضية» يتحمّل آلاف المستخدمين.</p><div class="list" id="sysRows"><div class="empty">جاري التحميل…</div></div>
 <h3 style="margin:12px 0 2px" id="tdHead">🧪 أجهزة الكادر</h3><p class="hint">تستلم التقارير التجريبية وإشعاراتها. هي الأجهزة اللي چانت منزّلة «هزة أرضية» لحظة تحديث الخادم، وأي جهاز جديد بعدها يُعتبر مواطن.</p><div class="list" id="tdList"></div><p class="hint" id="sysRes"></p></section>
-<style>.tdrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.tdn{flex:1;display:grid}.tdn small{opacity:.75;font-size:12.5px}.tdrow button{min-height:36px;padding:4px 12px;flex:none}</style>
+<style>.tdrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.tdn{flex:1;display:grid}.tdn small{opacity:.75;font-size:12.5px}.tdrow button{min-height:36px;padding:4px 12px;flex:none}.tdf{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.tdf button{min-height:34px;padding:3px 12px;border-radius:20px;font-size:13.5px}.tdf button.on{background:var(--accent,#2b6fd6);color:#fff;border-color:transparent}.tdcl{width:100%;margin-top:4px}</style>
 <section class="card" id="nCard"><h3>📣 تنبيه رسمي للمواطنين</h3><p class="hint">يطلع بأعلى تطبيق «هزة أرضية» ويوصل كإشعار. مثل نفي شائعة أو تنبيه مهم.</p>
 <div class="nseg" id="nType"><button type="button" data-nt="deny" class="on">🛑 نفي شائعة</button><button type="button" data-nt="warn">⚠️ تنبيه</button><button type="button" data-nt="info">ℹ️ معلومة</button></div>
 <label>العنوان<input id="nTitle" maxlength="120" placeholder="مثلاً: لا صحة لما يُتداول عن هزة متوقعة"></label>
@@ -447,10 +447,12 @@ html.lt .att h4{color:#0d1b3e}html.lt .opi .m{background:#1f4fa0}
 <div id="ov" role="dialog" aria-label="الصورة"><img id="ovi" alt="تقرير الهزة"><p>اضغط مطولاً على الصورة حتى تحفظها أو تشاركها</p><button type="button" id="ovc">إغلاق</button></div>
 <dialog id="dPub"><h3>📢 نشر للمواطنين؟</h3>
 <input type="checkbox" id="pubTest" hidden><div class="pubopt" id="pubOpt"><button type="button" data-po="0"><i></i><span><b>📢 نشر للمواطنين</b><small>ينعرض للكل، ويوصل إشعار لكل المشتركين</small></span></button><button type="button" data-po="1" class="t"><i></i><span><b>🧪 تجريبي للكادر</b><small id="pubTN">يوصل بس لأجهزة الكادر. المواطن ما يشوفه ولا يوصله إشعار</small></span></button></div>
+<p class="pmode" id="pubMode" hidden></p>
 <label>نص الإشعار اللي يوصل للمواطنين<textarea id="pubBody" rows="4" style="min-height:110px;font-size:15px;font-weight:500"></textarea></label>
-<label class="chk"><input type="checkbox" id="pubPush" checked> إرسال إشعار للمواطنين</label>
+<label class="chk"><input type="checkbox" id="pubPush" checked> <span id="pubPushL">إرسال إشعار للمواطنين</span></label>
 <p class="hint" id="pubInfo"></p><p class="warn" id="pubRes"></p>
 <div class="two"><button type="button" class="danger" id="pubGo">نشر</button><button type="button" id="pubNo">إلغاء</button></div></dialog>
+<style>.pmode{margin:4px 0 8px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14.5px;line-height:1.6}.pmode.up{background:#13314d;color:#8fc3ff;border:1px solid #23527e}.pmode.nw{background:#3a1f22;color:#ffb3b3;border:1px solid #6b2c31}html.lt .pmode.up{background:#e7f0ff;color:#1f4fa8;border-color:#b9cff5}html.lt .pmode.nw{background:#fdecec;color:#a3242a;border-color:#f2b8bb}</style>
 <section id="cView" class="cview" hidden aria-label="تفاصيل تقرير منشور"><div class="cvbar"><button type="button" id="cvX" aria-label="رجوع">✕</button><b id="cvT">تفاصيل التقرير</b></div>
 <div class="cvbody"><div class="cvok" id="cvTop"></div>
 <div class="kpis"><div><b id="cvViews">0</b><span>👁 مشاهدة</span></div><div><b id="cvFelt">0</b><span>🙋 شعروا بيها</span></div><div><b id="cvSent">0</b><span>🔔 وصلهم إشعار</span></div></div>
@@ -712,9 +714,13 @@ $("aPushGo").onclick=async()=>{const b=$("aPushGo");if(Date.now()-pushArm>5000){
   catch(e){$("aPushRes").textContent="ما كدرنا نتأكد من الإرسال، شيك على النت."}b.disabled=false;b.textContent="📣 إرسال إشعار التحديث"};
 function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} تلفون مفعّل الإشعارات · ${groupUsers(d.users).length} مستخدم. يرسل للكل: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات بعدها مو مفعّلة بالجدول. لازم ينحط Project ID مال Firebase بملف Code.gs.";$("aPushGo").disabled=!p.fcm}
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="12.2";
+const APPV="12.3";
 const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
 const NEWS=[
+ ["🔄","تحديث هزة منشورة (بعد التحليل) يصير «بدون إشعار» تلقائياً، وتطلع للمواطن علامة «✓ معلومات مؤكدة»."],
+ ["🧹","قائمة أجهزة الكادر تبين حالة كل جهاز، ويّا فلترة وزر «إزالة الأجهزة القديمة»."],
+ ["📈","تجهيز تطبيق المواطنين لأعداد كبيرة من المستخدمين."]];
+const NEWS_122=[
  ["🧪","«تجريبي للكادر» بشاشة النشر: يوصل بس لأجهزة الكادر، والمواطن ما يشوفه."],
  ["⚙️","بطاقة «جاهزية تطبيق المواطنين» وقائمة «أجهزة الكادر» بالمتابعة ← الإدارة."],
  ["📣","المسؤول يگدر ينشر تنبيه رسمي أو نفي شائعة للمواطنين من صفحة المتابعة ← الإدارة."],
@@ -730,7 +736,7 @@ const NEWS_99=[
  ["🔴","من أي زميل يسوي تقرير هزة وتأكده مواقع الرصد، يوصلك إشعار، ومن تضغطه ينفتح التقرير ويّا الخبر."],
  ["🟢","تكدر تشارك أي تقرير بالسجل بالواتساب، الصورة والخبر سوة، بضغطة وحدة."],
  ["👁","التقارير تنفتح للعرض. التعديل لصاحب التقرير ومسؤول التطبيق بس."]];
-const NEWS_OLD={"11.0":NEWS_110,"10.0":NEWS_100,"9.9":NEWS_99,"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح ويّا نبض."],["✓","شارة التأكيد تبين كل مواقع الرصد اللي سجلت الهزة."],["🔔","إشعارات للتلفون من ينزل تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
+const NEWS_OLD={"12.2":NEWS_122,"11.0":NEWS_110,"10.0":NEWS_100,"9.9":NEWS_99,"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح ويّا نبض."],["✓","شارة التأكيد تبين كل مواقع الرصد اللي سجلت الهزة."],["🔔","إشعارات للتلفون من ينزل تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية بيها آخر هزة مسجلة وبطاقات للتنقل."]]};
 
 function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
   const old=seen||WASUSER;if(seen===APPV||!old||!NEWS.length)return;
@@ -1776,9 +1782,18 @@ function pubBtnSync(){const b=$("rvPub");if(!b)return;const r=myRole();b.hidden=
 const _openView=openView;openView=async function(l,fp){const r=_openView(l,fp);pubBtnSync();return r};
 $("rvPub").onclick=()=>{if(!RV||!RV.l)return;if(!RV.blob){say("انتظر لحد ما تجهز صورة التقرير");return}
   const rq=myRole()==="req";$("dPub").querySelector("h3").textContent=rq?"📨 طلب نشر للمواطنين":"📢 نشر للمواطنين؟";
-  $("pubTest").checked=LS.get("imos-pubtest",true);$("pubPush").checked=true;$("pubBody").value=notifText(RV.l,RV.news);$("pubRes").textContent="";$("pubGo").disabled=false;pubInfo();$("dPub").showModal()};
+  $("pubTest").checked=LS.get("imos-pubtest",true);$("pubPush").checked=true;PUBCHK=null;PUBMODE="";$("pubBody").value=notifText(RV.l,RV.news);$("pubRes").textContent="";$("pubGo").disabled=false;pubInfo();$("dPub").showModal();
+  const rid=RV.l.id;citGet("op=pubchk&rid="+encodeURIComponent(rid)).then(j=>{if(j&&j.ok&&RV&&RV.l&&RV.l.id===rid){PUBCHK=j;pubInfo()}}).catch(()=>{})};
+/* النسخة 12.3: التقرير المنشور قبل يصير «تحديث» بدون إشعار */
+let PUBCHK=null,PUBMODE="";function pubUp(){const t=$("pubTest").checked;return PUBCHK&&PUBCHK[t?"test":"real"]||null}
 function pubInfo(){const t=$("pubTest").checked;[...$("pubOpt").children].forEach(b=>b.classList.toggle("on",(b.dataset.po==="1")===t));const tn=LS.get("imos-tn",0);$("pubTN").textContent="يوصل بس لأجهزة الكادر"+(tn?` (${tn} جهاز)`:"")+". المواطن ما يشوفه ولا يوصله إشعار";$("pubInfo").textContent=t?"🧪 راح يوصل التقرير والإشعار لأجهزة الكادر بس، ويطلع عليه «تجريبي».":"⚠ راح ينعرض التقرير والخبر لكل المواطنين، ويوصل إشعار لكل المشتركين.";const rq=myRole()==="req",rp=myRole()==="pub";if(rq)$("pubInfo").textContent="📨 الطلب يوصل للمسؤول، وما ينعرض للمواطنين إلا بعد موافقته."+(t?" (تجريبي)":"");else if(rp)$("pubInfo").textContent+=" النشر ينسجل باسمك ويوصل للمسؤول إشعار بيه.";
-  $("pubGo").textContent=rq?"إرسال الطلب":t?"نشر تجريبي للكادر":"نشر للمواطنين";$("pubGo").className=t?"":"danger";if(t)$("pubGo").style.cssText="background:#ffb300;color:#2a1a00;border-color:#c98700";else $("pubGo").style.cssText=""}
+  $("pubGo").textContent=rq?"إرسال الطلب":t?"نشر تجريبي للكادر":"نشر للمواطنين";$("pubGo").className=t?"":"danger";if(t)$("pubGo").style.cssText="background:#ffb300;color:#2a1a00;border-color:#c98700";else $("pubGo").style.cssText="";
+  const up=pubUp(),mode=PUBCHK?(up?"up":"nw"):"",pm=$("pubMode");if(mode!==PUBMODE){PUBMODE=mode;$("pubPush").checked=mode!=="up"}
+  pm.hidden=!mode;pm.className="pmode "+mode;if(mode==="up"){const W=new Date(up.at).toLocaleString("en-GB",{timeZone:"Asia/Baghdad",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});pm.textContent=`🔄 هذا التقرير منشور سابقاً (${W}). التحديث يعدّل المعلومات بتطبيق المواطنين بدون إشعار، وتطلع عليه علامة «✓ معلومات مؤكدة».`}else if(mode==="nw")pm.textContent=t?"🆕 تقرير جديد للتجربة":"🆕 هزة جديدة، تنشر لأول مرة";
+  $("pubPushL").textContent=mode==="up"?"إرسال إشعار للمواطنين مرة ثانية":"إرسال إشعار للمواطنين";
+  if(mode==="up"&&!rq){$("dPub").querySelector("h3").textContent="🔄 تحديث هزة منشورة";$("pubGo").textContent=$("pubPush").checked?"تحديث وإرسال إشعار":"تحديث بدون إشعار";$("pubGo").className="";$("pubGo").style.cssText=t?"background:#ffb300;color:#2a1a00;border-color:#c98700":"background:#2b6fd6;color:#fff;border-color:#1f56ad";if(!$("pubPush").checked)$("pubInfo").textContent="ما يوصل أي إشعار. أشّر الخيار بس إذا التحديث مهم جداً."}
+  else if(!rq)$("dPub").querySelector("h3").textContent="📢 نشر للمواطنين؟"}
+$("pubPush").addEventListener("change",pubInfo);
 $("pubTest").onchange=()=>{LS.set("imos-pubtest",$("pubTest").checked);pubInfo()};
 $("pubOpt").onclick=e=>{const b=e.target.closest("[data-po]");if(!b)return;$("pubTest").checked=b.dataset.po==="1";LS.set("imos-pubtest",$("pubTest").checked);pubInfo()};
 $("pubNo").onclick=()=>$("dPub").close();
@@ -1787,7 +1802,7 @@ async function jpeg64(blob){const bm=await createImageBitmap(blob);const w=Math.
 $("pubGo").onclick=async()=>{const l=RV&&RV.l;if(!l)return;const nb=$("pubBody").value.trim();if($("pubPush").checked&&!nb){$("pubRes").textContent="اكتب نص الإشعار";return}
   $("pubGo").disabled=true;$("pubRes").textContent="جاري النشر…";
   try{const img=await jpeg64(RV.blob);let n=0;try{n=l.multi?JSON.parse(l.multi).length:0}catch(_){}
-    const news=RV.news||l.news||"";const j=await citPost({op:"pub",rid:l.id,test:$("pubTest").checked,push:$("pubPush").checked,img,dep:String(l.dep||"").replace(/[^\d.]/g,""),mag:l.mag,loc:l.loc,date:l.date,time:String(l.time||"").slice(0,5),ap:l.ap||"",lat:l.lat,lon:l.lon,multi:n,title:news.split("\n")[0],news,nbody:nb});
+    const news=RV.news||l.news||"";const j=await citPost({op:"pub",rid:l.id,test:$("pubTest").checked,push:$("pubPush").checked,repush:!!pubUp()&&$("pubPush").checked,img,dep:String(l.dep||"").replace(/[^\d.]/g,""),mag:l.mag,loc:l.loc,date:l.date,time:String(l.time||"").slice(0,5),ap:l.ap||"",lat:l.lat,lon:l.lon,multi:n,title:news.split("\n")[0],news,nbody:nb});
     if(j.ok&&j.pending){$("pubRes").textContent="✓ وصل الطلب للمسؤول، وتشوف حالته هنا.";loadRole(true);setTimeout(()=>{try{$("dPub").close()}catch(_){}},2200)}
     else if(j.ok){$("pubRes").textContent=(j.updated?"✓ تحدّث النشر":"✓ انتشر بتطبيق المواطنين")+($("pubPush").checked?` · وصل الإشعار إلى ${j.sent} جهاز`:"");CIT.d=null;setTimeout(()=>{try{$("dPub").close()}catch(_){}},2200)}
     else{$("pubRes").textContent=citErr(j.error);$("pubGo").disabled=false}}
@@ -1913,12 +1928,20 @@ function renderSys(){const d=ADM,x=d&&d.sys;if(!x){$("sysRows").innerHTML='<div 
     itm("📲","الإشعارات",x.topics?"✓ عبر «المواضيع»: إرسال واحد يوصل للكل"+(x.queue?` · ${x.queue} جهاز جديد بالطابور`:""):"⏳ بالطريقة القديمة (جهاز جهاز). تتحول وحدها أول ما ينجح الاشتراك بالمواضيع."+(x.topicErr?" · السبب: "+x.topicErr.slice(0,90):""),false),
     itm("📄","قائمة الهزات والصور",!x.gh?"ℹ️ من الخادم. يحتاج مفتاح GitHub (GH_TOKEN) حتى تصير ملف ثابت.":x.ghPending?"⚠️ فشل آخر تحديث على GitHub، يعيد المحاولة كل 5 دقايق.":"✓ ملف ثابت على GitHub"+(x.ghAt?` · آخر تحديث ${W(x.ghAt)}`:""),!!x.ghPending));
   $("tdHead").textContent=`🧪 أجهزة الكادر (${T.length})`;
-  $("tdList").replaceChildren(...(T.length?T.map(t=>{const w=document.createElement("div");w.className="tdrow";
-    const nm=document.createElement("div");nm.className="tdn";nm.innerHTML=`<b>${cEsc(t.name||"جهاز بدون اسم")}</b><small>${cEsc(t.os||"")} · ثُبّت ${cEsc(String(t.added||"").slice(0,10).split("-").reverse().join("/"))}</small>`;
+  /* النسخة 12.3: حالة كل جهاز + فلترة + إزالة الأجهزة القديمة */
+  const old=t=>!t.push&&!(new Date(t.last||t.added||0).getTime()>Date.now()-7*864e5),nOn=T.filter(t=>t.push).length,nOld=T.filter(old).length;
+  let tl=$("tdTools");if(!tl){tl=document.createElement("div");tl.id="tdTools";$("tdList").before(tl)}
+  const F=TDF||"all";tl.innerHTML=`<div class="tdf">${[["all","الكل",T.length],["on","🔔 مفعّلة",nOn],["old","💤 قديمة",nOld]].map(([k,l,n])=>`<button type="button" data-tf="${k}" class="${F===k?"on":""}">${l} (${n})</button>`).join("")}</div>${nOld?`<button type="button" id="tdClean" class="tdcl">🧹 إزالة الأجهزة القديمة (${nOld})</button><p class="hint" style="margin:4px 0 8px">القديمة = الإشعارات مطفية وما انفتح التطبيق عليها من 7 أيام أو أكثر.</p>`:""}`;
+  tl.querySelectorAll("[data-tf]").forEach(b=>b.onclick=()=>{TDF=b.dataset.tf;renderSys()});
+  const cb=$("tdClean");if(cb)cb.onclick=()=>{if(cb.dataset.arm!=="1"){cb.dataset.arm="1";cb.textContent=`متأكد؟ راح ينشال ${nOld} جهاز. اضغط مرة ثانية`;setTimeout(()=>{if(cb.isConnected){cb.dataset.arm="";cb.textContent=`🧹 إزالة الأجهزة القديمة (${nOld})`}},5000);return}tdOp({op:"tdevclean"})};
+  const L=F==="on"?T.filter(t=>t.push):F==="old"?T.filter(old):T;
+  $("tdList").replaceChildren(...(L.length?L.map(t=>{const w=document.createElement("div");w.className="tdrow";
+    const nm=document.createElement("div");nm.className="tdn";const dm=v=>String(v||"").slice(0,10).split("-").reverse().join("/");nm.innerHTML=`<b>${t.push?"🔔":"🔕"} ${cEsc(t.name||"جهاز بدون اسم")}</b><small>${cEsc(t.os||"")} · آخر فتح ${t.last?cEsc(dm(t.last)):"غير معروف"}${old(t)?" · 💤 قديم":""}</small>`;
     const ed=mkBtn("✏️","",()=>{const v=prompt("اسم صاحب الجهاز",t.name||"");if(v===null)return;tdOp({op:"tdevname",dev:t.dev,name:v.trim()})});
     const rm=mkBtn("إزالة","",e=>{const b=e.target;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="متأكد؟";setTimeout(()=>{b.dataset.arm="";b.textContent="إزالة"},4000);return}tdOp({op:"tdevdel",dev:t.dev})});
-    w.append(nm,ed,rm);return w}):[Object.assign(document.createElement("div"),{className:"empty",textContent:"ماكو أجهزة كادر"})]))}
-async function tdOp(o){$("sysRes").textContent="جاري…";try{const j=await citPost(o);if(j.ok){ADM.sys=j.sys;$("sysRes").textContent=o.op==="tdevdel"?"✓ انشال الجهاز من أجهزة الكادر":"✓ انحفظ الاسم"}else $("sysRes").textContent=citErr(j.error)}catch(e){$("sysRes").textContent="ماكو نت، جرب بعدين"}renderSys()}
+    w.append(nm,ed,rm);return w}):[Object.assign(document.createElement("div"),{className:"empty",textContent:F==="all"?"ماكو أجهزة كادر":"ماكو أجهزة بهذا الفلتر"})]))}
+let TDF="all";
+async function tdOp(o){$("sysRes").textContent="جاري…";try{const j=await citPost(o);if(j.ok){ADM.sys=j.sys;$("sysRes").textContent=o.op==="tdevclean"?`✓ انشالت ${j.n||0} أجهزة قديمة`:o.op==="tdevdel"?"✓ انشال الجهاز من أجهزة الكادر":"✓ انحفظ الاسم"}else $("sysRes").textContent=citErr(j.error)}catch(e){$("sysRes").textContent="ماكو نت، جرب بعدين"}renderSys()}
 const _renderAdmin2=renderAdmin;renderAdmin=function(){_renderAdmin2();try{renderSys()}catch(e){}};
 
 }
