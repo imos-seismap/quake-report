@@ -284,7 +284,7 @@ html.lt .bar .p{background:linear-gradient(#e3121b,#b30d16)}html.lt .bar .vid{ba
 html.lt dialog{background:#fff;color:#0d1b3e;border-color:#c5d3e8}html.lt .msg{background:#0d1b3e;color:#fff}
 html.lt .aseg{background:#eef3fa;border-color:#c5d3e8}html.lt .aseg button{color:#5a6b8c;background:transparent}html.lt .aseg button.on{background:#1f4fa0;color:#fff}html.lt .kpis b{color:#c8101a}
 html.lt .att h4{color:#0d1b3e}html.lt .opi .m{background:#1f4fa0}
-.nseg{display:flex;gap:6px;margin:8px 0}.nseg button{flex:1;padding:9px 4px;font-size:13px}.nseg button.on{background:#b91c1c;color:#fff;border-color:#ef4444}#nCard label{display:block;margin-top:8px}#nCard textarea{width:100%;font:inherit}.nrow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(160,180,220,.18)}.nrow b{font-size:13.5px}.nrow small{display:block;opacity:.75}
+.nseg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.nseg button{flex:1 1 30%;padding:9px 4px;font-size:13px}.nseg button.on{background:#b91c1c;color:#fff;border-color:#ef4444}#nCard label{display:block;margin-top:8px}#nCard textarea{width:100%;font:inherit}.nrow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(160,180,220,.18)}.nrow b{font-size:13.5px}.nrow small{display:block;opacity:.75}
 </style>
 </head>
 <body>
@@ -388,8 +388,8 @@ html.lt .att h4{color:#0d1b3e}html.lt .opi .m{background:#1f4fa0}
 <div class="kpis k4"><div><b id="cIns">–</b><span>🏠 ثبّتوا التطبيق</span></div><div><b id="cSub">–</b><span>🔔 فعّلوا الإشعارات</span></div><div><b id="cDev">–</b><span>🌐 زيارات من المتصفح</span></div><div><b id="cViews">–</b><span>👁 مشاهدات التقارير</span></div></div>
 <p class="hint">أعداد فقط، دون أي بيانات شخصية. «زيارات من المتصفح» ليست عدد أشخاص، لأن الشخص نفسه يُحسب من كل متصفح يفتح منه الرابط.</p></section>
 <details class="card lrow"><summary><span class="li">📰</span><b>التقارير المنشورة</b></summary><div class="list" id="cPubs"><div class="empty">جارٍ التحميل…</div></div></details>
-<details class="card lrow" id="nCard"><summary><span class="li">📣</span><b>تنبيه رسمي أو نفي شائعة</b></summary><p class="hint">يظهر أعلى تطبيق «هزة أرضية» ويصل كإشعار، مثل نفي شائعة أو تنبيه مهم.</p>
-<div class="nseg" id="nType"><button type="button" data-nt="deny" class="on">🛑 نفي شائعة</button><button type="button" data-nt="warn">⚠️ تنبيه</button><button type="button" data-nt="info">ℹ️ معلومة</button></div>
+<details class="card lrow" id="nCard"><summary><span class="li">📣</span><b>بيان رسمي للمواطنين</b></summary><p class="hint">يظهر أعلى تطبيق «هزة أرضية» ويصل كإشعار باسم «الرصد الزلزالي العراقي»: نفي شائعة، أو تنبيه، أو معلومة، أو تهنئة بمناسبة، أو نصيحة سلامة. نص الإشعار هو نص البيان.</p>
+<div class="nseg" id="nType"><button type="button" data-nt="deny" class="on">🛑 نفي شائعة</button><button type="button" data-nt="warn">⚠️ تنبيه</button><button type="button" data-nt="info">ℹ️ معلومة</button><button type="button" data-nt="greet">🎉 تهنئة</button><button type="button" data-nt="tip">🛡️ نصيحة سلامة</button></div>
 <label>العنوان<input id="nTitle" maxlength="120" placeholder="مثلًا: لا صحة لما يُتداول عن هزة متوقعة"></label>
 <label>النص<textarea id="nBody" rows="4" maxlength="900" placeholder="نص البيان الرسمي بالعربية الفصحى"></textarea></label>
 <div class="nseg" id="nDays"><button type="button" data-nd="1">يوم</button><button type="button" data-nd="3" class="on">3 أيام</button><button type="button" data-nd="7">أسبوع</button></div>
@@ -714,7 +714,7 @@ $("aPushGo").onclick=async()=>{const b=$("aPushGo");if(Date.now()-pushArm>5000){
   catch(e){$("aPushRes").textContent="تعذّر التأكد من الإرسال، تحقق من الإنترنت."}b.disabled=false;b.textContent="📣 إرسال إشعار التحديث"};
 function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} هاتف مفعّل الإشعارات · ${groupUsers(d.users).length} مستخدمًا. يُرسل للجميع: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات غير مفعّلة في الجدول بعد. يجب وضع Project ID الخاص بـ Firebase في ملف Code.gs.";$("aPushGo").disabled=!p.fcm}
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="12.4";
+const APPV="12.5";
 const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
 const NEWS=[
  ["🏠","صفحة المتابعة بتصميم جديد مبسّط: الملخص، والكادر، والمواطنون، والأدوات. كل أداة في سطر واحد، وتُفتح تفاصيلها عند الضغط."],
@@ -1072,7 +1072,7 @@ async function flush(){if(flushing||!CFG.sheetUrl||!navigator.onLine)return;flus
   catch(e){}finally{flushing=false;if(!$("vLog").hidden)renderLog()}}
 window.addEventListener("online",flush);document.addEventListener("visibilitychange",()=>{if(!document.hidden)flush()});
 async function pull(){if(!CFG.sheetUrl||!navigator.onLine)return false;
-  try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=list&t="+Date.now());const j=await r.json();if(!j||!Array.isArray(j.rows))return false;
+  try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=list&uid="+encodeURIComponent(UID())+"&t="+Date.now());const j=await r.json();if(!j||!Array.isArray(j.rows))return false;
     const logs=LS.get("imos-log",[]);const pend=new Set(LS.get("imos-outbox",[]).map(o=>o.id));const map=new Map(logs.map(l=>[l.id,l]));
     const remote=new Set(j.rows.map(s=>s.id));for(const[k]of map)if(!remote.has(k)&&!pend.has(k))map.delete(k);
     const VK=["v","vsrc","vinfo","vtries","vall","vdone"];let ob=null;
@@ -1153,7 +1153,7 @@ function devName(){const a=navigator.userAgent;return /iPad/.test(a)||(navigator
 async function regUser(force){if(!CFG.sheetUrl||!uname()||!navigator.onLine)return;const last=LS.get("imos-ureg",0);if(!force&&Date.now()-last<12*3600e3)return;
   try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"user",user:{uid:UID(),name:uname(),device:devName()}})});LS.set("imos-ureg",Date.now())}catch(e){}}
 let ADM=null;
-async function admFetch(pin){if(!CFG.sheetUrl)return{ok:false,error:"nosheet"};try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=admin&nm="+encodeURIComponent(uname())+"&dv="+encodeURIComponent(devName())+"&pin="+encodeURIComponent(pin)+"&uid="+encodeURIComponent(UID())+"&t="+Date.now());return await r.json()}catch(e){return{ok:false,error:"net"}}}
+async function admFetch(pin){if(!CFG.sheetUrl)return{ok:false,error:"nosheet"};try{const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({op:"admin",nm:uname(),dv:devName(),pin,uid:UID()})});return await r.json()}catch(e){return{ok:false,error:"net"}}}
 const tsOf=v=>{const t=Date.parse(v);return isNaN(t)?0:t};
 function admNew(d){const seen=LS.get("imos-seen",0);return{users:d.users.filter(u=>tsOf(u.first)>seen),reps:d.reports.filter(r=>tsOf(r.created)>seen)}}
 function setBadges(n){const b=$("admBadge");b.hidden=true;b.textContent=n;let t=$("tA").querySelector(".dot");if(n){if(!t){t=document.createElement("span");t.className="badge dot";$("tA").append(t)}t.textContent=n}else if(t)t.remove()}
@@ -1473,7 +1473,7 @@ $("xFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
     $("xTable").replaceChildren(tb);say("")}catch(err){say("تعذّرت قراءة الملف. تأكد أنه ملف إكسل.")}};
 $("xSave").onclick=async()=>{if(!XROWS)return;const B=XB,rows=XROWS.map(r=>({...r,batch:B.id,from:B.from,to:B.to}));
   LS.set(EVK,[...evAll().filter(e=>e.batch!==B.id&&!(e.from===B.from&&e.to===B.to)),...rows]);
-  if(CFG.sheetUrl&&navigator.onLine){try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"events",batch:B,events:XROWS})})}catch(e){}}
+  if(CFG.sheetUrl&&navigator.onLine){try{await fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({op:"events",batch:B,events:XROWS,uid:UID(),pin:LS.get("imos-pin","")})})}catch(e){}}
   XROWS=null;$("xPrev").hidden=true;MK=B.id;fillWeeks();say(`حُفظ الأسبوع (${rows.length} هزة).`);$("wBody").scrollIntoView({behavior:"smooth",block:"start"})};
 async function pullEvents(){if(!CFG.sheetUrl||!navigator.onLine)return false;try{const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+"op=events&t="+Date.now());const j=await r.json();if(!j||!Array.isArray(j.events))return false;
   if(j.events.length||!evAll().length){LS.set(EVK,j.events)}return true}catch(e){return false}}
@@ -1770,9 +1770,9 @@ const CIT={d:null,per:"all",pub:null,rows:[],mode:"int",full:false};
 const INTN={"ضعيف جداً":1,"ضعيف":2,"متوسط":3,"قوي":4,"قوي جداً":5},INTC=["#13284f","#ffe08a","#ffc05a","#ff8a3d","#ff4b55","#c0101a"],INTL=["","ضعيف جداً","ضعيف","متوسط","قوي","قوي جداً"];
 const cEsc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pinQ=()=>"pin="+encodeURIComponent(LS.get("imos-pin",""))+"&uid="+encodeURIComponent(UID())+"&nm="+encodeURIComponent(uname())+"&dv="+encodeURIComponent(devName());
-async function citGet(q){const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+q+"&"+pinQ()+"&t="+Date.now());return r.json()}
+async function citGet(q){const o=Object.fromEntries(new URLSearchParams(q));if(o.op==="pubchk"){const r=await fetch(CFG.sheetUrl+(CFG.sheetUrl.includes("?")?"&":"?")+q+"&t="+Date.now());return r.json()}return citPost(o)}
 async function citPost(o){const r=await fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({pin:LS.get("imos-pin",""),uid:UID(),nm:uname(),dv:devName()},o))});return r.json()}
-function citErr(e){if(e==="pin")LS.set("imos-pin","");return e==="perm"?"ليست لديك صلاحية النشر. اطلبها من المسؤول.":e==="wait"?"صفحة المتابعة على هذا الجهاز بانتظار موافقة المسؤول.":e==="denied"?"رفض المسؤول هذا الجهاز.":e==="locked"?"صفحة المتابعة مقفلة مؤقتًا بسبب محاولات رمز خاطئة.":e==="nopin"?"الرمز السري غير مضبوط في إعدادات Apps Script (ADMIN_PIN).":e==="pin"?"تغيّر الرمز، افتح صفحة المتابعة وأدخل الرمز الجديد.":e==="noimg"?"لم تصل صورة التقرير.":e==="big"?"صورة التقرير كبيرة جدًا.":"تعذّر الاتصال بالسجل، تأكد من الإنترنت."}
+function citErr(e){if(e==="pin")LS.set("imos-pin","");return e==="update"?"يرجى تحديث التطبيق إلى آخر إصدار.":e==="perm"?"ليست لديك صلاحية النشر. اطلبها من المسؤول.":e==="wait"?"صفحة المتابعة على هذا الجهاز بانتظار موافقة المسؤول.":e==="denied"?"رفض المسؤول هذا الجهاز.":e==="locked"?"صفحة المتابعة مقفلة مؤقتًا بسبب محاولات رمز خاطئة.":e==="nopin"?"الرمز السري غير مضبوط في إعدادات Apps Script (ADMIN_PIN).":e==="pin"?"تغيّر الرمز، افتح صفحة المتابعة وأدخل الرمز الجديد.":e==="noimg"?"لم تصل صورة التقرير.":e==="big"?"صورة التقرير كبيرة جدًا.":"تعذّر الاتصال بالسجل، تأكد من الإنترنت."}
 /* نص الإشعار (صيغة Ⓑ) من أول سطر في الخبر */
 function notifText(l,news){const t=String(news||l.news||"").split("\n")[0].trim();let n=0;try{n=l.multi?JSON.parse(l.multi).length:0}catch(_){}
   if(n>1){let b=t.replace(/^الأنواء الجوية:\s*تسجيل\s*\(?(\d+)\)?\s*هزات? أرضية/,"الرصد الزلزالي - الأنواء الجوية: يسجل نشاطاً زلزالياً بـ $1 هزات أرضية");if(b===t)b=`الرصد الزلزالي - الأنواء الجوية: يسجل نشاطاً زلزالياً بـ ${n} هزات أرضية`;return b+(l.mag?`، أقواها ${l.mag} درجة`:"")}
@@ -1912,7 +1912,7 @@ let unArm=0;$("cvUn").onclick=async()=>{if(Date.now()-unArm>5000){unArm=Date.now
 let NT_T="deny",NT_D=3;
 $("nType").onclick=e=>{const b=e.target.closest("[data-nt]");if(!b)return;NT_T=b.dataset.nt;[...$("nType").children].forEach(x=>x.classList.toggle("on",x===b))};
 $("nDays").onclick=e=>{const b=e.target.closest("[data-nd]");if(!b)return;NT_D=+b.dataset.nd;[...$("nDays").children].forEach(x=>x.classList.toggle("on",x===b))};
-async function loadNotices(){try{const r=await fetch(CFG.sheetUrl+"?op=feed&t="+Date.now());const j=await r.json();const L=j.notices||[];const lab={deny:"🛑 نفي شائعة",warn:"⚠️ تنبيه",info:"ℹ️ معلومة"};
+async function loadNotices(){try{const r=await fetch(CFG.sheetUrl+"?op=feed&t="+Date.now());const j=await r.json();const L=j.notices||[];const lab={deny:"🛑 نفي شائعة",warn:"⚠️ تنبيه",info:"ℹ️ معلومة",greet:"🎉 تهنئة",tip:"🛡️ نصيحة سلامة"};
   $("nList").innerHTML=L.length?L.map(n=>`<div class="nrow"><div><b>${lab[n.type]||""} · ${cEsc(n.title)}</b><small>حتى ${cEsc(String(n.until).slice(0,10))}</small></div><button type="button" data-nun="${cEsc(n.id)}">↩️ سحب</button></div>`).join(""):'<div class="empty">لا توجد تنبيهات</div>'}catch(e){}}
 $("nList").onclick=async e=>{const b=e.target.closest("[data-nun]");if(!b)return;if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="اضغط مرة أخرى للتأكيد";return}b.disabled=true;try{const j=await citPost({op:"unnotice",id:b.dataset.nun});if(j.ok)loadNotices();else $("nRes").textContent=citErr(j.error)}catch(e){$("nRes").textContent="لا يوجد اتصال بالإنترنت"}};
 $("nGo").onclick=async()=>{const title=$("nTitle").value.trim(),body=$("nBody").value.trim();if(!title||!body){$("nRes").textContent="اكتب العنوان والنص";return}
