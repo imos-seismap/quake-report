@@ -501,9 +501,9 @@ function tps(lo,la){const S=TPS.S,Wt=TPS.W,n=S.length,px=lo*TPS.CF,py=la;let X=0
 function auto(la,lo){
   let best=null,bd=1e9;for(const d of DIST){const k=hav(d[1],d[2],la,lo);if(k<bd){bd=k;best=d}}
   const dir=DIRS[Math.round(brg(best[1],best[2],la,lo)/45)%8];const km=Math.max(5,Math.round(bd/5)*5);
-  const dis=bd<3?`ضمن مركز قضاء ${best[0]} - محافظة ${best[3]}`:`تبعد حوالي ${km} كم ${dir} محافظة ${best[3]} - قضاء ${best[0]}`;
+  const dis=bd<3?`ضمن مركز قضاء ${best[0]} - محافظة ${best[3]}`:`تبعد ${dir} بحوالي ${km} كم عن قضاء ${best[0]} - محافظة ${best[3]}`;
   const pt=[lo,la];let loc="",outC=null,outP=null;const pr=GEO.prov.find(p=>inAny(pt,p.r));
-  if(pr){let name=pr.ar;if(name==="السليمانية"&&best[3]==="حلبجة")name="حلبجة";loc=`محافظة ${name}`}
+  if(pr){let name=pr.ar;if(name==="السليمانية"&&best[3]==="حلبجة")name="حلبجة";loc=best[3]===name||(name==="حلبجة"&&best[3]==="حلبجة")?`${name} / ${best[0]}`:`محافظة ${name}`}
   else{const c=GEO.cn.find(c=>c.c!=="IRQ"&&inAny(pt,c.r));const dk=distToIraq(lo,la);
     const np=nProv(lo,la);if(np){loc=`${CAR[np.c]} - ${CPFX[np.c]} ${np.n}`;outC=CAR[np.c];outP=`${CPFX[np.c]} ${np.n}`}else if(c)loc=dk<=150?`الحدود العراقية ${ADJ[c.c]}`:`داخل الأراضي ${ADJ[c.c]}`;
     else loc=(la<30.3&&lo>47.9)?"الخليج العربي":""}
@@ -669,12 +669,12 @@ const TY=JSON.parse(JSON.stringify(TD));try{localStorage.removeItem("imos-type-v
 function st(k,boost=0){const t=TY[k]||TD[k],F=TF[t.f]||TF.cairo;return{fam:F.f,wt:F.w[Math.min(2,t.w+boost)],k:t.s/100}}
 function values(d){if(LAYER.noval)return;
   const NAVY="#0a1a3a";
-  if(d.dis){x.direction="rtl";const S=st("dis"),MW=384,CX=1055,CY=360,MIN=23;
+  if(d.dis){x.direction="rtl";const S=st("dis"),MW=378,CX=1051,CY=363,MIN=36;
     // keep the letters big like the old template: if the sentence is long, drop filler words on the picture only
-    const c1=d.dis.replace(/حوالي\s*/,""),c2=c1.replace(/محافظة\s*/g,""),cand=[d.dis,c1,c2,c2.replace(/^تبعد\s*/,"")];
-    let txtD=cand[0],z=26,sx=1;
-    for(const c of cand){txtD=c;z=26;x.font=`${S.wt} ${z}px ${S.fam}`;let wd=x.measureText(c).width;sx=Math.min(1,MW/wd);while(sx<.8&&z>MIN){z-=.5;x.font=`${S.wt} ${z}px ${S.fam}`;wd=x.measureText(c).width;sx=Math.min(1,MW/wd)}if(sx>=.8)break}
-    if(sx<.8){while(sx<.8&&z>15){z-=.5;x.font=`${S.wt} ${z}px ${S.fam}`;sx=Math.min(1,MW/x.measureText(txtD).width)}}
+    const c1=d.dis.replace(/محافظة\s*/g,""),cand=[d.dis,c1];
+    let txtD=cand[0],z=38,sx=1;
+    for(const c of cand){txtD=c;z=38;x.font=`${S.wt} ${z}px ${S.fam}`;let wd=x.measureText(c).width;sx=Math.min(1,MW/wd);while(sx<.52&&z>MIN){z-=.5;x.font=`${S.wt} ${z}px ${S.fam}`;wd=x.measureText(c).width;sx=Math.min(1,MW/wd)}if(sx>=.52)break}
+    if(sx<.52){while(sx<.52&&z>15){z-=.5;x.font=`${S.wt} ${z}px ${S.fam}`;sx=Math.min(1,MW/x.measureText(txtD).width)}}
     x.save();x.translate(CX,CY+1);x.scale(sx,1);txt(txtD,0,0,z,S.wt,"#0b1733","center",0,"rtl",S.fam);x.restore()}
   // card values: in the silver part, after the icon (icons end at x 942 / 1270), shrink if long
   const RED="#c00d17",CL=1336,CR=1007;
@@ -714,9 +714,9 @@ $("aPushGo").onclick=async()=>{const b=$("aPushGo");if(Date.now()-pushArm>5000){
   catch(e){$("aPushRes").textContent="تعذّر التأكد من الإرسال، تحقق من الإنترنت."}b.disabled=false;b.textContent="📣 إرسال إشعار التحديث"};
 function renderPushAdm(d){const p=d.push||{count:0,fcm:false};$("aPushTxt").textContent=p.fcm?`${p.count} هاتف مفعّل الإشعارات · ${groupUsers(d.users).length} مستخدمًا. يُرسل للجميع: «يوجد تحديث لتطبيق Quake Report، يرجى التحديث».`:"الإشعارات غير مفعّلة في الجدول بعد. يجب وضع Project ID الخاص بـ Firebase في ملف Code.gs.";$("aPushGo").disabled=!p.fcm}
 /* ---------- what's new: edit APPV + NEWS with every update ---------- */
-const APPV="12.5";
+const APPV="12.6";
 const WASUSER=(()=>{try{return !!(localStorage.getItem("imos-seen-ver")||localStorage.getItem("imos-user")||localStorage.getItem("imos-log"))}catch(e){return false}})();
-const NEWS=[
+const NEWS=[ ["📏","المسافة والاتجاه بصيغة جديدة: «تبعد شمال شرق بحوالي 20 كم عن قضاء سنجار - محافظة نينوى»، وبخط أكبر على صورة التقرير."], ["🗺","مربع «موقع الهزة» على الخارطة يذكر المحافظة والقضاء، مثل «نينوى / سنجار»."], ["📰","الخبر يأخذ المسافة والاتجاه من خانة التقرير نفسها، فلا يختلفان."], ["📣","البيانات الرسمية بنوعين جديدين: «🎉 تهنئة» و«🛡️ نصيحة سلامة»."]]; const NEWS_124=[
  ["🏠","صفحة المتابعة بتصميم جديد مبسّط: الملخص، والكادر، والمواطنون، والأدوات. كل أداة في سطر واحد، وتُفتح تفاصيلها عند الضغط."],
  ["🔤","توحيد لغة التطبيق بالعربية الفصحى."],
  ["📢","النشر للمواطنين أصبح بخيار واحد، بعد إلغاء «تجريبي للكادر»."]];
@@ -737,7 +737,7 @@ const NEWS_99=[
  ["🔴","عندما يُعدّ أي زميل تقرير هزة وتؤكده مواقع الرصد، يصلك إشعار، وعند الضغط عليه يُفتح التقرير مع الخبر."],
  ["🟢","يمكنك مشاركة أي تقرير في السجل عبر واتساب، الصورة والخبر معًا، بضغطة واحدة."],
  ["👁","التقارير تُفتح للعرض. التعديل لصاحب التقرير ومسؤول التطبيق فقط."]];
-const NEWS_OLD={"12.3":NEWS_123,"12.2":NEWS_122,"11.0":NEWS_110,"10.0":NEWS_100,"9.9":NEWS_99,"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح مع نبض."],["✓","شارة التأكيد تبيّن كل مواقع الرصد التي سجلت الهزة."],["🔔","إشعارات على الهاتف عند صدور تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية فيها آخر هزة مسجلة وبطاقات للتنقل."]]};
+const NEWS_OLD={"12.4":NEWS_124,"12.3":NEWS_123,"12.2":NEWS_122,"11.0":NEWS_110,"10.0":NEWS_100,"9.9":NEWS_99,"9.8":[["🗺","خيار «تكبير الخارطة على الهزة»، وتحريك مربع موقع الهزة وتكبيره، ونقطة هزة أوضح مع نبض."],["✓","شارة التأكيد تبيّن كل مواقع الرصد التي سجلت الهزة."],["🔔","إشعارات على الهاتف عند صدور تحديث جديد."]],"9.7":[["✨","شاشة افتتاحية جديدة، وشاشة رئيسية فيها آخر هزة مسجلة وبطاقات للتنقل."]]};
 
 function showNews(){try{const seen=localStorage.getItem("imos-seen-ver");localStorage.setItem("imos-seen-ver",APPV);
   const old=seen||WASUSER;if(seen===APPV||!old||!NEWS.length)return;
@@ -804,17 +804,17 @@ function optUI(){$("optZoom").classList.toggle("on",$("zoom").checked);$("optZma
 const isOn=v=>v===true||v===1||["1","true","TRUE","نعم"].includes(String(v).trim());
 
 /* ---------- news ---------- */
-function parseDis(s){s=(s||"").trim();let m=s.match(/تبعد\s+حوالي\s+(\d+)\s*كم\s+(.+?)\s+محافظة\s+(.+?)\s*-\s*قضاء\s+(.+)$/);if(m)return{km:m[1],dir:m[2].trim(),prov:m[3].trim(),dist:m[4].trim()};
+function parseDis(s){s=(s||"").trim();{const m=s.match(/^(?:تبعد\s+)?(.+?)\s+بحوالي\s+(\d+)\s*كم\s+(?:من|عن)\s+(?:مركز\s+)?قضاء\s+(.+?)(?:\s*-\s*محافظة\s+(.+))?$/);if(m)return{dir:m[1].trim(),km:m[2],dist:m[3].trim(),prov:(m[4]||"").trim()||undefined}};if(!/محافظة/.test(s)){const m=s.match(/^تبعد\s+(?:حوالي\s+)?(\d+)\s*كم\s+(.+?)\s+(?:مركز\s+)?قضاء\s+([^-]+)$/);if(m)return{km:m[1],dir:m[2].trim(),dist:m[3].trim()};{const m=s.match(/^ضمن\s+مركز\s+قضاء\s+([^-]+)$/);if(m)return{near:true,dist:m[1].trim()}}}let m=s.match(/تبعد\s+حوالي\s+(\d+)\s*كم\s+(.+?)\s+محافظة\s+(.+?)\s*-\s*قضاء\s+(.+)$/);if(m)return{km:m[1],dir:m[2].trim(),prov:m[3].trim(),dist:m[4].trim()};
   m=s.match(/ضمن\s+مركز\s+قضاء\s+(.+?)\s*-\s*محافظة\s+(.+)$/);if(m)return{near:true,dist:m[1].trim(),prov:m[2].trim()};return null}
 function bgdToday(){const n=new Date(Date.now()+3*3600e3);return[n.getUTCFullYear(),n.getUTCMonth()+1,n.getUTCDate()]}
 function newsWhere(d){if(!d.ok)return null;const a=auto(d.lat,d.lon);let best=null,bd=1e9;for(const v of DIST){const k=hav(v[1],v[2],d.lat,d.lon);if(k<bd){bd=k;best=v}}
   const r5=k=>Math.max(5,Math.round(k/5)*5);const inIq=GEO.prov.some(p=>inAny([d.lon,d.lat],p.r));
-  const near=bd<3?`ضمن مركز قضاء ${best[0]}`:`(${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]}`;
-  if(inIq)return{head:`في محافظة ${a.prov}`,body:`وأوضح قسم الرصد الزلزالي أن مركز الهزة وقع داخل الأراضي العراقية في محافظة ${a.prov}، ${bd<3?near:"على بُعد نحو "+near}.`};
+  const P=parseDis(d.dis);const isNear=P?!!P.near:bd<3;const near=P?(P.near?`ضمن مركز قضاء ${P.dist}`:`(${P.km}) كم ${P.dir} مركز قضاء ${P.dist}`):(bd<3?`ضمن مركز قضاء ${best[0]}`:`(${r5(bd)}) كم ${a.dir} مركز قضاء ${best[0]}`);
+  if(inIq)return{head:`في محافظة ${a.prov}`,body:`وأوضح قسم الرصد الزلزالي أن مركز الهزة وقع داخل الأراضي العراقية في محافظة ${a.prov}، ${isNear?near:"على بُعد نحو "+near}.`};
   const b=r5(distToIraq(d.lon,d.lat));const land=a.outC?`داخل أراضي ${a.outC} (${a.outP})`:(a.loc?`(${a.loc})`:"");
   return{head:(a.outC?`داخل أراضي ${a.outC}`:"خارج الأراضي العراقية")+(b<=100?` قرب الحدود مع محافظة ${a.prov}`:""),
     body:`وأوضح قسم الرصد الزلزالي أن مركز الهزة وقع خارج الأراضي العراقية${land?"، "+land:""}، على بُعد نحو (${b}) كم من الحدود العراقية، و${bd<3?near:near} في محافظة ${a.prov}.`}}
-function makeNews(){if(isM())return mNews();const d=data();let p=parseDis(d.dis);if(!p&&d.ok){const a=auto(d.lat,d.lon);p=a.near?{near:true,dist:a.dist,prov:a.prov}:{km:String(a.km),dir:a.dir,prov:a.prov,dist:a.dist}}
+function makeNews(){if(isM())return mNews();const d=data();let p=parseDis(d.dis);if(p&&!p.prov)p.prov=(d.loc||"").replace(/^محافظة\s*/,"").split(/\s*[-\/]\s*/)[0]||"…";if(!p&&d.ok){const a=auto(d.lat,d.lon);p=a.near?{near:true,dist:a.dist,prov:a.prov}:{km:String(a.km),dir:a.dir,prov:a.prov,dist:a.dist}}
   const W=newsWhere(d);const M=d.magN||"…";const where=W?W.head:p?(p.near?`في محافظة ${p.prov}`:`${p.dir} محافظة ${p.prov}`):"…";
   const L=[];L.push(`الأنواء الجوية: تسجيل هزة أرضية بقوة (${M}) درجة ${where}`);
   let when="";if(d.date){const t=bgdToday();const today=t[0]===d.y&&t[1]===d.m&&t[2]===d.dd;when=`${d.ap?(d.ap==="م"?"مساء ":"صباح "):""}${today?"اليوم":"يوم"} ${d.wd} الموافق ${d.dd} ${MONTHS[d.m-1]} ${d.y}`}
